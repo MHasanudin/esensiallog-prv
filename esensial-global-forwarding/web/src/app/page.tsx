@@ -187,7 +187,7 @@ export default function HomePage() {
               <g fill="#43d7c5"><circle cx="125" cy="132" r="3" /><circle cx="568" cy="133" r="3" /><circle cx="603" cy="284" r="3" /><circle cx="365" cy="372" r="3" /><circle cx="166" cy="312" r="3" /><circle cx="477" cy="118" r="3" /></g>
               <g fill="#7f93aa" fontFamily="var(--font-mono)" fontSize="8" letterSpacing="1"><text x="92" y="116">ASIA</text><text x="546" y="117">EROPA</text><text x="344" y="390">AMERIKA</text></g>
             </svg>
-            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#5f748b]"><span>Origin hub<span data-demo> · demo</span></span><span>38 negara tujuan<span data-demo> · demo</span></span></div>
+            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#5f748b]"><span>Indonesia origin hub · Jakarta &amp; Surabaya<span data-demo> · demo</span></span><span>38 negara tujuan<span data-demo> · demo</span></span></div>
           </Reveal>
         </div>
       </section>

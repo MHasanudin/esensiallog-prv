@@ -9,8 +9,9 @@ const modeData = {
     name: "Kapal DEMO-0001",
     productionName: "MV Esensial Nusantara",
     route: "SURABAYA → SINGAPURA → ROTTERDAM",
+    nodes: ["SURABAYA", "SINGAPURA", "ROTTERDAM"] as const,
     vessel: "DEMO-0001 · 24,6 kn",
-    productionVessel: "24,6 kn",
+    productionVessel: "ESG-0001 · 24,6 kn",
     events: [
       ["Berangkat dari pelabuhan asal", "18 Nov, 21.40"],
       ["Transit di Singapura", "22 Nov, 06.15"],
@@ -23,8 +24,9 @@ const modeData = {
     name: "Penerbangan DEMO-0002",
     productionName: "Penerbangan Esensial Air",
     route: "JAKARTA → DUBAI → AMSTERDAM",
+    nodes: ["JAKARTA", "DUBAI", "AMSTERDAM"] as const,
     vessel: "DEMO-0002 · 910 km/j",
-    productionVessel: "910 km/j",
+    productionVessel: "ESG-0002 · 910 km/j",
     events: [
       ["Kargo diterima", "24 Nov, 08.10"],
       ["Clearance ekspor selesai", "24 Nov, 11.25"],
@@ -37,8 +39,9 @@ const modeData = {
     name: "Truk DEMO-0003",
     productionName: "Truk Esensial Land",
     route: "GUDANG A → HUB C → GUDANG B",
+    nodes: ["GUDANG A", "HUB C", "GUDANG B"] as const,
     vessel: "DEMO-0003 · 62 km/j",
-    productionVessel: "62 km/j",
+    productionVessel: "ESG-0003 · 62 km/j",
     events: [
       ["Pickup selesai", "24 Nov, 07.30"],
       ["Tiba di hub", "24 Nov, 13.15"],
@@ -109,9 +112,9 @@ export function DashboardTabs() {
             <circle cx="95" cy="145" r="4" fill="#43d7c5" /><circle cx="432" cy="175" r="4" fill="#f5a524" /><circle cx="535" cy="260" r="4" fill="#43d7c5" />
             <circle cx="300" cy="150" r="18" fill="#43d7c5" fillOpacity=".07" stroke="#43d7c5" strokeOpacity=".2" />
           </svg>
-          <span className="absolute left-[13%] top-[27%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">SURABAYA</span>
-          <span className="absolute left-[56%] top-[38%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">SINGAPURA</span>
-          <span className="absolute bottom-[20%] right-[10%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">ROTTERDAM</span>
+          <span className="absolute left-[13%] top-[27%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">{data.nodes[0]}</span>
+          <span className="absolute left-[56%] top-[38%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">{data.nodes[1]}</span>
+          <span className="absolute bottom-[20%] right-[10%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">{data.nodes[2]}</span>
           <span className="absolute left-[42%] top-[47%] inline-flex items-center gap-1.5 rounded border border-brand-cyan/25 bg-[#05141c]/[0.9] px-2 py-1.5 font-mono text-[7px] text-brand-cyan" data-demo><ArrowUpRight className="h-3 w-3" />{data.vessel}</span>
           <span className="absolute left-[42%] top-[47%] inline-flex items-center gap-1.5 rounded border border-brand-cyan/25 bg-[#05141c]/[0.9] px-2 py-1.5 font-mono text-[7px] text-brand-cyan" data-production><ArrowUpRight className="h-3 w-3" />{data.productionVessel}</span>
         </div>
