@@ -1,15 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   Boxes,
   Check,
+  Clock,
+  Compass,
   FileText,
   Globe2,
+  MapPin,
   Plane,
   Radar,
   Route,
   ShieldCheck,
   Ship,
+  Target,
   Thermometer,
   Truck,
   Warehouse,
@@ -24,13 +30,13 @@ import { Button } from "@/components/ui/button";
 import {
   additionalServices,
   copy,
+  customerLogos,
   faqs,
   fleetCapabilities,
   internationalProjects,
   networkStats,
   processSteps,
   services,
-  trustedCustomers,
 } from "@/content/site";
 import { globalLandPath } from "@/content/world-map-data";
 
@@ -99,6 +105,88 @@ export default function HomePage() {
               <span className="mt-1.5 block font-mono text-[7px] uppercase tracking-wider text-[#70859c] sm:text-[8px]">{stat.label}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-brand-mist py-20 sm:py-24" id="tentang">
+        <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+          <Reveal>
+            <p className="eyebrow">{copy.aboutEyebrow}</p>
+            <h2 className="section-title">
+              {copy.aboutTitle1}
+              <br />
+              {copy.aboutTitle2}
+            </h2>
+            <p className="mt-5 text-sm leading-7 text-brand-steel">{copy.aboutP1}</p>
+            <p className="mt-4 text-sm leading-7 text-brand-steel">{copy.aboutP2}</p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <article className="rounded-xl border border-brand-line bg-white p-5">
+                <div className="flex items-center gap-2.5">
+                  <span className="grid h-8 w-8 place-items-center rounded-md bg-brand-mist text-brand-navy">
+                    <Compass className="h-4 w-4" />
+                  </span>
+                  <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-steel">
+                    Visi
+                  </span>
+                </div>
+                <h3 className="mt-3 text-base font-bold tracking-tight text-brand-navy">{copy.visionTitle}</h3>
+                <p className="mt-1.5 text-xs leading-6 text-brand-steel">{copy.visionDesc}</p>
+              </article>
+
+              <article className="rounded-xl border border-brand-line bg-white p-5">
+                <div className="flex items-center gap-2.5">
+                  <span className="grid h-8 w-8 place-items-center rounded-md bg-brand-mist text-brand-navy">
+                    <Target className="h-4 w-4" />
+                  </span>
+                  <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-steel">
+                    Misi
+                  </span>
+                </div>
+                <h3 className="mt-3 text-base font-bold tracking-tight text-brand-navy">{copy.missionTitle}</h3>
+                <p className="mt-1.5 text-xs leading-6 text-brand-steel">{copy.missionDesc}</p>
+              </article>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="grid gap-4">
+            <div className="relative h-[300px] overflow-hidden rounded-xl border border-brand-line bg-brand-navy sm:h-[340px]">
+              <Image
+                src="/images/projects/flat-track-my.jpeg"
+                alt="Operasional logistik proyek dan kargo Esensial Global Forwarding"
+                fill
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#040b12]/90 via-[#040b12]/25 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4 text-white">
+                <div>
+                  <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-brand-amber">
+                    Operasional Lapangan · Multimodal
+                  </span>
+                  <strong className="mt-1 block text-base font-bold">
+                    Dari Darat ke Laut, dari Kapal hingga Proyek
+                  </strong>
+                </div>
+                <span className="rounded border border-white/15 bg-[#040b12]/80 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-wider text-[#cfe0f0]">
+                  Tanjung Priok · Global Hub
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                ["Harga Pasti", "Quote all-in tertulis di depan"],
+                ["Status Pasti", "Update per milestone 24/7"],
+                ["Orang Pasti", "Satu PIC dari pickup ke POD"],
+              ].map(([title, desc]) => (
+                <div key={title} className="rounded-xl border border-brand-line bg-white p-4">
+                  <strong className="block text-xs font-bold text-brand-navy">{title}</strong>
+                  <span className="mt-1 block text-[11px] leading-5 text-brand-steel">{desc}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -320,13 +408,31 @@ export default function HomePage() {
             <h3 className="mt-5 text-2xl leading-tight tracking-tight">Rekam Jejak Mobilisasi<br />Lintas Negara &amp; Benua</h3>
             <ul className="mb-6 mt-5 grid gap-3">
               {internationalProjects.map((project) => (
-                <li key={`${project.route}-${project.title}`} className="rounded-lg border border-brand-line bg-brand-mist/60 px-4 py-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[9px] font-semibold uppercase tracking-wider text-brand-navy">{project.route}</span>
-                    <span className="font-mono text-[8px] uppercase tracking-wider text-brand-steel">{project.scope}</span>
+                <li
+                  key={`${project.route}-${project.title}`}
+                  className="grid grid-cols-[68px_1fr] items-center gap-3.5 rounded-lg border border-brand-line bg-brand-mist/60 p-2.5 sm:grid-cols-[80px_1fr]"
+                >
+                  <div className="relative h-14 w-[68px] overflow-hidden rounded-md border border-brand-line bg-brand-navy sm:h-16 sm:w-20">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                    />
                   </div>
-                  <strong className="mt-1 block text-xs text-brand-navy">{project.title}</strong>
-                  <span className="mt-0.5 block text-[11px] text-brand-steel">{project.client}</span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[9px] font-semibold uppercase tracking-wider text-brand-navy">
+                        {project.route}
+                      </span>
+                      <span className="font-mono text-[8px] uppercase tracking-wider text-brand-steel">
+                        {project.scope}
+                      </span>
+                    </div>
+                    <strong className="mt-1 block truncate text-xs text-brand-navy">{project.title}</strong>
+                    <span className="mt-0.5 block truncate text-[11px] text-brand-steel">{project.client}</span>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -335,11 +441,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-brand-line bg-white py-8" aria-label="Dipercaya oleh pelanggan lintas industri">
-        <div className="mx-auto flex w-[min(1240px,calc(100%-2rem))] flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <p className="max-w-[200px] shrink-0 font-mono text-[8px] uppercase leading-5 tracking-wider text-brand-steel" data-demo>Pelanggan &amp; mitra<br />Referensi portofolio · demo</p>
-          <p className="max-w-[200px] shrink-0 font-mono text-[8px] uppercase leading-5 tracking-wider text-brand-steel" data-production>Dipercaya pelanggan<br />lintas industri</p>
-          <div className="flex flex-wrap gap-2">{trustedCustomers.map((customer) => <span key={customer} className="rounded border border-brand-line px-3 py-2 font-mono text-[9px] font-medium text-[#53677c]">{customer}</span>)}</div>
+      <section className="border-y border-brand-line bg-white py-12" aria-label="Dipercaya oleh pelanggan lintas industri">
+        <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-brand-steel">
+                Pelanggan &amp; Mitra Industri
+              </p>
+              <h2 className="mt-1 text-xl font-extrabold tracking-tight text-brand-navy sm:text-2xl">
+                Dipercaya Pelanggan Lintas Industri.
+              </h2>
+            </div>
+            <p className="max-w-md text-xs leading-6 text-brand-steel">
+              Bermitra dengan perusahaan FMCG, farmasi, ritel, hingga konstruksi dan industri berat dalam menjaga kelancaran distribusi setiap hari.
+            </p>
+          </div>
+
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+            {customerLogos.map((logo) => (
+              <div
+                key={logo.name}
+                title={logo.name}
+                className="flex h-16 items-center justify-center rounded-lg border border-brand-line bg-brand-mist/40 px-4 py-3 transition-colors hover:border-brand-navy/30 hover:bg-white"
+              >
+                <div className="relative h-9 w-full">
+                  <Image
+                    src={logo.src}
+                    alt={`Logo ${logo.name}`}
+                    fill
+                    sizes="120px"
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -354,7 +490,43 @@ export default function HomePage() {
 
       <section className="quote-surface relative overflow-hidden py-20 text-white sm:py-24" id="quote">
         <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-start gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-          <Reveal><p className="eyebrow text-[#8fa3ba]">Mulai rute</p><h2 className="section-title">Siap Kirim?<br />Quote dalam 1×24 Jam.</h2><p className="mt-5 text-sm leading-7 text-[#93a7bd]">{copy.quoteIntro}</p><div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-demo><a href="tel:+620000000000" className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />+62 00 0000 0000 · nomor demo</a><a href="mailto:nama@example.com" className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />nama@example.com · email demo</a></div><div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-production><div className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 shrink-0 text-brand-cyan" />Balasan quote all-in maksimal 1×24 jam kerja</div><div className="flex items-center gap-2.5"><FileText className="h-4 w-4 shrink-0 text-brand-cyan" />Konsultasi incoterms &amp; pre-clearance dokumen gratis</div></div><div className="mt-6 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-xs leading-6 text-[#9eb2c7]"><span className="block font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]">Kantor Pusat</span><p className="mt-1 text-[#d4e0ec]">{copy.headOfficeAddress}</p></div></Reveal>
+          <Reveal>
+            <p className="eyebrow text-[#8fa3ba]">Mulai rute</p>
+            <h2 className="section-title">Siap Kirim?<br />Quote dalam 1×24 Jam.</h2>
+            <p className="mt-5 text-sm leading-7 text-[#93a7bd]">{copy.quoteIntro}</p>
+            <div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-demo>
+              <a href="tel:+620000000000" className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />+62 00 0000 0000 · nomor demo</a>
+              <a href="mailto:nama@example.com" className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />nama@example.com · email demo</a>
+            </div>
+            <div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-production>
+              <div className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 shrink-0 text-brand-cyan" />Balasan quote all-in maksimal 1×24 jam kerja</div>
+              <div className="flex items-center gap-2.5"><FileText className="h-4 w-4 shrink-0 text-brand-cyan" />Konsultasi incoterms &amp; pre-clearance dokumen gratis</div>
+            </div>
+
+            <div className="mt-7 rounded-xl border border-white/10 bg-[#040b12]/70 p-5 text-xs leading-6 text-[#9eb2c7]">
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-amber">
+                  <MapPin className="h-3.5 w-3.5" /> Kantor Pusat Operasional
+                </span>
+                <span className="rounded bg-brand-cyan/10 px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider text-brand-cyan">
+                  Tanjung Priok
+                </span>
+              </div>
+              <p className="mt-2.5 text-[13px] font-medium leading-6 text-white">{copy.headOfficeAddress}</p>
+              <div className="mt-3 grid gap-1.5 border-t border-white/10 pt-3 text-[11px] text-[#8fa3ba]">
+                <span className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />{copy.headOfficeHours}</span>
+                <span className="flex items-center gap-2"><Ship className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />{copy.headOfficeAccess}</span>
+              </div>
+              <a
+                href={copy.headOfficeMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-amber transition-colors hover:text-white"
+              >
+                Buka di Google Maps <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </Reveal>
           <Reveal delay={0.08}><QuoteForm /></Reveal>
         </div>
       </section>

@@ -6,6 +6,19 @@ export const copy = {
   heroEyebrow: "Freight forwarding · Udara · Laut · Darat",
   heroSubtitle:
     "Mitra logistik dan freight forwarding end-to-end dari Indonesia ke pelabuhan serta bandara utama dunia. Quote all-in dalam 1×24 jam kerja, pelacakan per milestone, dan satu PIC dari pickup sampai kargo tiba.",
+  aboutEyebrow: "Profil perusahaan · Tentang Esensial",
+  aboutTitle1: "Mitra Logistik",
+  aboutTitle2: "Terpercaya Anda.",
+  aboutP1:
+    "Esensial Global Forwarding mengutamakan keandalan operasional, keamanan pengiriman, transparansi biaya all-in, dan ketepatan waktu. Didukung tim berpengalaman, infrastruktur rantai dingin (cold chain), kapabilitas armada darat–laut, serta sistem pemantauan milestone, kami merancang solusi yang menyesuaikan karakter kargo dan target bisnis Anda.",
+  aboutP2:
+    "Kami meyakini logistik bukan sekadar memindahkan barang dari satu titik ke titik lain — melainkan memastikan setiap proses berjalan aman, efisien, dan dapat dipertanggungjawabkan dari pickup hingga bukti serah terima (POD).",
+  visionTitle: "Menjadi solusi logistik yang mendunia",
+  visionDesc:
+    "Menjadi mitra logistik dan freight forwarding global yang dipercaya dalam setiap perjalanan kargo lintas pulau maupun lintas benua.",
+  missionTitle: "Layanan terbaik & mitra adaptif teknologi",
+  missionDesc:
+    "Menyediakan kepastian biaya, visibilitas status real-time per milestone, serta eksekusi lapangan yang disiplin dengan satu penanggung jawab (PIC).",
   serviceIntro:
     "Dari rantai dingin bersuhu terkontrol (cold chain), logistik 3PL, hingga pengiriman kargo proyek lintas negara — seluruh jalur laut, udara, dan darat dikelola dalam satu standar koordinasi.",
   controlIntro:
@@ -24,6 +37,10 @@ export const copy = {
     "Esensial Global Forwarding adalah mitra logistik dan freight forwarding lintas benua melalui jalur laut, udara, dan darat — melayani pengiriman kargo reguler, rantai dingin (cold chain), 3PL, hingga mobilisasi proyek internasional.",
   headOfficeAddress:
     "Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, Jakarta Utara, DKI Jakarta 14310",
+  headOfficeHours: "Senin–Jumat · 08.00–17.00 WIB",
+  headOfficeAccess: "Akses langsung Pelabuhan Tanjung Priok & Bandara Soekarno-Hatta",
+  headOfficeMapUrl:
+    "https://www.google.com/maps/search/?api=1&query=Ruko+Enggano+Megah+Jl.+Enggano+No.11A+Tanjung+Priok+Jakarta+Utara",
   notFound:
     "Halaman yang Anda cari tidak ditemukan. Kembali ke beranda atau pantau posisi kiriman melalui halaman pelacakan.",
   trackingIntro:
@@ -32,9 +49,11 @@ export const copy = {
 };
 
 export const navigation = [
+  { label: "Tentang", href: "/#tentang" },
   { label: "Layanan", href: "/#layanan" },
   { label: "Control Tower", href: "/#control-tower" },
   { label: "Jaringan", href: "/#jaringan" },
+  { label: "Proyek", href: "/#bukti" },
   { label: "Cara Kerja", href: "/#cara-kerja" },
 ];
 
@@ -161,24 +180,59 @@ export const internationalProjects = [
     title: "Mobilisasi Auger Bengalon – Houston",
     client: "Schenker Logistic Indonesia",
     scope: "International Project Movement",
+    image: "/images/projects/auger-usa.jpeg",
   },
   {
     route: "Jakarta → Malaysia",
     title: "Mobilisasi Flat Track & Steel Plate",
     client: "South East Asia Pipe Industries",
     scope: "Cross-Border Project · Steel Plate",
+    image: "/images/projects/flat-track-my.jpeg",
   },
   {
     route: "Malaysia ↔ Jakarta",
     title: "Mobilisasi Pipa Industri Lintas Negara",
     client: "South East Asia Pipe Industries",
     scope: "Two-Way International Pipe Logistics",
+    image: "/images/projects/seapi-pipe.jpeg",
   },
   {
     route: "Surabaya → Kalimantan & Sumatera",
     title: "Konstruksi Jhonlin & Transhipment Batubara",
     client: "Wika Rekayasa Konstruksi · PT Dua Maju Makmur",
     scope: "Cargo Handling, Stevedoring & Marine LCT",
+    image: "/images/projects/marine-lct.jpeg",
+  },
+];
+
+export const customerLogos = [
+  { name: "Nestlé", src: "/images/customers/nestle-logo-vector-01.png" },
+  { name: "Coca-Cola", src: "/images/customers/coca-cola-logo-3349.png" },
+  { name: "GSK", src: "/images/customers/GSK-removebg-preview.png" },
+  { name: "Abbott", src: "/images/customers/ABBOT-removebg-preview.png" },
+  { name: "Meiji", src: "/images/customers/meijilogo.png" },
+  {
+    name: "Ferring Pharmaceuticals",
+    src: "/images/customers/FERRING_PHARMA-removebg-preview.png",
+  },
+  { name: "Novapharin", src: "/images/customers/NOVAPHARIN-removebg-preview.png" },
+  {
+    name: "Combiphar",
+    src: "/images/customers/combiphar4968.logowik.com-removebg-preview.png",
+  },
+  {
+    name: "APL Zuellig Pharma",
+    src: "/images/customers/pt_apl_zuellig_pharma_company__logo-removebg-preview.png",
+  },
+  { name: "Sunpride", src: "/images/customers/SSN___SUNPRIDE__-removebg-preview.png" },
+  { name: "Sushi Hiro", src: "/images/customers/SUSHI_HIRO-removebg-preview.png" },
+  { name: "Chateraise", src: "/images/customers/CHATERAISE-removebg-preview.png" },
+  { name: "Eatwell", src: "/images/customers/Eatwell_-removebg-preview.png" },
+  { name: "Paskomnas", src: "/images/customers/paskomnas.png" },
+  { name: "Kimia Farma (KFTD)", src: "/images/customers/KFTD-removebg-preview.png" },
+  {
+    name: "South East Asia Pipe Industries",
+    src: "/images/customers/SOUTHEAST-removebg-preview.png",
   },
 ];
 

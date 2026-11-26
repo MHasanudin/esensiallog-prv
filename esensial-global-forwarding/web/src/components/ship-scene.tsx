@@ -108,30 +108,30 @@ export function ShipScene() {
         </g>
       </svg>
 
-      <div className="hud-card absolute right-0 top-8 z-[6] w-[180px] p-3 sm:w-[226px] sm:p-4">
-        <div className="flex items-center justify-between gap-3 font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]">
+      <div className="hud-card absolute right-0 top-6 z-[6] w-[196px] p-3 sm:top-8 sm:w-[228px] sm:p-4">
+        <div className="flex items-center justify-between gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]">
           <span data-demo>Vessel / DEMO-0001</span><span data-production>Esensial Ocean · FCL</span><span className="text-brand-cyan" data-demo>● Data demo</span>
         </div>
-        <p className="mt-2.5 text-sm font-bold text-white" data-demo>Kapal DEMO-0001</p>
-        <p className="mt-2.5 text-sm font-bold text-white" data-production>MV Esensial Nusantara</p>
-        <p className="mt-1 font-mono text-[9px] text-[#93a7bd]">Surabaya → Singapura → Rotterdam</p>
-        <div className="mt-3.5 grid grid-cols-2 gap-3 border-t border-white/10 pt-3">
-          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#70859c]">Status</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11px] font-medium text-white">Sesuai jadwal<span data-demo> · demo</span></strong></div>
-          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#70859c]">ETA</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11px] font-medium text-white">28 Nov, 14.20<span data-demo> · demo</span></strong></div>
+        <p className="mt-2 text-xs font-bold text-white sm:mt-2.5 sm:text-sm" data-demo>Kapal DEMO-0001</p>
+        <p className="mt-2 text-xs font-bold text-white sm:mt-2.5 sm:text-sm" data-production>MV Esensial Nusantara</p>
+        <p className="mt-1 font-mono text-[8px] text-[#93a7bd] sm:text-[9px]">Surabaya → Singapura → Rotterdam</p>
+        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-2.5 sm:mt-3.5 sm:gap-3 sm:pt-3">
+          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#70859c]">Status</span><strong className="mt-1 block whitespace-nowrap font-mono text-[9.5px] font-medium text-white sm:text-[11px]">Sesuai jadwal<span data-demo> · demo</span></strong></div>
+          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#70859c]">ETA</span><strong className="mt-1 block whitespace-nowrap font-mono text-[9.5px] font-medium text-white sm:text-[11px]">28 Nov, 14.20<span data-demo> · demo</span></strong></div>
         </div>
       </div>
 
-      <div className="hud-card absolute bottom-14 left-0 z-[6] w-[165px] p-3 sm:w-[238px] sm:p-4">
+      <div className="hud-card absolute bottom-4 left-0 z-[6] w-[184px] p-3 sm:bottom-14 sm:w-[238px] sm:p-4">
         <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]"><span>Telemetri<span data-demo> · demo</span></span><span>68%</span></div>
-        <div className="mt-3.5 grid grid-cols-3 gap-2">
-          <div><span className="font-mono text-[7px] uppercase text-[#70859c]">Speed</span><strong className="mt-1 block whitespace-nowrap font-mono text-[14px] font-medium text-white">24,6 <span className="text-[9px] text-[#8fa3ba]">kn</span></strong></div>
-          <div><span className="font-mono text-[7px] uppercase text-[#70859c]">Distance</span><strong className="mt-1 block whitespace-nowrap font-mono text-[14px] font-medium text-white">2.410 <span className="text-[9px] text-[#8fa3ba]">nm</span></strong></div>
-          <div><span className="font-mono text-[7px] uppercase text-[#70859c]">Temp</span><strong className="mt-1 block whitespace-nowrap font-mono text-[14px] font-medium text-white">22°C</strong></div>
+        <div className="mt-3 grid grid-cols-3 gap-1.5 sm:mt-3.5 sm:gap-2">
+          <div><span className="font-mono text-[7px] uppercase text-[#70859c]">Speed</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">24,6 <span className="text-[8px] text-[#8fa3ba] sm:text-[9px]">kn</span></strong></div>
+          <div><span className="font-mono text-[7px] uppercase text-[#70859c]">Distance</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">2.410 <span className="text-[8px] text-[#8fa3ba] sm:text-[9px]">nm</span></strong></div>
+          <div><span className="font-mono text-[7px] uppercase text-[#70859c]">Temp</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">22°C</strong></div>
         </div>
-        <div className="mt-4 h-[3px] overflow-hidden rounded-full bg-white/10"><div className="h-full w-[68%] bg-brand-cyan" /></div>
+        <div className="mt-3.5 h-[3px] overflow-hidden rounded-full bg-white/10 sm:mt-4"><div className="h-full w-[68%] bg-brand-cyan" /></div>
       </div>
 
-      <div className="hud-card absolute bottom-16 right-0 z-[6] w-[172px] border-brand-amber/30 bg-[#2d1d0f]/[0.82] p-3 sm:w-[238px] sm:p-4">
+      <div className="hud-card absolute bottom-24 right-0 z-[6] w-[176px] border-brand-amber/30 bg-[#2d1d0f]/[0.82] p-3 sm:bottom-16 sm:w-[238px] sm:p-4">
         <div className="flex items-center gap-2.5 text-[#ffd18a]">
           <span className="grid h-[30px] w-[30px] place-items-center rounded-md border border-brand-amber/30 bg-brand-amber/10"><Thermometer className="h-4 w-4" /></span>
           <span>
