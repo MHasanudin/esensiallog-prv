@@ -55,16 +55,16 @@ export function QuoteForm() {
         <input {...register("weight")} className={fieldClass} placeholder="Contoh: 850 kg / 2,4 CBM" />
       </Field>
       <Field label="Jenis cargo" error={errors.cargo?.message} full>
-        <input {...register("cargo")} className={fieldClass} placeholder="Contoh: kopi, 5 karton" />
+        <input {...register("cargo")} className={fieldClass} placeholder="Contoh: Green bean kopi, 10 palet / 1×20ft FCL" />
       </Field>
       <Field label="Nama" error={errors.name?.message}>
-        <input {...register("name")} className={fieldClass} placeholder="Nama kamu" />
+        <input {...register("name")} className={fieldClass} placeholder="Nama lengkap / PIC perusahaan" />
       </Field>
       <Field label="Email / WhatsApp" error={errors.contact?.message}>
-        <input {...register("contact")} className={fieldClass} placeholder="nama@example.com" />
+        <input {...register("contact")} className={fieldClass} placeholder="nama@perusahaan.co.id / +62 812..." />
       </Field>
       <Field label="Catatan" error={errors.notes?.message} full>
-        <textarea {...register("notes")} className={`${fieldClass} min-h-24 resize-y`} placeholder="Ceritakan kebutuhan kirimanmu..." />
+        <textarea {...register("notes")} className={`${fieldClass} min-h-24 resize-y`} placeholder="Rencana tanggal kirim, incoterms (FOB/CIF), atau kebutuhan penanganan khusus..." />
       </Field>
       <p className="text-[10px] leading-5 text-[#62788f] sm:col-span-2" data-demo>
         Development prototype: form ini belum mengirim atau menyimpan data. Validasi berjalan di client menggunakan Zod.
@@ -75,7 +75,7 @@ export function QuoteForm() {
       {submitted && (
         <div className="flex items-start gap-2.5 rounded-md border border-brand-cyan/25 bg-brand-cyan/[0.08] p-4 text-xs leading-6 text-[#bdece5] sm:col-span-2" role="status">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
-          Masuk. Tim kami balas dengan quote lengkap dalam 1×24 jam kerja.
+          Permintaan quote diterima. Tim kami akan membalas dengan rincian biaya all-in dalam 1×24 jam kerja.
           <span data-demo> Referensi demo: DEMO-Q-0001. Data tidak dikirim ke server pada prototype ini.</span>
         </div>
       )}

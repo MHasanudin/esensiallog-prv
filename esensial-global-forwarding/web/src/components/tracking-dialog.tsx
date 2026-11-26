@@ -91,8 +91,8 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
 
           {searched && !result && (
             <div className="mt-5 rounded-lg border border-[#efc2c2] bg-[#fff7f7] p-4 text-xs leading-6 text-[#9b3d3d]" role="status">
-              <span data-demo>Nomor belum ketemu. Cek lagi, atau tanya PIC kamu langsung — kami balas cepat. Coba DEMO-0001, DEMO-0002, atau DEMO-0003.</span>
-              <span data-production>Nomor belum ketemu. Cek lagi, atau tanya PIC kamu langsung — kami balas cepat.</span>
+              <span data-demo>Nomor referensi belum ketemu. Periksa kembali, atau coba DEMO-0001, DEMO-0002, atau DEMO-0003.</span>
+              <span data-production>Nomor referensi belum ketemu. Periksa kembali penulisan kode, atau hubungi PIC Anda secara langsung.</span>
             </div>
           )}
 

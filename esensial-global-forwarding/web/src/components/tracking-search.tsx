@@ -88,8 +88,8 @@ export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
 
       {searched && !result && (
         <div className="mt-8 rounded-xl border border-[#efc2c2] bg-[#fff7f7] p-6 text-sm leading-6 text-[#9b3d3d]" role="status">
-          <span data-demo>Nomor belum ketemu. Cek lagi, atau gunakan salah satu nomor demo di atas.</span>
-          <span data-production>Nomor belum ketemu. Cek lagi, atau tanya PIC kamu langsung — kami balas cepat.</span>
+          <span data-demo>Nomor referensi belum ketemu. Periksa kembali, atau gunakan salah satu nomor demo di atas.</span>
+          <span data-production>Nomor referensi belum ketemu. Periksa kembali penulisan kode, atau hubungi PIC Anda secara langsung.</span>
         </div>
       )}
     </div>

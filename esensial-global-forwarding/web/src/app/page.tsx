@@ -120,7 +120,7 @@ export default function HomePage() {
                   <ul className="mb-7 mt-6 grid gap-2.5 text-xs text-[#35495e]">
                     {service.items.map((item) => <li key={item} className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-brand-cyan" />{item}</li>)}
                   </ul>
-                  <Link href="#quote" className="inline-flex items-center gap-2 text-[13px] font-bold text-brand-navy">Minta Quote <ArrowRight className="h-4 w-4" /></Link>
+                  <Link href="#quote" className="inline-flex items-center gap-2 text-[13px] font-bold text-brand-navy">{service.cta} <ArrowRight className="h-4 w-4" /></Link>
                 </article>
               );
             })}
@@ -136,9 +136,9 @@ export default function HomePage() {
             <p className="mt-5 text-sm leading-7 text-[#9aadc2]">{copy.controlIntro}</p>
             <div className="mt-8 grid gap-5">
               {[
-                [Radar, "Status per milestone", "Booked, departed, arrived, cleared, delivered — semua terlihat di satu layar."],
-                [Thermometer, "Early warning", "Kami kabari lebih awal begitu ada tanda keterlambatan, lengkap dengan opsi penanganannya."],
-                [Route, "Satu PIC per shipment", "Nomor langsung, bukan nomor kantor. Satu orang dari pickup sampai POD."],
+                [Radar, "Status Pasti · Pelacakan per milestone", "Booked, departed, arrived, cleared, hingga delivered — seluruh tahapan terpantau jelas di satu layar."],
+                [Thermometer, "Harga Pasti · Early warning & transparansi", "Potensi perubahan jadwal atau biaya dikabari lebih awal beserta opsi penanganannya, tanpa kejutan di invoice akhir."],
+                [Route, "Orang Pasti · Satu PIC per shipment", "Nomor kontak langsung, bukan sekadar nomor kantor. Satu penanggung jawab dari pickup hingga dokumen POD tuntas."],
               ].map(([Icon, title, description]) => {
                 const ItemIcon = Icon as typeof Radar;
                 return <div key={String(title)} className="flex gap-3.5"><ItemIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" /><div><strong className="text-[13px] text-[#edf3f8]">{String(title)}</strong><p className="mt-1.5 text-xs leading-6 text-[#8499af]">{String(description)}</p></div></div>;
@@ -175,7 +175,7 @@ export default function HomePage() {
             <h2 className="section-title">Dari Indonesia.<br />Ke Seluruh Dunia.</h2>
             <p className="mt-5 text-sm leading-7 text-[#93a7bd]">{copy.networkIntro}</p>
             <span className="demo-label mt-6" data-demo>Data demo · belum diverifikasi</span>
-            <div><Button variant="ghost" asChild className="mt-6"><Link href="#quote">Cek rute <ArrowRight className="h-4 w-4" /></Link></Button></div>
+            <div><Button variant="ghost" asChild className="mt-6"><Link href="#quote">Konsultasi Rute &amp; Moda <ArrowRight className="h-4 w-4" /></Link></Button></div>
           </Reveal>
           <Reveal delay={0.08} className="relative min-h-[380px] overflow-hidden rounded-xl border border-white/10 bg-brand-navy/40">
             <svg className="absolute inset-0 h-full w-full" viewBox="0 0 700 430" preserveAspectRatio="none" aria-hidden="true">

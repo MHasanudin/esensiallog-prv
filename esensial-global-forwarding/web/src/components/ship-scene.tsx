@@ -142,7 +142,7 @@ export function ShipScene() {
             </small>
           </span>
         </div>
-        <p className="mt-3 text-[11px] leading-5 text-[#d6c4a7]">Suhu naik di satu kontainer. PIC kami kabari lebih awal, sebelum status kiriman berubah.</p>
+        <p className="mt-3 text-[11px] leading-5 text-[#d6c4a7]">Suhu reefer terjaga stabil. Jika ada deviasi di pelabuhan transit, PIC kami mengabari lebih awal sebelum jadwal terdampak.</p>
         <a href="/tracking" className="mt-3 inline-flex items-center gap-1.5 font-mono text-[9px] font-semibold text-brand-amber">Lihat detail <Radio className="h-3 w-3" /></a>
       </div>
     </div>
