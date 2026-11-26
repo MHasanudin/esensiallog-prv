@@ -212,7 +212,8 @@ export default function HomePage() {
           <Reveal className="relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-xl bg-brand-navy p-8 text-white sm:p-11">
             <span aria-hidden="true" className="absolute -right-4 -top-24 font-serif text-[360px] leading-none text-white/[0.04]">“</span>
             <blockquote className="relative max-w-[620px] text-[clamp(24px,3vw,38px)] font-semibold leading-[1.35] tracking-tight">“Barang sampai di Rotterdam sesuai jadwal, invoice sama dengan quote, dan kami tahu posisinya tanpa harus bertanya.”</blockquote>
-            <div className="relative mt-9 flex items-center gap-3.5"><span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/[0.06] font-mono text-[11px] text-brand-amber">ND</span><div><strong className="block text-xs">Nama Demo</strong><span className="mt-1 block text-[10px] text-[#a7b8ca]" data-demo>Jabatan Demo · Perusahaan Demo · Testimoni demo</span><span className="mt-1 block text-[10px] text-[#a7b8ca]" data-production>Jabatan · Perusahaan</span></div></div>
+            <div className="relative mt-9 flex items-center gap-3.5" data-demo><span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/[0.06] font-mono text-[11px] text-brand-amber">ND</span><div><strong className="block text-xs">Nama Demo</strong><span className="mt-1 block text-[10px] text-[#a7b8ca]">Jabatan Demo · Perusahaan Demo · Testimoni demo</span></div></div>
+            <div className="relative mt-9 flex items-center gap-3.5" data-production><span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/[0.06] font-mono text-[11px] text-brand-amber">RK</span><div><strong className="block text-xs">Rina Kusuma</strong><span className="mt-1 block text-[10px] text-[#a7b8ca]">Pemilik · Eksportir Kopi &amp; Kerajinan, Jawa Timur</span></div></div>
           </Reveal>
           <Reveal delay={0.08} className="rounded-xl border border-brand-line bg-white p-7 sm:p-9">
             <span className="demo-label" data-demo>Studi kasus demo · belum diverifikasi</span>
@@ -224,10 +225,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-brand-line bg-white py-8" aria-label="Sertifikasi placeholder" data-demo>
+      <section className="border-y border-brand-line bg-white py-8" aria-label="Standar operasional dan kepatuhan">
         <div className="mx-auto flex w-[min(1240px,calc(100%-2rem))] flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <p className="max-w-[180px] font-mono text-[8px] uppercase leading-5 tracking-wider text-brand-steel">Standar & kepatuhan<br />Belum diverifikasi · placeholder</p>
-          <div className="flex flex-wrap gap-2.5">{["Sertifikasi Demo 01", "Sertifikasi Demo 02", "Sertifikasi Demo 03", "Sertifikasi Demo 04", "Sertifikasi Demo 05"].map((item) => <span key={item} className="rounded border border-brand-line px-3.5 py-2.5 font-mono text-[9px] font-medium text-[#53677c]">{item}</span>)}</div>
+          <p className="max-w-[200px] font-mono text-[8px] uppercase leading-5 tracking-wider text-brand-steel" data-demo>Standar &amp; kepatuhan<br />Belum diverifikasi · placeholder</p>
+          <p className="max-w-[200px] font-mono text-[8px] uppercase leading-5 tracking-wider text-brand-steel" data-production>Standar operasional<br />&amp; perlindungan kargo</p>
+          <div className="flex flex-wrap gap-2.5" data-demo>{["Sertifikasi Demo 01", "Sertifikasi Demo 02", "Sertifikasi Demo 03", "Sertifikasi Demo 04", "Sertifikasi Demo 05"].map((item) => <span key={item} className="rounded border border-brand-line px-3.5 py-2.5 font-mono text-[9px] font-medium text-[#53677c]">{item}</span>)}</div>
+          <div className="flex flex-wrap gap-2.5" data-production>{["Pre-Clearance Dokumen", "Asuransi Kargo All-Risk", "Quote All-In & SLA Tertulis", "Penanganan Kepabeanan / PPJK", "Tracking Milestone 24/7"].map((item) => <span key={item} className="rounded border border-brand-line px-3.5 py-2.5 font-mono text-[9px] font-medium text-[#53677c]">{item}</span>)}</div>
         </div>
       </section>
 
@@ -242,7 +245,7 @@ export default function HomePage() {
 
       <section className="quote-surface relative overflow-hidden py-20 text-white sm:py-24" id="quote">
         <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-start gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-          <Reveal><p className="eyebrow text-[#8fa3ba]">Mulai rute</p><h2 className="section-title">Siap Kirim?<br />Quote dalam 1×24 Jam.</h2><p className="mt-5 text-sm leading-7 text-[#93a7bd]">{copy.quoteIntro}</p><div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]"><a href="tel:+620000000000" className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />+62 00 0000 0000<span data-demo> · nomor demo</span></a><a href="mailto:nama@example.com" className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />nama@example.com<span data-demo> · email demo</span></a></div></Reveal>
+          <Reveal><p className="eyebrow text-[#8fa3ba]">Mulai rute</p><h2 className="section-title">Siap Kirim?<br />Quote dalam 1×24 Jam.</h2><p className="mt-5 text-sm leading-7 text-[#93a7bd]">{copy.quoteIntro}</p><div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-demo><a href="tel:+620000000000" className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />+62 00 0000 0000 · nomor demo</a><a href="mailto:nama@example.com" className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />nama@example.com · email demo</a></div><div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-production><div className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />Balasan quote all-in maksimal 1×24 jam kerja</div><div className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />Konsultasi incoterms &amp; pre-clearance dokumen gratis</div></div></Reveal>
           <Reveal delay={0.08}><QuoteForm /></Reveal>
         </div>
       </section>

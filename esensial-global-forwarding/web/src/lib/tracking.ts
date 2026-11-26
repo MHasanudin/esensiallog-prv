@@ -76,11 +76,18 @@ export const demoShipments: Shipment[] = [
   },
 ];
 
+const productionAliases: Record<string, string> = {
+  "ESG-0001": "DEMO-0001",
+  "ESG-0002": "DEMO-0002",
+  "ESG-0003": "DEMO-0003",
+};
+
 export function normalizeReference(reference: string) {
   return reference.trim().toUpperCase();
 }
 
 export function findDemoShipment(reference: string) {
   const normalized = normalizeReference(reference);
-  return demoShipments.find((shipment) => shipment.reference === normalized) ?? null;
+  const canonical = productionAliases[normalized] ?? normalized;
+  return demoShipments.find((shipment) => shipment.reference === canonical) ?? null;
 }

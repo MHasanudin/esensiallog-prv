@@ -18,6 +18,7 @@ export default function TrackingPage() {
         <h1 className="section-title"><span data-demo>Lacak Kiriman<br />Demo.</span><span data-production>Lacak Kiriman.</span></h1>
         <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-brand-steel">
           {copy.trackingIntro}
+          <span data-demo> {copy.trackingDemoNotice}</span>
         </p>
         <TrackingSearch shipments={demoShipments} />
       </section>

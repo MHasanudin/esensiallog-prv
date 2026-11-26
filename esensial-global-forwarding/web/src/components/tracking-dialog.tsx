@@ -47,7 +47,7 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
             Masukkan nomor kiriman demo untuk melihat status dan posisi terakhir. Coba DEMO-0001.
           </DialogDescription>
           <DialogDescription data-production>
-            Masukkan nomor kiriman untuk melihat status dan posisi terakhir.
+            Masukkan nomor kiriman untuk melihat status dan posisi terakhir. Contoh: ESG-0001.
           </DialogDescription>
         </DialogHeader>
         <div className="p-6">

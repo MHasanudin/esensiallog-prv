@@ -47,7 +47,7 @@ export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
         Nomor demo yang tersedia: {shipments.map((shipment) => shipment.reference).join(", ")}. Data tidak terhubung ke provider nyata.
       </p>
       <p className="mt-3 font-mono text-[10px] leading-5 text-brand-steel" data-production>
-        Masukkan nomor kiriman untuk melihat status dan posisi terakhir.
+        Contoh nomor kiriman: ESG-0001 (Ocean), ESG-0002 (Air), ESG-0003 (Land).
       </p>
 
       {searched && result && (

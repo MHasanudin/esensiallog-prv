@@ -28,7 +28,8 @@ export const copy = {
   notFound:
     "Halaman yang kamu cari tidak ada. Kembali ke beranda atau lacak kirimanmu lewat halaman tracking.",
   trackingIntro:
-    "Masukkan nomor kiriman untuk melihat posisi terakhir, milestone, dan estimasi tiba. Data di halaman ini adalah data demonstrasi.",
+    "Masukkan nomor kiriman untuk melihat posisi terakhir, milestone, dan estimasi tiba.",
+  trackingDemoNotice: "Data di halaman ini adalah data demonstrasi.",
 };
 
 export const navigation = [

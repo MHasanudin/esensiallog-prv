@@ -11,6 +11,10 @@ describe("tracking demo provider", () => {
     expect(findDemoShipment("demo-0001")?.reference).toBe("DEMO-0001");
   });
 
+  it("finds a shipment by its production alias", () => {
+    expect(findDemoShipment("esg-0001")?.reference).toBe("DEMO-0001");
+  });
+
   it("returns null for an unknown shipment", () => {
     expect(findDemoShipment("DEMO-9999")).toBeNull();
   });

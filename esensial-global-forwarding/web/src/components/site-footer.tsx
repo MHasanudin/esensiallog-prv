@@ -38,6 +38,12 @@ export function SiteFooter() {
               <li>WhatsApp (demo): +62 00 0000 0000</li>
               <li>Jam operasional (demo)</li>
             </ul>
+            <ul className="grid gap-2.5 text-[11px] leading-5 text-[#788da3]" data-production>
+              <li>Operasional: Jakarta · Surabaya</li>
+              <li>Senin–Jumat, 08.00–17.00 WIB</li>
+              <li>Quote all-in &lt; 1×24 jam kerja</li>
+              <li><Link href="#quote" className="text-[#c5d1df] hover:text-white">Minta Quote &amp; Konsultasi →</Link></li>
+            </ul>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 font-mono text-[8px] tracking-wide text-[#4f6479] sm:flex-row sm:items-center sm:justify-between">
