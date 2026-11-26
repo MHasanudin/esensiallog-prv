@@ -47,6 +47,11 @@ export function DevelopmentBanner() {
       role="status"
       className="relative z-[150] border-b border-brand-amber/30 bg-[#2c1d0f] px-4 py-2.5 text-[#ffd18a]"
     >
+      <style>{`
+        [data-production] { display: none !important; }
+        html[data-preview="production"] [data-demo] { display: none !important; }
+        html[data-preview="production"] [data-production] { display: revert !important; }
+      `}</style>
       <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4">
         <div className="flex items-start gap-2.5 text-[11px] leading-5 sm:items-center">
           <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0" aria-hidden="true" />
