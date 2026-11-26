@@ -195,6 +195,7 @@ summary::-webkit-details-marker { display: none; }
 }
 
 /* Preview mode: label demo tampil di development, hilang di production. */
-[data-production] { display: none; }
-html[data-preview="production"] [data-demo] { display: none !important; }
-html[data-preview="production"] [data-production] { display: revert; }
+@layer utilities {
+  html:not([data-preview="production"]) [data-production] { display: none !important; }
+  html[data-preview="production"] [data-demo] { display: none !important; }
+}

@@ -134,7 +134,13 @@ export function ShipScene() {
       <div className="hud-card absolute bottom-16 right-0 z-[6] w-[172px] border-brand-amber/30 bg-[#2d1d0f]/[0.82] p-3 sm:w-[238px] sm:p-4">
         <div className="flex items-center gap-2.5 text-[#ffd18a]">
           <span className="grid h-[30px] w-[30px] place-items-center rounded-md border border-brand-amber/30 bg-brand-amber/10"><Thermometer className="h-4 w-4" /></span>
-          <span><strong className="block text-[11px]">Pantau kontainer</strong><small className="mt-1 block font-mono text-[8px] text-[#b69a72]" data-demo>DEMO 2048 · Bay 07</small><small className="mt-1 block font-mono text-[8px] text-[#b69a72]" data-production>Bay 07</small></span>
+          <span>
+            <strong className="block text-[11px]">Pantau kontainer</strong>
+            <small className="mt-1 block font-mono text-[8px] text-[#b69a72]">
+              <span data-demo>DEMO 2048 · Bay 07</span>
+              <span data-production>Bay 07</span>
+            </small>
+          </span>
         </div>
         <p className="mt-3 text-[11px] leading-5 text-[#d6c4a7]">Suhu naik di satu kontainer. PIC kami kabari lebih awal, sebelum status kiriman berubah.</p>
         <a href="/tracking" className="mt-3 inline-flex items-center gap-1.5 font-mono text-[9px] font-semibold text-brand-amber">Lihat detail <Radio className="h-3 w-3" /></a>

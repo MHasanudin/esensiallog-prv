@@ -120,9 +120,11 @@ export function DashboardTabs() {
         </div>
         <div className="flex flex-col">
           <div className="border-b border-white/10 p-4">
-            <small className="font-mono text-[7px] uppercase tracking-[0.12em] text-[#61788f]">{data.label}</small>
-            <strong className="mt-2 block text-[13px] text-white" data-demo>{data.name}</strong>
-            <strong className="mt-2 block text-[13px] text-white" data-production>{data.productionName}</strong>
+            <small className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#61788f]">{data.label}</small>
+            <strong className="mt-2 block text-[13px] text-white">
+              <span data-demo>{data.name}</span>
+              <span data-production>{data.productionName}</span>
+            </strong>
             <p className="mt-1.5 font-mono text-[8px] text-[#7e93aa]">{data.route}</p>
           </div>
           <div className="px-4 py-1">
