@@ -3,15 +3,48 @@
 import * as React from "react";
 import { ArrowUpRight, Plane, Ship, Truck } from "lucide-react";
 
-const modeData = {
+import { corridorLandPath } from "@/content/world-map-data";
+
+interface MapPin {
+  name: string;
+  x: number;
+  y: number;
+  labelX: number;
+  labelY: number;
+  align?: "start" | "middle" | "end";
+}
+
+interface ModeConfig {
+  label: string;
+  name: string;
+  productionName: string;
+  route: string;
+  vessel: string;
+  productionVessel: string;
+  routePath: string;
+  altPath: string;
+  activePoint: { x: number; y: number; badgeLeft: string; badgeTop: string };
+  pins: [MapPin, MapPin, MapPin];
+  events: [string, string][];
+}
+
+const modeData: Record<"ocean" | "air" | "land", ModeConfig> = {
   ocean: {
     label: "Esensial Ocean",
     name: "Kapal DEMO-0001",
     productionName: "MV Esensial Nusantara",
     route: "SURABAYA → SINGAPURA → ROTTERDAM",
-    nodes: ["SURABAYA", "SINGAPURA", "ROTTERDAM"] as const,
     vessel: "DEMO-0001 · 24,6 kn",
     productionVessel: "ESG-0001 · 24,6 kn",
+    routePath:
+      "M469 313 L437 281 C395 276 372 270 351 266 C295 256 248 248 215 239 L175 170 C122 158 75 152 37 145 C28 112 45 86 73 72",
+    altPath: "M469 313 C365 292 260 230 73 72",
+    activePoint: { x: 282, y: 253, badgeLeft: "47%", badgeTop: "56%" },
+    pins: [
+      { name: "SURABAYA", x: 469, y: 313, labelX: 459, labelY: 326, align: "end" },
+      { name: "SINGAPURA", x: 437, y: 281, labelX: 437, labelY: 265, align: "middle" },
+      { name: "ROTTERDAM", x: 73, y: 72, labelX: 83, labelY: 66, align: "start" },
+    ],
     events: [
       ["Berangkat dari pelabuhan asal", "18 Nov, 21.40"],
       ["Transit di Singapura", "22 Nov, 06.15"],
@@ -24,9 +57,16 @@ const modeData = {
     name: "Penerbangan DEMO-0002",
     productionName: "Penerbangan Esensial Air",
     route: "JAKARTA → DUBAI → AMSTERDAM",
-    nodes: ["JAKARTA", "DUBAI", "AMSTERDAM"] as const,
     vessel: "DEMO-0002 · 910 km/j",
     productionVessel: "ESG-0002 · 910 km/j",
+    routePath: "M448 309 Q362 222 259 189 Q168 108 74 70",
+    altPath: "M448 309 Q260 150 74 70",
+    activePoint: { x: 348, y: 235, badgeLeft: "53%", badgeTop: "52%" },
+    pins: [
+      { name: "JAKARTA", x: 448, y: 309, labelX: 438, labelY: 322, align: "end" },
+      { name: "DUBAI", x: 259, y: 189, labelX: 259, labelY: 173, align: "middle" },
+      { name: "AMSTERDAM", x: 74, y: 70, labelX: 84, labelY: 64, align: "start" },
+    ],
     events: [
       ["Kargo diterima", "24 Nov, 08.10"],
       ["Clearance ekspor selesai", "24 Nov, 11.25"],
@@ -39,9 +79,16 @@ const modeData = {
     name: "Truk DEMO-0003",
     productionName: "Truk Esensial Land",
     route: "GUDANG A → HUB C → GUDANG B",
-    nodes: ["GUDANG A", "HUB C", "GUDANG B"] as const,
     vessel: "DEMO-0003 · 62 km/j",
     productionVessel: "ESG-0003 · 62 km/j",
+    routePath: "M469 313 Q450 298 437 281 Q422 245 414 210",
+    altPath: "M469 313 L437 281 L414 210",
+    activePoint: { x: 425, y: 245, badgeLeft: "56%", badgeTop: "54%" },
+    pins: [
+      { name: "GUDANG A", x: 469, y: 313, labelX: 459, labelY: 326, align: "end" },
+      { name: "HUB C", x: 437, y: 281, labelX: 425, labelY: 284, align: "end" },
+      { name: "GUDANG B", x: 414, y: 210, labelX: 414, labelY: 195, align: "middle" },
+    ],
     events: [
       ["Pickup selesai", "24 Nov, 07.30"],
       ["Tiba di hub", "24 Nov, 13.15"],
@@ -92,31 +139,141 @@ export function DashboardTabs() {
         ))}
       </div>
       <div className="grid min-h-[380px] md:grid-cols-[1.25fr_.75fr]">
-        <div className="relative min-h-[330px] overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_50%_45%,rgba(25,72,86,.36),transparent_58%),#06111c] md:border-b-0 md:border-r">
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true">
+        <div className="relative min-h-[330px] overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_52%_48%,rgba(25,72,86,.36),transparent_62%),#050e18] md:border-b-0 md:border-r">
+          <svg
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 600 380"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
             <defs>
-              <pattern id="dashboard-grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0v38" fill="none" stroke="#5d91a4" strokeOpacity=".09" /></pattern>
-              <linearGradient id="dashboard-route"><stop stopColor="#43d7c5" stopOpacity=".25" /><stop offset=".5" stopColor="#43d7c5" /><stop offset="1" stopColor="#f5a524" stopOpacity=".55" /></linearGradient>
+              <pattern id="dashboard-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+                <path d="M38 0H0v38" fill="none" stroke="#5d91a4" strokeOpacity=".08" />
+              </pattern>
+              <pattern id="corridor-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="0.85" fill="#5d91a4" fillOpacity=".32" />
+              </pattern>
+              <linearGradient id="dashboard-route" x1="1" y1="1" x2="0" y2="0">
+                <stop stopColor="#f5a524" stopOpacity=".85" />
+                <stop offset=".5" stopColor="#43d7c5" />
+                <stop offset="1" stopColor="#43d7c5" stopOpacity=".45" />
+              </linearGradient>
             </defs>
+
             <rect width="600" height="380" fill="url(#dashboard-grid)" />
-            <g fill="#274254" opacity=".45">
-              <path d="m45 85 55-35 72 16 18 43-36 37-48-6-28 37-35-18Z" />
-              <path d="m205 72 55-28 70 22 8 50-42 31-55-9-44 36-30-27 22-40Z" />
-              <path d="m342 105 57-33 94 22 34 55-39 64-72 17-32-38-55-18Z" />
-              <path d="m330 250 49-15 33 34-15 61-54 26-38-43Z" />
-              <path d="m506 280 40-17 37 28-14 42-51 4Z" />
+
+            {/* Radar rings centered on Indian Ocean corridor */}
+            <g fill="none" stroke="#5d91a4" strokeOpacity=".11">
+              <circle cx="285" cy="210" r="85" />
+              <circle cx="285" cy="210" r="155" />
+              <circle cx="285" cy="210" r="230" />
+              <path d="M0 210h600M285 0v380" />
             </g>
-            <g fill="none" stroke="#5d91a4" strokeOpacity=".13"><circle cx="300" cy="190" r="90" /><circle cx="300" cy="190" r="160" /><circle cx="300" cy="190" r="235" /><path d="M0 190h600M300 0v380" /></g>
-            <path className="route-dash" d="M95 145C190 70 340 95 432 175S512 228 535 260" fill="none" stroke="url(#dashboard-route)" strokeWidth="2" strokeDasharray="4 7" />
-            <path d="M95 145C170 240 280 210 432 175" fill="none" stroke="#f5a524" strokeOpacity=".22" />
-            <circle cx="95" cy="145" r="4" fill="#43d7c5" /><circle cx="432" cy="175" r="4" fill="#f5a524" /><circle cx="535" cy="260" r="4" fill="#43d7c5" />
-            <circle cx="300" cy="150" r="18" fill="#43d7c5" fillOpacity=".07" stroke="#43d7c5" strokeOpacity=".2" />
+
+            {/* Accurate Natural Earth Eurasia & Indo-Pacific land silhouettes */}
+            <path d={corridorLandPath} fill="#12283a" fillOpacity=".78" />
+            <path
+              d={corridorLandPath}
+              fill="url(#corridor-dots)"
+              stroke="#3b6782"
+              strokeOpacity=".48"
+              strokeWidth="0.75"
+              strokeLinejoin="round"
+            />
+
+            {/* Region watermarks */}
+            <g fill="#4c677f" fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.4" opacity=".75">
+              <text x="108" y="95">EROPA</text>
+              <text x="208" y="195">TIMUR TENGAH</text>
+              <text x="262" y="295">SAMUDRA HINDIA</text>
+              <text x="458" y="346">INDONESIA</text>
+            </g>
+
+            {/* Secondary & primary route curves */}
+            <path d={data.altPath} fill="none" stroke="#f5a524" strokeOpacity=".18" strokeWidth="1" />
+            <path
+              className="route-dash"
+              d={data.routePath}
+              fill="none"
+              stroke="url(#dashboard-route)"
+              strokeWidth="2.1"
+              strokeDasharray="4 7"
+            />
+
+            {/* Active shipment position pulse */}
+            <circle
+              cx={data.activePoint.x}
+              cy={data.activePoint.y}
+              r="16"
+              fill="#43d7c5"
+              fillOpacity=".09"
+              stroke="#43d7c5"
+              strokeOpacity=".35"
+            />
+            <circle cx={data.activePoint.x} cy={data.activePoint.y} r="3.5" fill="#43d7c5" />
+
+            {/* Route endpoint & transit pins with SVG labels */}
+            {data.pins.map((pin, index) => {
+              const isOrigin = index === 0;
+              const isTransit = index === 1;
+              const dotColor = isOrigin ? "#f5a524" : isTransit ? "#f5a524" : "#43d7c5";
+              const pillWidth = pin.name.length * 5.2 + 12;
+              const pillX =
+                pin.align === "end"
+                  ? pin.labelX - pillWidth
+                  : pin.align === "middle"
+                    ? pin.labelX - pillWidth / 2
+                    : pin.labelX;
+              return (
+                <g key={pin.name}>
+                  {isOrigin && (
+                    <circle cx={pin.x} cy={pin.y} r="9" fill="none" stroke="#f5a524" strokeOpacity=".4" />
+                  )}
+                  <circle cx={pin.x} cy={pin.y} r="3.8" fill={dotColor} />
+                  <rect
+                    x={pillX}
+                    y={pin.labelY - 9}
+                    width={pillWidth}
+                    height="13"
+                    rx="2.5"
+                    fill="#040b12"
+                    fillOpacity=".86"
+                    stroke="#ffffff"
+                    strokeOpacity=".14"
+                    strokeWidth="0.7"
+                  />
+                  <text
+                    x={pin.align === "end" ? pin.labelX - 6 : pin.align === "middle" ? pin.labelX : pin.labelX + 6}
+                    y={pin.labelY}
+                    textAnchor={pin.align ?? "start"}
+                    fill="#b8cadb"
+                    fontFamily="var(--font-mono)"
+                    fontSize="7"
+                    letterSpacing="0.8"
+                  >
+                    {pin.name}
+                  </text>
+                </g>
+              );
+            })}
           </svg>
-          <span className="absolute left-[13%] top-[27%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">{data.nodes[0]}</span>
-          <span className="absolute left-[56%] top-[38%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">{data.nodes[1]}</span>
-          <span className="absolute bottom-[20%] right-[10%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">{data.nodes[2]}</span>
-          <span className="absolute left-[42%] top-[47%] inline-flex items-center gap-1.5 rounded border border-brand-cyan/25 bg-[#05141c]/[0.9] px-2 py-1.5 font-mono text-[7px] text-brand-cyan" data-demo><ArrowUpRight className="h-3 w-3" />{data.vessel}</span>
-          <span className="absolute left-[42%] top-[47%] inline-flex items-center gap-1.5 rounded border border-brand-cyan/25 bg-[#05141c]/[0.9] px-2 py-1.5 font-mono text-[7px] text-brand-cyan" data-production><ArrowUpRight className="h-3 w-3" />{data.productionVessel}</span>
+
+          <span
+            style={{ left: data.activePoint.badgeLeft, top: data.activePoint.badgeTop }}
+            className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#05141c]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
+            data-demo
+          >
+            <ArrowUpRight className="h-3 w-3" />
+            {data.vessel}
+          </span>
+          <span
+            style={{ left: data.activePoint.badgeLeft, top: data.activePoint.badgeTop }}
+            className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#05141c]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
+            data-production
+          >
+            <ArrowUpRight className="h-3 w-3" />
+            {data.productionVessel}
+          </span>
         </div>
         <div className="flex flex-col">
           <div className="border-b border-white/10 p-4">

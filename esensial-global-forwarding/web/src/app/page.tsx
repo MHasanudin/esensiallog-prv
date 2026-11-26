@@ -28,6 +28,7 @@ import {
   processSteps,
   services,
 } from "@/content/site";
+import { globalLandPath } from "@/content/world-map-data";
 
 const serviceIcons = [Ship, Plane, Truck];
 const additionalIcons = [FileText, ShieldCheck, Warehouse, Boxes];
@@ -177,17 +178,107 @@ export default function HomePage() {
             <span className="demo-label mt-6" data-demo>Data demo · belum diverifikasi</span>
             <div><Button variant="ghost" asChild className="mt-6"><Link href="#quote">Konsultasi Rute &amp; Moda <ArrowRight className="h-4 w-4" /></Link></Button></div>
           </Reveal>
-          <Reveal delay={0.08} className="relative min-h-[380px] overflow-hidden rounded-xl border border-white/10 bg-brand-navy/40">
-            <svg className="absolute inset-0 h-full w-full" viewBox="0 0 700 430" preserveAspectRatio="none" aria-hidden="true">
-              <defs><pattern id="network-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" fill="none" stroke="#5d91a4" strokeOpacity=".08" /></pattern><radialGradient id="network-glow"><stop stopColor="#43d7c5" stopOpacity=".35" /><stop offset="1" stopColor="#43d7c5" stopOpacity="0" /></radialGradient></defs>
+          <Reveal delay={0.08} className="relative min-h-[380px] overflow-hidden rounded-xl border border-white/10 bg-[#050f19]/90">
+            <svg
+              className="absolute inset-0 h-full w-full"
+              viewBox="0 0 700 430"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern id="network-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+                  <path d="M44 0H0v44" fill="none" stroke="#5d91a4" strokeOpacity=".07" />
+                </pattern>
+                <pattern id="world-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="0.85" fill="#6396ab" fillOpacity=".34" />
+                </pattern>
+                <radialGradient id="network-glow">
+                  <stop stopColor="#f5a524" stopOpacity=".42" />
+                  <stop offset="1" stopColor="#f5a524" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
               <rect width="700" height="430" fill="url(#network-grid)" />
-              <g fill="#274254" opacity=".35"><path d="m48 118 65-45 100 4 38 49-31 53-53 15-28 54-55 1-38-54 20-35Z" /><path d="m195 256 51-29 45 37-16 77-49 39-31-49Z" /><path d="m307 102 69-45 113 10 44 49-28 65-74 19-52 53-70-26-20-61Z" /><path d="m340 218 80-28 73 48-23 105-77 42-66-72Z" /><path d="m558 305 53-27 62 31-13 54-72 10Z" /><path d="m620 179 23-13 18 25-18 22Z" /></g>
-              <g className="route-dash" fill="none" stroke="#43d7c5" strokeOpacity=".28" strokeWidth="1.2" strokeDasharray="4 7"><path d="M420 205C335 115 195 92 125 132" /><path d="M420 205C458 90 520 88 568 133" /><path d="M420 205C505 190 556 220 603 284" /><path d="M420 205C380 290 363 333 365 372" /><path d="M420 205C285 210 210 250 166 312" /></g>
-              <circle cx="420" cy="205" r="44" fill="url(#network-glow)" /><circle cx="420" cy="205" r="5" fill="#f5a524" /><circle cx="420" cy="205" r="13" fill="none" stroke="#f5a524" strokeOpacity=".35" />
-              <g fill="#43d7c5"><circle cx="125" cy="132" r="3" /><circle cx="568" cy="133" r="3" /><circle cx="603" cy="284" r="3" /><circle cx="365" cy="372" r="3" /><circle cx="166" cy="312" r="3" /><circle cx="477" cy="118" r="3" /></g>
-              <g fill="#7f93aa" fontFamily="var(--font-mono)" fontSize="8" letterSpacing="1"><text x="92" y="116">ASIA</text><text x="546" y="117">EROPA</text><text x="344" y="390">AMERIKA</text></g>
+
+              {/* Accurate Natural Earth world continents + dot-matrix fill */}
+              <path d={globalLandPath} fill="#12283a" fillOpacity=".82" />
+              <path
+                d={globalLandPath}
+                fill="url(#world-dots)"
+                stroke="#3b6782"
+                strokeOpacity=".46"
+                strokeWidth="0.7"
+                strokeLinejoin="round"
+              />
+
+              {/* Global shipping & air corridors from Indonesia Origin Hub (558, 264) */}
+              <g
+                className="route-dash"
+                fill="none"
+                stroke="#43d7c5"
+                strokeOpacity=".46"
+                strokeWidth="1.35"
+                strokeDasharray="4 7"
+              >
+                {/* Indonesia -> Singapura -> Suez -> Rotterdam (Eropa) */}
+                <path d="M558 264 C500 248 422 204 349 115" />
+                {/* Indonesia -> Jebel Ali / Dubai (Timur Tengah) */}
+                <path d="M558 264 C516 244 480 218 450 189" />
+                {/* Indonesia -> Shanghai & Tokyo (Asia Timur) */}
+                <path d="M558 264 C562 224 570 198 582 173" />
+                <path d="M558 264 C586 226 605 196 618 162" />
+                {/* Indonesia -> Los Angeles & New York (Amerika Utara) */}
+                <path d="M558 264 C410 86 235 88 105 166" />
+                <path d="M558 264 C430 64 285 68 193 148" />
+                {/* Indonesia -> Sydney (Australia) */}
+                <path d="M558 264 C592 286 618 306 641 330" />
+              </g>
+
+              {/* Origin Hub: Indonesia (Jakarta & Surabaya) */}
+              <circle cx="558" cy="264" r="46" fill="url(#network-glow)" />
+              <circle cx="558" cy="264" r="14" fill="none" stroke="#f5a524" strokeOpacity=".45" />
+              <circle cx="558" cy="264" r="5" fill="#f5a524" />
+
+              {/* Destination corridor nodes */}
+              <g fill="#43d7c5">
+                {/* Eropa: Rotterdam */}
+                <circle cx="349" cy="115" r="3.4" />
+                <circle cx="349" cy="115" r="8" fill="none" stroke="#43d7c5" strokeOpacity=".28" />
+                {/* Timur Tengah: Jebel Ali / Dubai */}
+                <circle cx="450" cy="189" r="3.2" />
+                {/* Asia Tenggara: Singapura */}
+                <circle cx="546" cy="245" r="2.8" />
+                {/* Asia Timur: Shanghai & Tokyo */}
+                <circle cx="582" cy="173" r="3.2" />
+                <circle cx="618" cy="162" r="3.2" />
+                {/* Amerika Utara: Los Angeles & New York */}
+                <circle cx="105" cy="166" r="3.4" />
+                <circle cx="193" cy="148" r="3" />
+                {/* Australia: Sydney */}
+                <circle cx="641" cy="330" r="3" />
+              </g>
+
+              {/* Geographically accurate corridor labels */}
+              <g fontFamily="var(--font-mono)" letterSpacing="1">
+                <text x="105" y="132" fill="#9fb4c9" fontSize="8" fontWeight="600">AMERIKA UTARA</text>
+                <text x="105" y="143" fill="#688199" fontSize="6.8">LAX · NYC</text>
+
+                <text x="315" y="96" fill="#9fb4c9" fontSize="8" fontWeight="600">EROPA</text>
+                <text x="315" y="106" fill="#688199" fontSize="6.8">RTM · HAM · AMS</text>
+
+                <text x="412" y="177" fill="#9fb4c9" fontSize="7.5" fontWeight="600">TIMUR TENGAH</text>
+                <text x="412" y="186" fill="#688199" fontSize="6.5">JEA · DXB</text>
+
+                <text x="572" y="142" fill="#9fb4c9" fontSize="8" fontWeight="600">ASIA TIMUR</text>
+                <text x="572" y="152" fill="#688199" fontSize="6.8">SIN · PVG · TYO</text>
+
+                <text x="482" y="286" fill="#f5a524" fontSize="7.8" fontWeight="700">INDONESIA HUB</text>
+                <text x="482" y="296" fill="#b79968" fontSize="6.5">JKT · SUB</text>
+
+                <text x="590" y="348" fill="#7f93aa" fontSize="7.5">AUSTRALIA</text>
+              </g>
             </svg>
-            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#5f748b]"><span>Indonesia origin hub · Jakarta &amp; Surabaya<span data-demo> · demo</span></span><span>38 negara tujuan<span data-demo> · demo</span></span></div>
+            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#7a90a7]"><span>Indonesia origin hub · Jakarta &amp; Surabaya<span data-demo> · demo</span></span><span>38 negara tujuan<span data-demo> · demo</span></span></div>
           </Reveal>
         </div>
       </section>
