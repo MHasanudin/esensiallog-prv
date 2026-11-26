@@ -7,7 +7,7 @@ const modeData = {
   ocean: {
     label: "Esensial Ocean",
     name: "Kapal DEMO-0001",
-    productionName: "Kapal Esensial Ocean",
+    productionName: "MV Esensial Nusantara",
     route: "SURABAYA → SINGAPURA → ROTTERDAM",
     vessel: "DEMO-0001 · 24,6 kn",
     productionVessel: "24,6 kn",

@@ -6,7 +6,7 @@
  * dan kontak di section lain tetap berlabel demo/placeholder sampai diverifikasi.
  */
 export const copy = {
-  heroEyebrow: "Mitra logistik end-to-end",
+  heroEyebrow: "Freight forwarding · Udara · Laut · Darat",
   heroSubtitle:
     "Freight forwarding end-to-end dari Indonesia ke seluruh dunia. Quote all-in dalam 1×24 jam, tracking per milestone, satu PIC dari pickup sampai tiba.",
   serviceIntro:

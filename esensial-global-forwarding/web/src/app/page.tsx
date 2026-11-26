@@ -37,16 +37,17 @@ export default function HomePage() {
     <main>
       <section className="hero-surface relative overflow-hidden text-white" id="beranda">
         <div className="relative mx-auto w-[min(1240px,calc(100%-2rem))]">
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa] sm:text-[9px]">
-            <span className="inline-flex items-center gap-2"><i className="status-dot" /> ESENSIAL // Satu titik koordinasi</span>
-            <span data-demo>Prototype v2.0 · Data demonstrasi</span>
+          <div className="flex flex-wrap items-center justify-end gap-3 pt-4 font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa] sm:text-[9px]" data-demo>
+            <span>Prototype v2.0 · Data demonstrasi</span>
           </div>
 
-          <div className="grid items-center gap-4 pb-8 pt-12 lg:min-h-[660px] lg:grid-cols-[.9fr_1.1fr] lg:gap-6 lg:pb-10 lg:pt-10">
+          <div className="grid items-center gap-4 pb-8 pt-10 lg:min-h-[640px] lg:grid-cols-[.9fr_1.1fr] lg:gap-6 lg:pb-10 lg:pt-8">
             <Reveal immediate className="relative z-10 pb-0 lg:pb-12">
               <p className="eyebrow">{copy.heroEyebrow}</p>
-              <h1 className="text-[clamp(42px,5.3vw,76px)] font-extrabold leading-[1.02] tracking-[-0.055em]">
-                Sampai ke Mana Pun,<br /><span className="text-brand-amber">Tetap Esensial.</span>
+              <h1 className="text-[clamp(36px,4.2vw,60px)] font-extrabold leading-[1.06] tracking-[-0.03em]">
+                <span className="sm:whitespace-nowrap">Sampai ke Mana Pun,</span>
+                <br />
+                <span className="text-brand-amber">Tetap Esensial.</span>
               </h1>
               <p className="mt-6 max-w-[540px] text-[15px] leading-7 text-[#aebed0] sm:text-base sm:leading-8">{copy.heroSubtitle}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -56,23 +57,28 @@ export default function HomePage() {
               <ul className="mt-8 grid gap-3 text-[13px] text-[#d3dce6]">
                 <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-brand-cyan" /> Quote all-in, tanpa biaya kejutan</li>
                 <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-brand-cyan" /> Tracking per milestone, update proaktif</li>
-                <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-brand-cyan" /> Satu PIC dari pickup sampai POD</li>
+                <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-brand-cyan" /> Satu PIC dari pickup sampai POD · respons &lt; 15 menit</li>
               </ul>
             </Reveal>
 
             <Reveal immediate delay={0.08}><ShipScene /></Reveal>
           </div>
 
-          <div className="relative z-10 grid gap-0 border-t border-white/10 py-5 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center sm:gap-4">
+          <div className="relative z-10 grid gap-2 border-t border-white/10 py-5 sm:grid-cols-[auto_1fr_auto_1fr_auto] sm:items-center sm:gap-5">
             {[
               ["Asal", "Surabaya"],
               ["Transit", "Singapura"],
-              ["Tujuan", "Jebel Ali"],
+              ["Tujuan", "Rotterdam"],
             ].map(([label, value], index) => (
-              <div className="flex items-center gap-3 py-2 sm:py-0" key={label}>
-                <i className="h-2 w-2 rounded-full border border-brand-cyan bg-brand-cyan/10" />
-                <div><span className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#70859c]">{label}</span><strong className="mt-1 block text-[11px] text-[#dbe5ee]">{value}<span data-demo> · demo</span></strong></div>
-                {index < 2 && <span className="route-line ml-4 hidden flex-1 sm:block" />}
+              <div className="contents" key={label}>
+                <div className="flex items-center gap-3 py-1.5 sm:py-0">
+                  <i className="h-2 w-2 rounded-full border border-brand-cyan bg-brand-cyan/10" />
+                  <div>
+                    <span className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#70859c]">{label}</span>
+                    <strong className="mt-1 block text-[11px] text-[#dbe5ee]">{value}<span data-demo> · demo</span></strong>
+                  </div>
+                </div>
+                {index < 2 && <span className="route-line hidden w-full sm:block" />}
               </div>
             ))}
           </div>

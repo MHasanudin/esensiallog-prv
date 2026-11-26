@@ -21,7 +21,7 @@ const productionReferences: Record<string, string> = {
 };
 
 const productionVessels: Record<string, string> = {
-  "Kapal DEMO-0001": "Kapal Esensial Ocean",
+  "Kapal DEMO-0001": "MV Esensial Nusantara",
   "Penerbangan DEMO-0002": "Penerbangan Esensial Air",
   "Truk DEMO-0003": "Truk Esensial Land",
 };
