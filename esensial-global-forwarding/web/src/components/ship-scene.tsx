@@ -1,0 +1,143 @@
+import { Radio, Thermometer } from "lucide-react";
+
+export function ShipScene() {
+  return (
+    <div className="relative mt-2 min-h-[520px] w-full lg:mt-0 lg:min-h-[560px]" aria-label="Ilustrasi demo kapal kontainer">
+      <div className="absolute left-0 top-1 z-10 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#7f93aa]">
+        <span className="h-px w-7 bg-[#456079]" />
+        DEMO-0001 / Lorem ocean / Preview
+      </div>
+
+      <svg
+        className="ship-scene-art absolute inset-x-[-4%] top-10 z-[1] h-[calc(100%_-_2rem)] w-[108%] overflow-visible"
+        viewBox="0 0 900 560"
+        role="img"
+        aria-labelledby="ship-title ship-description"
+      >
+        <title id="ship-title">Lorem kapal kontainer</title>
+        <desc id="ship-description">Ilustrasi demonstrasi kapal kontainer di laut dengan panel data dummy.</desc>
+        <defs>
+          <linearGradient id="sea-gradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#0b2431" stopOpacity=".12" />
+            <stop offset="1" stopColor="#06121b" stopOpacity=".95" />
+          </linearGradient>
+          <linearGradient id="hull-gradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#26465d" />
+            <stop offset=".55" stopColor="#102b3e" />
+            <stop offset="1" stopColor="#071b2a" />
+          </linearGradient>
+          <linearGradient id="deck-gradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#1b3b50" />
+            <stop offset="1" stopColor="#0c2638" />
+          </linearGradient>
+          <radialGradient id="radar-gradient">
+            <stop offset="0" stopColor="#43d7c5" stopOpacity=".14" />
+            <stop offset="1" stopColor="#43d7c5" stopOpacity="0" />
+          </radialGradient>
+          <filter id="ship-shadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="18" stdDeviation="14" floodColor="#000" floodOpacity=".45" />
+          </filter>
+          <filter id="node-glow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <g id="cargo-box">
+            <polygon points="0,10 12,0 78,0 66,10" fill="currentColor" />
+            <polygon points="0,10 66,10 66,42 0,42" fill="currentColor" opacity=".82" />
+            <polygon points="66,10 78,0 78,32 66,42" fill="currentColor" opacity=".58" />
+            <path d="M8 14v24M18 14v24M28 14v24M38 14v24M48 14v24M58 14v24M4 20h60M4 29h60" stroke="#031018" strokeOpacity=".24" />
+          </g>
+        </defs>
+
+        <circle cx="450" cy="350" r="245" fill="url(#radar-gradient)" />
+        <g fill="none" stroke="#5d91a4" strokeOpacity=".15">
+          <circle cx="450" cy="350" r="115" /><circle cx="450" cy="350" r="185" /><circle cx="450" cy="350" r="255" />
+          <path d="M170 350h560M450 90v520" />
+        </g>
+        <g className="radar-sweep" opacity=".35">
+          <path d="M450 350 610 160A310 310 0 0 1 720 350Z" fill="url(#radar-gradient)" />
+          <path d="M450 350 620 180" stroke="#43d7c5" strokeOpacity=".24" />
+        </g>
+        <path className="route-dash" d="M90 185C220 80 400 110 520 190S760 245 825 150" fill="none" stroke="#f5a524" strokeOpacity=".55" strokeWidth="1.5" />
+        <circle cx="90" cy="185" r="3" fill="#f5a524" /><circle cx="825" cy="150" r="3" fill="#43d7c5" />
+
+        <ellipse cx="455" cy="450" rx="330" ry="66" fill="url(#sea-gradient)" />
+        <g className="wave-line" fill="none" stroke="#43d7c5" strokeOpacity=".18" strokeWidth="1.2">
+          <path d="M75 430c80-20 130 18 210 0s130 18 210 0 130 18 210 0 130 18 210 0" />
+          <path d="M110 466c80-20 130 18 210 0s130 18 210 0 130 18 210 0 130 18 210 0" strokeOpacity=".1" />
+        </g>
+        <g className="wave-line wave-line-delayed" fill="none" stroke="#8cccd0" strokeOpacity=".1">
+          <path d="M30 406c80-20 130 18 210 0s130 18 210 0 130 18 210 0 130 18 210 0" />
+          <path d="M90 490c80-20 130 18 210 0s130 18 210 0 130 18 210 0" />
+        </g>
+
+        <g className="ship-float" filter="url(#ship-shadow)">
+          <path d="M151 357 687 345 785 385 711 445 255 452 156 407Z" fill="url(#hull-gradient)" />
+          <path d="m156 407 99 45 456-7 74-60-48-40-536 12Z" fill="#071927" opacity=".7" />
+          <path d="m151 357 536-12 98 40-48 40-585-2Z" fill="url(#deck-gradient)" />
+          <path d="m171 365 512-9 74 28-35 24-551-5Z" fill="#183e53" opacity=".7" />
+          <path d="M180 416 274 444 709 437" fill="none" stroke="#4c7188" strokeOpacity=".45" />
+
+          <g style={{ color: "#a75a37" }}><use href="#cargo-box" x="205" y="278" /><use href="#cargo-box" x="283" y="276" /><use href="#cargo-box" x="361" y="274" /><use href="#cargo-box" x="439" y="272" /><use href="#cargo-box" x="517" y="270" /></g>
+          <g style={{ color: "#d3a336" }}><use href="#cargo-box" x="188" y="312" /><use href="#cargo-box" x="266" y="310" /><use href="#cargo-box" x="344" y="308" /><use href="#cargo-box" x="422" y="306" /><use href="#cargo-box" x="500" y="304" /></g>
+          <g style={{ color: "#277d80" }}><use href="#cargo-box" x="224" y="250" /><use href="#cargo-box" x="302" y="248" /><use href="#cargo-box" x="380" y="246" /><use href="#cargo-box" x="458" y="244" /></g>
+          <g style={{ color: "#4c697d" }}><use href="#cargo-box" x="208" y="250" /><use href="#cargo-box" x="286" y="248" /><use href="#cargo-box" x="364" y="246" /></g>
+          <g style={{ color: "#b7773d" }}><use href="#cargo-box" x="194" y="285" /><use href="#cargo-box" x="272" y="283" /><use href="#cargo-box" x="350" y="281" /></g>
+          <g style={{ color: "#2c6570" }}><use href="#cargo-box" x="242" y="220" /><use href="#cargo-box" x="320" y="218" /><use href="#cargo-box" x="398" y="216" /></g>
+          <g style={{ color: "#c58f38" }}><use href="#cargo-box" x="228" y="180" /><use href="#cargo-box" x="306" y="178" /></g>
+          <g style={{ color: "#e8e8df" }}><use href="#cargo-box" x="389" y="177" /><use href="#cargo-box" x="467" y="175" /></g>
+          <g style={{ color: "#ad5c3e" }}><use href="#cargo-box" x="253" y="140" /><use href="#cargo-box" x="331" y="138" /></g>
+
+          <path d="m590 278 68-10 31 126-74 10Z" fill="#d5e0e7" />
+          <path d="m589 278 31-31 69-10-32 31Z" fill="#f3f6f8" />
+          <path d="m620 247 69-10 31 126-33 31Z" fill="#9db0bf" />
+          <path d="m604 280 13-14 65 10-13 14Z" fill="#102b3e" />
+          <path d="m611 298 13-14 65 10-13 14Z" fill="#183f55" />
+          <path d="m619 316 13-14 65 10-13 14Z" fill="#183f55" />
+          <path d="m626 334 13-14 65 10-13 14Z" fill="#183f55" />
+          <path d="m646 241 5-53 8-2-4 56Z" fill="#a9bac7" />
+          <path d="m653 187 20-5-4 14-18 4Z" fill="#f5a524" />
+          <path d="m184 350 504-7 21 9-525 6Z" fill="#e5e9e8" opacity=".18" />
+
+          <g transform="translate(432 291)"><circle r="18" fill="#071527" stroke="#43d7c5" strokeOpacity=".55" /><circle r="4" fill="#43d7c5" filter="url(#node-glow)" /><path d="M0-24v7M0 17v7M-24 0h7M17 0h7" stroke="#43d7c5" strokeOpacity=".7" /></g>
+          <g transform="translate(339 219)"><circle r="12" fill="#071527" stroke="#f5a524" strokeOpacity=".7" /><circle r="3" fill="#f5a524" filter="url(#node-glow)" /></g>
+        </g>
+
+        <g fill="#7f93aa" fontFamily="var(--font-mono)" fontSize="8" letterSpacing="1">
+          <text x="74" y="175">PORT A</text><text x="774" y="138">PORT B</text>
+        </g>
+      </svg>
+
+      <div className="hud-card absolute right-0 top-8 z-[6] w-[180px] p-3 sm:w-[226px] sm:p-4">
+        <div className="flex items-center justify-between gap-3 font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]">
+          <span>Vessel / DEMO-0001</span><span className="text-brand-cyan">● Lorem live</span>
+        </div>
+        <p className="mt-2.5 text-sm font-bold text-white">Vessel Lorem Ipsum</p>
+        <p className="mt-1 font-mono text-[9px] text-[#93a7bd]">Port A → Port B · Lorem ocean</p>
+        <div className="mt-3.5 grid grid-cols-2 gap-3 border-t border-white/10 pt-3">
+          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#70859c]">Status</span><strong className="mt-1 block font-mono text-[11px] font-medium text-white">Lorem on schedule</strong></div>
+          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#70859c]">ETA</span><strong className="mt-1 block font-mono text-[11px] font-medium text-white">Lorem 14.20</strong></div>
+        </div>
+      </div>
+
+      <div className="hud-card absolute bottom-14 left-0 z-[6] w-[165px] p-3 sm:w-[238px] sm:p-4">
+        <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]"><span>Lorem telemetry</span><span>68%</span></div>
+        <div className="mt-3.5 grid grid-cols-3 gap-3">
+          <div><span className="font-mono text-[7px] uppercase text-[#70859c]">Speed</span><strong className="mt-1 block font-mono text-[15px] font-medium text-white">24.6</strong></div>
+          <div><span className="font-mono text-[7px] uppercase text-[#70859c]">Distance</span><strong className="mt-1 block font-mono text-[15px] font-medium text-white">2.410</strong></div>
+          <div><span className="font-mono text-[7px] uppercase text-[#70859c]">Temp</span><strong className="mt-1 block font-mono text-[15px] font-medium text-white">22°C</strong></div>
+        </div>
+        <div className="mt-4 h-[3px] overflow-hidden rounded-full bg-white/10"><div className="h-full w-[68%] bg-brand-cyan" /></div>
+      </div>
+
+      <div className="hud-card absolute bottom-16 right-0 z-[6] w-[172px] border-brand-amber/30 bg-[#2d1d0f]/[0.82] p-3 sm:w-[238px] sm:p-4">
+        <div className="flex items-center gap-2.5 text-[#ffd18a]">
+          <span className="grid h-[30px] w-[30px] place-items-center rounded-md border border-brand-amber/30 bg-brand-amber/10"><Thermometer className="h-4 w-4" /></span>
+          <span><strong className="block text-[11px]">Lorem container watch</strong><small className="mt-1 block font-mono text-[8px] text-[#b69a72]">LOREM 2048 · Bay 07</small></span>
+        </div>
+        <p className="mt-3 text-[11px] leading-5 text-[#d6c4a7]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+        <a href="/tracking" className="mt-3 inline-flex items-center gap-1.5 font-mono text-[9px] font-semibold text-brand-amber">Lorem detail <Radio className="h-3 w-3" /></a>
+      </div>
+    </div>
+  );
+}

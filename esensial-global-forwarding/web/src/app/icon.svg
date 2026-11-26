@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120" viewBox="0 0 120 120">
+  <title>Untitled-1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect id="m-icon-block" x="0" y="0" width="120" height="120" fill="#0b1f3a"/>
+    <rect id="m-icon-stem" x="32" y="32" width="15.167" height="56" fill="#ffffff"/>
+    <polygon id="m-icon-a" points="32,32 75.167,32 88,44.833 32,44.833" fill="#ffffff"/>
+    <polygon id="m-icon-b" points="32,53.583 68.167,53.583 77.5,66.417 32,66.417" fill="#ffffff"/>
+    <polygon id="m-icon-c" points="32,75.167 75.167,75.167 88,88 32,88" fill="#ffffff"/>
+  </g>
+</svg>
