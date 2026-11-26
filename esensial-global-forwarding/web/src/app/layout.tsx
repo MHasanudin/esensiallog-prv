@@ -27,7 +27,8 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Esensial Global Forwarding — Development",
-  description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Development prototype.",
+  description:
+    "Freight forwarding end-to-end dari Indonesia ke seluruh dunia. Quote all-in, tracking per milestone, dan satu PIC dari pickup sampai tiba. Prototype development.",
   robots: {
     index: false,
     follow: false,

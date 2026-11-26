@@ -19,7 +19,7 @@ export function DevelopmentBanner() {
           <p>
             <strong className="font-bold">Website dalam pengembangan.</strong>{" "}
             <span className="text-[#d6c4a7]">
-              Seluruh konten, angka, kontak, dan data shipment bersifat placeholder/lorem ipsum.
+              Seluruh konten, angka, kontak, dan data shipment adalah data demo dan placeholder, bukan untuk publikasi.
             </span>
           </p>
         </div>

@@ -11,10 +11,10 @@ describe("TrackingSearch", () => {
     render(<TrackingSearch shipments={demoShipments} />);
 
     await user.type(screen.getByRole("textbox", { name: "Nomor shipment demo" }), "demo-0001");
-    await user.click(screen.getByRole("button", { name: /Lorem Lacak/i }));
+    await user.click(screen.getByRole("button", { name: /Lacak Kiriman/i }));
 
     expect(screen.getByRole("status")).toHaveTextContent("DEMO-0001");
-    expect(screen.getByRole("status")).toHaveTextContent("Vessel Lorem Ipsum");
+    expect(screen.getByRole("status")).toHaveTextContent("Kapal DEMO-0001");
   });
 
   it("shows an empty state for an unknown reference", async () => {
@@ -22,8 +22,8 @@ describe("TrackingSearch", () => {
     render(<TrackingSearch shipments={demoShipments} />);
 
     await user.type(screen.getByRole("textbox", { name: "Nomor shipment demo" }), "DEMO-9999");
-    await user.click(screen.getByRole("button", { name: /Lorem Lacak/i }));
+    await user.click(screen.getByRole("button", { name: /Lacak Kiriman/i }));
 
-    expect(screen.getByRole("status")).toHaveTextContent("tidak ditemukan");
+    expect(screen.getByRole("status")).toHaveTextContent("belum ketemu");
   });
 });

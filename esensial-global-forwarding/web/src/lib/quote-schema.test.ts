@@ -7,8 +7,8 @@ const validQuote = {
   destination: "Port B",
   mode: "ocean" as const,
   weight: "850 kg",
-  cargo: "Lorem cargo",
-  name: "Lorem Persona",
+  cargo: "Kargo demo",
+  name: "Nama Demo",
   contact: "nama@example.com",
   notes: "",
 };

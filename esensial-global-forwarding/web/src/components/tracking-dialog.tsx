@@ -30,9 +30,9 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Lorem Tracking</DialogTitle>
+          <DialogTitle>Lacak Kiriman</DialogTitle>
           <DialogDescription>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Coba nomor demo DEMO-0001.
+            Masukkan nomor kiriman demo untuk melihat status dan posisi terakhir. Coba DEMO-0001.
           </DialogDescription>
         </DialogHeader>
         <div className="p-6">
@@ -48,7 +48,7 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
             />
             <Button type="submit" variant="dark" size="sm">
               <Search className="h-4 w-4" />
-              Lorem
+              Lacak
             </Button>
           </form>
           <p className="mt-3 font-mono text-[10px] leading-5 text-brand-steel">
@@ -76,13 +76,13 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
 
           {searched && !result && (
             <div className="mt-5 rounded-lg border border-[#efc2c2] bg-[#fff7f7] p-4 text-xs leading-6 text-[#9b3d3d]" role="status">
-              Lorem ipsum shipment tidak ditemukan. Gunakan DEMO-0001, DEMO-0002, atau DEMO-0003.
+              Nomor belum ketemu. Cek lagi, atau tanya PIC kamu langsung — kami balas cepat. Coba DEMO-0001, DEMO-0002, atau DEMO-0003.
             </div>
           )}
 
           <Button asChild variant="outline" size="sm" className="mt-5 w-full">
             <a href="/tracking">
-              Lorem halaman tracking <ArrowRight className="h-4 w-4" />
+              Buka halaman tracking <ArrowRight className="h-4 w-4" />
             </a>
           </Button>
         </div>

@@ -62,12 +62,12 @@ export function SiteHeader() {
             aria-label="Nomor telepon demo"
           >
             <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]">
-              Lorem Hotline
+              Hotline (demo)
             </span>
             <span className="mt-1 font-mono text-[11px] font-semibold text-white">+62 00 0000 0000</span>
           </a>
           <Button asChild size="sm" className="hidden md:inline-flex">
-            <Link href="#quote">Lorem Quote</Link>
+            <Link href="#quote">Minta Quote</Link>
           </Button>
           <Button
             variant="ghost"
@@ -106,12 +106,12 @@ export function SiteHeader() {
                   className="rounded-md px-3 py-3 text-left text-sm text-[#c5d1df] transition-colors hover:bg-white/5 hover:text-white"
                   onClick={() => setMenuOpen(false)}
                 >
-                  Lorem Tracking
+                  Lacak Kiriman
                 </button>
               }
             />
             <Button asChild className="mt-2" onClick={() => setMenuOpen(false)}>
-              <Link href="#quote">Lorem Quote</Link>
+              <Link href="#quote">Minta Quote</Link>
             </Button>
           </div>
         </nav>

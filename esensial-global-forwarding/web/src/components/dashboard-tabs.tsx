@@ -5,39 +5,39 @@ import { ArrowUpRight, Plane, Ship, Truck } from "lucide-react";
 
 const modeData = {
   ocean: {
-    label: "Lorem ocean freight",
-    name: "Vessel Lorem Ipsum",
-    route: "PORT A → PORT C → PORT B",
-    vessel: "DEMO-0001 · 24.6 kn",
+    label: "Esensial Ocean",
+    name: "Kapal DEMO-0001",
+    route: "SURABAYA → SINGAPURA → ROTTERDAM",
+    vessel: "DEMO-0001 · 24,6 kn",
     events: [
-      ["Lorem departed origin port", "Lorem 18 Nov, 21.40"],
-      ["Lorem transit at Port C", "Lorem 22 Nov, 06.15"],
-      ["Lorem customs pre-check complete", "Lorem 23 Nov, 11.30"],
-      ["Lorem ETA Port B", "Lorem 28 Nov, 14.20"],
+      ["Berangkat dari pelabuhan asal", "18 Nov, 21.40"],
+      ["Transit di Singapura", "22 Nov, 06.15"],
+      ["Pre-clearance selesai", "23 Nov, 11.30"],
+      ["ETA Rotterdam", "28 Nov, 14.20"],
     ],
   },
   air: {
-    label: "Lorem air freight",
-    name: "Lorem Flight 0002",
-    route: "PORT A → PORT E → PORT D",
-    vessel: "DEMO-0002 · 910 km/h",
+    label: "Esensial Air",
+    name: "Penerbangan DEMO-0002",
+    route: "JAKARTA → DUBAI → AMSTERDAM",
+    vessel: "DEMO-0002 · 910 km/j",
     events: [
-      ["Lorem cargo received", "Lorem 24 Nov, 08.10"],
-      ["Lorem export clearance complete", "Lorem 24 Nov, 11.25"],
-      ["Lorem departed Port A", "Lorem 24 Nov, 18.40"],
-      ["Lorem ETA Port D", "Lorem 25 Nov, 06.15"],
+      ["Kargo diterima", "24 Nov, 08.10"],
+      ["Clearance ekspor selesai", "24 Nov, 11.25"],
+      ["Berangkat dari Jakarta", "24 Nov, 18.40"],
+      ["ETA Amsterdam", "25 Nov, 06.15"],
     ],
   },
   land: {
-    label: "Lorem land freight",
-    name: "Lorem Truck 0003",
-    route: "WAREHOUSE A → HUB C → WAREHOUSE B",
-    vessel: "DEMO-0003 · 62 km/h",
+    label: "Esensial Land",
+    name: "Truk DEMO-0003",
+    route: "GUDANG A → HUB C → GUDANG B",
+    vessel: "DEMO-0003 · 62 km/j",
     events: [
-      ["Lorem pickup completed", "Lorem 24 Nov, 07.30"],
-      ["Lorem arrived at hub", "Lorem 24 Nov, 13.15"],
-      ["Lorem cross-dock complete", "Lorem 24 Nov, 14.05"],
-      ["Lorem ETA Warehouse B", "Lorem 24 Nov, 21.30"],
+      ["Pickup selesai", "24 Nov, 07.30"],
+      ["Tiba di hub", "24 Nov, 13.15"],
+      ["Cross-dock selesai", "24 Nov, 14.05"],
+      ["ETA Gudang B", "24 Nov, 21.30"],
     ],
   },
 };
@@ -59,11 +59,11 @@ export function DashboardTabs() {
       <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
         <div className="flex items-center gap-2.5 text-[11px] font-bold text-[#d8e3ec]">
           <span className="grid h-5 w-5 place-items-center rounded-sm bg-brand-amber font-extrabold text-brand-night">E</span>
-          Lorem Control Tower
+          Esensial Control Tower
         </div>
         <span className="font-mono text-[8px] tracking-wider text-[#61778e]">DATA DEMO · REFRESH 60s</span>
       </div>
-      <div className="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2" role="tablist" aria-label="Lorem mode transport">
+      <div className="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2" role="tablist" aria-label="Mode transport">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -102,9 +102,9 @@ export function DashboardTabs() {
             <circle cx="95" cy="145" r="4" fill="#43d7c5" /><circle cx="432" cy="175" r="4" fill="#f5a524" /><circle cx="535" cy="260" r="4" fill="#43d7c5" />
             <circle cx="300" cy="150" r="18" fill="#43d7c5" fillOpacity=".07" stroke="#43d7c5" strokeOpacity=".2" />
           </svg>
-          <span className="absolute left-[13%] top-[27%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">PORT A</span>
-          <span className="absolute left-[56%] top-[38%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">PORT C</span>
-          <span className="absolute bottom-[20%] right-[10%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">PORT B</span>
+          <span className="absolute left-[13%] top-[27%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">SURABAYA</span>
+          <span className="absolute left-[56%] top-[38%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">SINGAPURA</span>
+          <span className="absolute bottom-[20%] right-[10%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">ROTTERDAM</span>
           <span className="absolute left-[42%] top-[47%] inline-flex items-center gap-1.5 rounded border border-brand-cyan/25 bg-[#05141c]/[0.9] px-2 py-1.5 font-mono text-[7px] text-brand-cyan"><ArrowUpRight className="h-3 w-3" />{data.vessel}</span>
         </div>
         <div className="flex flex-col">
