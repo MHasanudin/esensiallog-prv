@@ -108,7 +108,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-brand-mist py-20 sm:py-24" id="tentang">
+      <section className="scroll-mt-16 bg-brand-mist py-20 sm:py-24" id="tentang">
         <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
           <Reveal>
             <p className="eyebrow">{copy.aboutEyebrow}</p>
@@ -190,7 +190,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 sm:py-24" id="layanan">
+      <section className="scroll-mt-16 bg-white py-20 sm:py-24" id="layanan">
         <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div><p className="eyebrow">Layanan utama</p><h2 className="section-title">Tiga Jalur.<br />Satu Standar.</h2></div>
@@ -216,7 +216,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="control-surface relative overflow-hidden py-20 text-white sm:py-24" id="control-tower">
+      <section className="control-surface relative scroll-mt-16 overflow-hidden py-20 text-white sm:py-24" id="control-tower">
         <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-center gap-12 lg:grid-cols-[.78fr_1.22fr] lg:gap-16">
           <Reveal>
             <p className="eyebrow text-[#8fa3ba]">Visibilitas kiriman</p>
@@ -237,26 +237,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-brand-mist py-20 sm:py-24" id="cara-kerja">
+      <section className="scroll-mt-16 bg-white py-20 sm:py-24" id="layanan-tambahan">
         <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-            <div><p className="eyebrow">Cara kerja</p><h2 className="section-title">Empat Langkah.<br />Tanpa Drama.</h2></div>
-            <p className="max-w-[360px] text-sm leading-7 text-brand-steel">{copy.processIntro}</p>
+            <div><p className="eyebrow">Layanan &amp; kapabilitas armada</p><h2 className="section-title">Detail Kecil.<br />Dampak Besar.</h2></div>
+            <p className="max-w-[420px] text-sm leading-7 text-brand-steel">{copy.additionalIntro}</p>
           </Reveal>
-          <Reveal className="grid md:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step, index) => (
-              <article key={step.number} className="relative pb-8 pr-6 md:pb-0 md:pr-8 lg:pl-8 [&:not(:last-child)]:border-b [&:not(:last-child)]:border-[#d7dfe8] lg:[&:not(:last-child)]:border-b-0 lg:[&:not(:first-child)]:border-l">
-                <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-[#ccd7e3] bg-white font-mono text-[10px] font-semibold text-brand-navy">{step.number}</span>
-                {index < processSteps.length - 1 && <span className="absolute left-10 right-0 top-5 hidden h-px bg-[#d7dfe8] lg:block" />}
-                <h3 className="mt-6 text-lg tracking-tight md:mt-0 md:pl-0 lg:mt-6">{step.title}</h3>
-                <p className="mt-2 text-xs leading-6 text-brand-steel">{step.description}</p>
+          <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {additionalServices.map((service, index) => {
+              const Icon = additionalIcons[index];
+              return <article key={service.title} className="border-t-2 border-brand-navy pt-7"><Icon className="h-7 w-7 text-brand-navy" /><h3 className="mb-2.5 mt-8 text-base">{service.title}</h3><p className="text-xs leading-6 text-brand-steel">{service.description}</p></article>;
+            })}
+          </Reveal>
+          <Reveal delay={0.08} className="mt-12 grid gap-4 rounded-xl border border-brand-line bg-brand-mist p-6 md:grid-cols-3 sm:p-7">
+            {fleetCapabilities.map((item) => (
+              <article key={item.title} className="rounded-lg border border-brand-line bg-white p-5">
+                <span className="block font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-brand-steel">{item.tag}</span>
+                <h3 className="mt-2.5 text-[15px] font-bold tracking-tight text-brand-navy">{item.title}</h3>
+                <p className="mt-2 text-xs leading-6 text-brand-steel">{item.description}</p>
               </article>
             ))}
           </Reveal>
         </div>
       </section>
 
-      <section className="network-surface relative overflow-hidden py-20 text-white sm:py-24" id="jaringan">
+      <section className="network-surface relative scroll-mt-16 overflow-hidden py-20 text-white sm:py-24" id="jaringan">
         <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-center gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <Reveal>
             <p className="eyebrow text-[#8fa3ba]">Jaringan global</p>
@@ -370,31 +375,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 sm:py-24" id="layanan-tambahan">
-        <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
-          <Reveal className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-            <div><p className="eyebrow">Layanan &amp; kapabilitas armada</p><h2 className="section-title">Detail Kecil.<br />Dampak Besar.</h2></div>
-            <p className="max-w-[420px] text-sm leading-7 text-brand-steel">{copy.additionalIntro}</p>
-          </Reveal>
-          <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {additionalServices.map((service, index) => {
-              const Icon = additionalIcons[index];
-              return <article key={service.title} className="border-t-2 border-brand-navy pt-7"><Icon className="h-7 w-7 text-brand-navy" /><h3 className="mb-2.5 mt-8 text-base">{service.title}</h3><p className="text-xs leading-6 text-brand-steel">{service.description}</p></article>;
-            })}
-          </Reveal>
-          <Reveal delay={0.08} className="mt-12 grid gap-4 rounded-xl border border-brand-line bg-brand-mist p-6 md:grid-cols-3 sm:p-7">
-            {fleetCapabilities.map((item) => (
-              <article key={item.title} className="rounded-lg border border-brand-line bg-white p-5">
-                <span className="block font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-brand-steel">{item.tag}</span>
-                <h3 className="mt-2.5 text-[15px] font-bold tracking-tight text-brand-navy">{item.title}</h3>
-                <p className="mt-2 text-xs leading-6 text-brand-steel">{item.description}</p>
-              </article>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-brand-mist py-20 sm:py-24" id="bukti">
+      <section className="scroll-mt-16 bg-brand-mist py-20 sm:py-24" id="bukti">
         <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] gap-7 lg:grid-cols-[1.02fr_.98fr]">
           <Reveal className="relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-xl bg-brand-navy p-8 text-white sm:p-11">
             <span aria-hidden="true" className="absolute -right-4 -top-24 font-serif text-[360px] leading-none text-white/[0.04]">“</span>
@@ -479,7 +460,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 sm:py-24" id="faq">
+      <section className="scroll-mt-16 bg-brand-mist py-20 sm:py-24" id="cara-kerja">
+        <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
+          <Reveal className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div><p className="eyebrow">Cara kerja</p><h2 className="section-title">Empat Langkah.<br />Tanpa Drama.</h2></div>
+            <p className="max-w-[360px] text-sm leading-7 text-brand-steel">{copy.processIntro}</p>
+          </Reveal>
+          <Reveal className="grid md:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((step, index) => (
+              <article key={step.number} className="relative pb-8 pr-6 md:pb-0 md:pr-8 lg:pl-8 [&:not(:last-child)]:border-b [&:not(:last-child)]:border-[#d7dfe8] lg:[&:not(:last-child)]:border-b-0 lg:[&:not(:first-child)]:border-l">
+                <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-[#ccd7e3] bg-white font-mono text-[10px] font-semibold text-brand-navy">{step.number}</span>
+                {index < processSteps.length - 1 && <span className="absolute left-10 right-0 top-5 hidden h-px bg-[#d7dfe8] lg:block" />}
+                <h3 className="mt-6 text-lg tracking-tight md:mt-0 md:pl-0 lg:mt-6">{step.title}</h3>
+                <p className="mt-2 text-xs leading-6 text-brand-steel">{step.description}</p>
+              </article>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="scroll-mt-16 bg-white py-20 sm:py-24" id="faq">
         <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-20">
           <Reveal><p className="eyebrow">FAQ</p><h2 className="section-title">Sebelum<br />Mulai Kirim.</h2><p className="mt-5 text-sm leading-7 text-brand-steel">{copy.faqIntro}</p><Link href="/tracking" className="mt-6 inline-flex items-center gap-2 text-[13px] font-bold text-brand-navy">Halaman tracking <ArrowRight className="h-4 w-4" /></Link></Reveal>
           <Reveal delay={0.08} className="border-t border-brand-line">
@@ -488,7 +488,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="quote-surface relative overflow-hidden py-20 text-white sm:py-24" id="quote">
+      <section className="quote-surface relative scroll-mt-16 overflow-hidden py-20 text-white sm:py-24" id="quote">
         <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-start gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <Reveal>
             <p className="eyebrow text-[#8fa3ba]">Mulai rute</p>

@@ -28,6 +28,7 @@ export function SiteFooter() {
               <li><Link href="/#control-tower" className="transition-colors hover:text-white">Control Tower</Link></li>
               <li><Link href="/#jaringan" className="transition-colors hover:text-white">Jaringan Global</Link></li>
               <li><Link href="/#bukti" className="transition-colors hover:text-white">Pengalaman Proyek</Link></li>
+              <li><Link href="/#cara-kerja" className="transition-colors hover:text-white">Cara Kerja</Link></li>
               <li><Link href="/#faq" className="transition-colors hover:text-white">FAQ</Link></li>
             </ul>
           </div>
