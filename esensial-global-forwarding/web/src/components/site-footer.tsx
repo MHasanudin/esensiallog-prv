@@ -31,19 +31,19 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#d9e3ec]">Kontak</h2>
-            <ul className="grid gap-2.5 text-[11px] leading-5 text-[#788da3]" data-demo>
-              <li><a href="tel:+620000000000">+62 00 0000 0000</a></li>
-              <li><a href="mailto:nama@example.com">nama@example.com</a></li>
-              <li>WhatsApp (demo): +62 00 0000 0000</li>
-              <li>Jam operasional (demo)</li>
+            <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#d9e3ec]">Kantor Pusat</h2>
+            <address className="not-italic text-[11px] leading-5 text-[#788da3]">
+              <p>Perkantoran Ruko Enggano Megah,</p>
+              <p>Jl. Enggano No. 11A, Tanjung Priok,</p>
+              <p>Jakarta Utara, DKI Jakarta 14310</p>
+            </address>
+            <ul className="mt-3 grid gap-2 text-[11px] leading-5 text-[#788da3]" data-demo>
+              <li><a href="tel:+620000000000">+62 00 0000 0000 (demo)</a></li>
+              <li><a href="mailto:nama@example.com">nama@example.com (demo)</a></li>
             </ul>
-            <ul className="grid gap-2.5 text-[11px] leading-5 text-[#788da3]" data-production>
-              <li>Operasional: Jakarta · Surabaya</li>
-              <li>Senin–Jumat, 08.00–17.00 WIB</li>
-              <li>Quote all-in &lt; 1×24 jam kerja</li>
-              <li><Link href="/#quote" className="text-[#c5d1df] transition-colors hover:text-white">Minta Quote &amp; Konsultasi →</Link></li>
-            </ul>
+            <p className="mt-3 text-[11px] leading-5 text-[#788da3]" data-production>
+              <Link href="/#quote" className="text-[#c5d1df] transition-colors hover:text-white">Minta Quote &amp; Konsultasi →</Link>
+            </p>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 font-mono text-[8px] tracking-wide text-[#4f6479] sm:flex-row sm:items-center sm:justify-between">

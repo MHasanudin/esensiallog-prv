@@ -1,30 +1,29 @@
 /**
  * Copy dan data konten Esensial Global Forwarding.
  * Sumber kebenaran: 05-content-copy.md dan 01-brand-deck.md.
- *
- * Catatan development: angka operasional, testimoni, studi kasus, sertifikasi,
- * dan kontak di section lain tetap berlabel demo/placeholder sampai diverifikasi.
  */
 export const copy = {
   heroEyebrow: "Freight forwarding · Udara · Laut · Darat",
   heroSubtitle:
-    "Mitra freight forwarding end-to-end dari Indonesia ke pelabuhan dan bandara utama dunia. Quote all-in dalam 1×24 jam kerja, pelacakan per milestone, dan satu PIC dari pickup sampai kargo tiba.",
+    "Mitra logistik dan freight forwarding end-to-end dari Indonesia ke pelabuhan serta bandara utama dunia. Quote all-in dalam 1×24 jam kerja, pelacakan per milestone, dan satu PIC dari pickup sampai kargo tiba.",
   serviceIntro:
-    "Udara, laut, dan darat dikelola dalam satu sistem koordinasi. Harga all-in dirinci di depan, dokumen diperiksa sebelum kargo bergerak, dan update status masuk sebelum Anda bertanya.",
+    "Dari rantai dingin bersuhu terkontrol (cold chain), logistik 3PL, hingga pengiriman kargo proyek lintas negara — seluruh jalur laut, udara, dan darat dikelola dalam satu standar koordinasi.",
   controlIntro:
     "Satu layar untuk memantau setiap kiriman lintas moda. Lihat status per milestone, deteksi potensi keterlambatan lebih awal, dan hubungi langsung PIC yang bertanggung jawab.",
   processIntro:
     "Dari perhitungan biaya pertama sampai barang tiba di gudang tujuan. Empat tahapan terukur dengan satu PIC dan tanpa biaya kejutan di akhir.",
   networkIntro:
-    "Kami menghubungkan eksportir, importir, dan distributor di Indonesia dengan koridor utama Asia Timur, Timur Tengah, Eropa, dan Amerika Utara. Rute dan moda disusun mengikuti karakter kargo serta target lead time Anda.",
+    "Berpusat di Tanjung Priok, Jakarta Utara, kami menghubungkan eksportir, importir, dan pelaku industri dengan koridor utama Asia Tenggara, Asia Timur, Timur Tengah, Eropa, hingga Amerika Serikat.",
   additionalIntro:
-    "Kepabeanan, asuransi, pergudangan, hingga kargo proyek — ditangani oleh tim yang sama sejak tahap perencanaan.",
+    "Rantai dingin multi-suhu, logistik 3PL, kepabeanan, hingga mobilisasi proyek dan charter kapal — ditangani secara terintegrasi sejak tahap perencanaan.",
   faqIntro:
     "Pertanyaan yang paling sering muncul sebelum pengiriman. Masih ragu memilih FOB, CIF, atau kelengkapan dokumen ekspor-impor? Konsultasikan gratis dengan tim kami sebelum kirim.",
   quoteIntro:
     "Kirim detail rute dan kargo Anda sekarang. Tim kami membalas dengan quote all-in dalam 1×24 jam kerja, lengkap dengan rincian setiap komponen biaya.",
   footerAbout:
-    "Esensial Global Forwarding adalah mitra logistik dan freight forwarding lintas benua melalui jalur laut, udara, dan darat — dengan kepastian biaya all-in, pelacakan per milestone, dan satu PIC untuk setiap pengiriman.",
+    "Esensial Global Forwarding adalah mitra logistik dan freight forwarding lintas benua melalui jalur laut, udara, dan darat — melayani pengiriman kargo reguler, rantai dingin (cold chain), 3PL, hingga mobilisasi proyek internasional.",
+  headOfficeAddress:
+    "Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, Jakarta Utara, DKI Jakarta 14310",
   notFound:
     "Halaman yang Anda cari tidak ditemukan. Kembali ke beranda atau pantau posisi kiriman melalui halaman pelacakan.",
   trackingIntro:
@@ -39,16 +38,23 @@ export const navigation = [
   { label: "Cara Kerja", href: "/#cara-kerja" },
 ];
 
+export const networkStats = [
+  { value: "950.000+", label: "pengiriman kargo tuntas" },
+  { value: "38", label: "negara & koridor tujuan" },
+  { value: "8", label: "cabang & hub di Asia" },
+  { value: "99,2%", label: "on-time clearance" },
+];
+
 export const services = [
   {
     index: "01 / OCEAN",
     title: "Esensial Ocean",
     description:
-      "Pengiriman laut lintas benua dengan jadwal keberangkatan terukur dan kepastian ruang kontainer yang siap dilaporkan ke manajemen.",
+      "Pengiriman laut lintas negara dan angkutan antar pulau (inter-island) dengan kepastian ruang kontainer, jadwal terukur, serta dukungan kapal proyek.",
     items: [
-      "FCL (kontainer penuh) & LCL (konsolidasi terjadwal)",
+      "FCL, LCL & angkutan laut antar pulau (inter-island)",
       "Kontainer berpendingin (reefer) & kargo oversize (OOG)",
-      "Pre-clearance dokumen sebelum kapal sandar",
+      "Charter LCT / barge & pre-clearance kepabeanan",
     ],
     cta: "Hitung Rute Laut",
   },
@@ -56,11 +62,11 @@ export const services = [
     index: "02 / AIR",
     title: "Esensial Air",
     description:
-      "Jalur udara express, konsolidasi rutin, dan charter untuk pengiriman bernilai tinggi atau kargo yang tidak bisa menunggu.",
+      "Jalur udara express, konsolidasi terjadwal, dan pengiriman lintas negara maupun antar pulau untuk kargo bernilai tinggi yang tidak bisa menunggu.",
     items: [
-      "Air express & konfirmasi ruang di hari yang sama",
-      "Konsolidasi udara terjadwal untuk efisiensi biaya",
-      "Penanganan kargo darurat (AOG) & komponen kritis",
+      "Air freight lintas negara & antar pulau terjadwal",
+      "Express booking & konsolidasi kargo udara",
+      "Penanganan kargo darurat (AOG), farmasi & komponen kritis",
     ],
     cta: "Hitung Jalur Udara",
   },
@@ -68,11 +74,11 @@ export const services = [
     index: "03 / LAND",
     title: "Esensial Land",
     description:
-      "Armada trucking, container haulage pabrik–pelabuhan, dan distribusi lintas batas dengan satu titik koordinasi sampai gudang tujuan.",
+      "Transportasi darat terintegrasi dengan armada dry maupun berpendingin (cold chain), distribusi 3PL, kurir B2C, hingga angkutan lintas batas negara.",
     items: [
-      "Trucking pabrik–pelabuhan & container haulage",
-      "Distribusi darat lintas negara (cross-border)",
-      "Pengantaran door-to-door hingga gudang tujuan (POD)",
+      "Pengiriman berpendingin (cold chain multi-suhu) & dry box",
+      "Trucking pabrik–pelabuhan & logistik lintas negara (cross-border)",
+      "Logistik 3PL, kurir B2C & pengantaran door-to-door (POD)",
     ],
     cta: "Jadwalkan Armada Darat",
   },
@@ -107,25 +113,94 @@ export const processSteps = [
 
 export const additionalServices = [
   {
-    title: "Bea Cukai & PPJK",
+    title: "Bea Cukai & Kliring (PPJK)",
     description:
-      "Pemeriksaan HS code, perizinan, dan dokumen kepabeanan sejak sebelum barang berangkat agar tidak tertahan di pelabuhan.",
+      "Penanganan kepabeanan dan kliring profesional, verifikasi HS code, serta dokumentasi lengkap untuk pengiriman internasional yang lancar.",
   },
   {
-    title: "Asuransi Kargo All-Risk",
+    title: "Rantai Dingin (Cold Chain)",
     description:
-      "Perlindungan menyeluruh terhadap risiko perjalanan dengan nilai pertanggungan dan premi yang tercantum jelas di quote.",
+      "Distribusi bersuhu terkontrol dengan sistem kompartemen multi-suhu (chilled & frozen reefer) untuk menjaga mutu produk pangan dan farmasi.",
   },
   {
-    title: "Pergudangan & Konsolidasi",
+    title: "Pergudangan, 3PL & Kurir B2C",
     description:
-      "Penyimpanan sementara, stuffing, palletizing, dan konsolidasi muatan dengan pencatatan inventaris yang terpantau.",
+      "Penyimpanan aman dan skalabel, manajemen inventaris rantai pasok end-to-end (3PL), hingga pengantaran langsung ke pelanggan (B2C).",
   },
   {
-    title: "Project Cargo & Heavy Lift",
+    title: "Perpindahan Proyek & Marine",
     description:
-      "Perencanaan rute, perizinan khusus, dan pengawalan teknis untuk mesin industri serta kargo berdimensi besar.",
+      "Logistik khusus proyek kompleks, mobilisasi alat berat, cargo handling & stevedoring, serta solusi sewa/charter kapal LCT dan barge.",
   },
+];
+
+export const fleetCapabilities = [
+  {
+    tag: "COLD CHAIN · MULTI-TEMPERATURE",
+    title: "Armada Rantai Dingin (Reefer)",
+    description:
+      "Unit distribusi berpendingin dengan sistem kompartemen multi-suhu (chilled hingga frozen reefer) dan pemantauan suhu aktif sepanjang perjalanan.",
+  },
+  {
+    tag: "LAND FLEET · DRY & HEAVY",
+    title: "Armada Darat & Distribusi EV",
+    description:
+      "Kapabilitas unit lengkap mulai dari Blindvan, Grandmax, CDE/CDEL, CDD/CDDL, Tronton, Flat Track, hingga motor box listrik (EV) rendah emisi.",
+  },
+  {
+    tag: "MARINE · LCT & BARGE CHARTER",
+    title: "Kapabilitas Kapal LCT & Barge",
+    description:
+      "Solusi charter kapal LCT (Landing Craft Tank) dan barge dengan operasional terkontrol untuk mendukung mobilisasi kargo proyek dari darat ke laut.",
+  },
+];
+
+export const internationalProjects = [
+  {
+    route: "Jakarta → Baltimore (USA)",
+    title: "Mobilisasi Auger Bengalon – Houston",
+    client: "Schenker Logistic Indonesia",
+    scope: "International Project Movement",
+  },
+  {
+    route: "Jakarta → Malaysia",
+    title: "Mobilisasi Flat Track & Steel Plate",
+    client: "South East Asia Pipe Industries",
+    scope: "Cross-Border Project · Steel Plate",
+  },
+  {
+    route: "Malaysia ↔ Jakarta",
+    title: "Mobilisasi Pipa Industri Lintas Negara",
+    client: "South East Asia Pipe Industries",
+    scope: "Two-Way International Pipe Logistics",
+  },
+  {
+    route: "Surabaya → Kalimantan & Sumatera",
+    title: "Konstruksi Jhonlin & Transhipment Batubara",
+    client: "Wika Rekayasa Konstruksi · PT Dua Maju Makmur",
+    scope: "Cargo Handling, Stevedoring & Marine LCT",
+  },
+];
+
+export const trustedCustomers = [
+  "Nestlé",
+  "Coca-Cola",
+  "GSK",
+  "Transmart Carrefour",
+  "Meiji",
+  "Ferring Pharmaceuticals",
+  "Novapharin",
+  "Combiphar",
+  "APL · Zuellig Pharma",
+  "Sunpride",
+  "Sushi Hiro",
+  "Chateraise",
+  "Eatwell",
+  "Paskomnas",
+  "Meranini",
+  "South East Asia Pipe Industries",
+  "Schenker Logistic Indonesia",
+  "Wika Rekayasa Konstruksi",
 ];
 
 export const faqs = [
@@ -140,14 +215,14 @@ export const faqs = [
       "Maksimal 1×24 jam kerja sejak detail rute dan spesifikasi kargo kami terima. Setiap quote merinci komponen freight, clearance, trucking, serta handling di depan sehingga tidak ada tagihan tambahan tanpa persetujuan tertulis.",
   },
   {
+    question: "Apakah melayani pengiriman berpendingin (cold chain) dan kargo proyek?",
+    answer:
+      "Ya. Kami mengoperasikan armada rantai dingin multi-suhu (chilled & frozen reefer) untuk produk pangan maupun farmasi, serta divisi proyek & marine yang menangani mobilisasi pipa industri, steel plate, alat berat, hingga charter kapal LCT/barge lintas pulau dan lintas negara.",
+  },
+  {
     question: "Dokumen apa saja yang perlu disiapkan untuk ekspor atau impor?",
     answer:
       "Secara umum meliputi Commercial Invoice, Packing List, dan dokumen pendukung sesuai komoditas (seperti Certificate of Origin, Phytosanitary, atau MSDS). Sejak tahap booking, PIC kami mengirimkan checklist lengkap dan melakukan pre-clearance sebelum kargo diberangkatkan.",
-  },
-  {
-    question: "Apakah asuransi kargo wajib diambil?",
-    answer:
-      "Secara regulasi tidak selalu wajib, namun sangat kami rekomendasikan untuk pengiriman lintas pulau maupun lintas benua. Opsi asuransi kargo all-risk dapat langsung dimasukkan ke dalam quote awal agar biayanya transparan sejak awal.",
   },
   {
     question: "Bagaimana jika terjadi perubahan jadwal kapal atau penerbangan?",

@@ -25,8 +25,12 @@ import {
   additionalServices,
   copy,
   faqs,
+  fleetCapabilities,
+  internationalProjects,
+  networkStats,
   processSteps,
   services,
+  trustedCustomers,
 } from "@/content/site";
 import { globalLandPath } from "@/content/world-map-data";
 
@@ -86,18 +90,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#040b12] text-white" aria-label="Statistik jaringan demo">
+      <section className="border-y border-white/10 bg-[#040b12] text-white" aria-label="Statistik jaringan">
         <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] grid-cols-2 md:grid-cols-[1.25fr_repeat(4,1fr)]">
           <div className="col-span-2 flex items-center gap-3 border-b border-white/10 py-3.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa] md:col-span-1 md:border-b-0"><i className="status-dot" /><span data-demo>Esensial network / Data demo — belum diverifikasi</span><span data-production>Esensial network</span></div>
-          {[
-            ["1.200+", "shipment lintas benua"],
-            ["38", "negara tujuan"],
-            ["99,2%", "on-time clearance"],
-            ["11 mnt", "respons rata-rata"],
-          ].map(([value, label]) => (
-            <div key={label} className="border-b border-white/10 px-3 py-4 odd:border-l-0 even:border-l md:border-b-0 md:border-l md:px-5 md:py-5">
-              <strong className="block font-mono text-xl font-medium tracking-tight text-white sm:text-2xl">{value}</strong>
-              <span className="mt-1.5 block font-mono text-[7px] uppercase tracking-wider text-[#70859c] sm:text-[8px]">{label}</span>
+          {networkStats.map((stat) => (
+            <div key={stat.label} className="border-b border-white/10 px-3 py-4 odd:border-l-0 even:border-l md:border-b-0 md:border-l md:px-5 md:py-5">
+              <strong className="block font-mono text-xl font-medium tracking-tight text-white sm:text-2xl">{stat.value}</strong>
+              <span className="mt-1.5 block font-mono text-[7px] uppercase tracking-wider text-[#70859c] sm:text-[8px]">{stat.label}</span>
             </div>
           ))}
         </div>
@@ -272,13 +271,13 @@ export default function HomePage() {
                 <text x="572" y="142" fill="#9fb4c9" fontSize="8" fontWeight="600">ASIA TIMUR</text>
                 <text x="572" y="152" fill="#688199" fontSize="6.8">SIN · PVG · TYO</text>
 
-                <text x="482" y="286" fill="#f5a524" fontSize="7.8" fontWeight="700">INDONESIA HUB</text>
-                <text x="482" y="296" fill="#b79968" fontSize="6.5">JKT · SUB</text>
+                <text x="482" y="286" fill="#f5a524" fontSize="7.8" fontWeight="700">TANJUNG PRIOK HUB</text>
+                <text x="482" y="296" fill="#b79968" fontSize="6.5">JAKARTA · INDONESIA</text>
 
                 <text x="590" y="348" fill="#7f93aa" fontSize="7.5">AUSTRALIA</text>
               </g>
             </svg>
-            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#7a90a7]"><span>Indonesia origin hub · Jakarta &amp; Surabaya<span data-demo> · demo</span></span><span>38 negara tujuan<span data-demo> · demo</span></span></div>
+            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#7a90a7]"><span>Kantor pusat · Tanjung Priok, Jakarta Utara<span data-demo> · demo</span></span><span>38 negara &amp; 8 cabang Asia<span data-demo> · demo</span></span></div>
           </Reveal>
         </div>
       </section>
@@ -286,8 +285,8 @@ export default function HomePage() {
       <section className="bg-white py-20 sm:py-24" id="layanan-tambahan">
         <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-            <div><p className="eyebrow">Layanan tambahan</p><h2 className="section-title">Detail Kecil.<br />Dampak Besar.</h2></div>
-            <p className="max-w-[400px] text-sm leading-7 text-brand-steel">{copy.additionalIntro}</p>
+            <div><p className="eyebrow">Layanan &amp; kapabilitas armada</p><h2 className="section-title">Detail Kecil.<br />Dampak Besar.</h2></div>
+            <p className="max-w-[420px] text-sm leading-7 text-brand-steel">{copy.additionalIntro}</p>
           </Reveal>
           <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {additionalServices.map((service, index) => {
@@ -295,11 +294,20 @@ export default function HomePage() {
               return <article key={service.title} className="border-t-2 border-brand-navy pt-7"><Icon className="h-7 w-7 text-brand-navy" /><h3 className="mb-2.5 mt-8 text-base">{service.title}</h3><p className="text-xs leading-6 text-brand-steel">{service.description}</p></article>;
             })}
           </Reveal>
+          <Reveal delay={0.08} className="mt-12 grid gap-4 rounded-xl border border-brand-line bg-brand-mist p-6 md:grid-cols-3 sm:p-7">
+            {fleetCapabilities.map((item) => (
+              <article key={item.title} className="rounded-lg border border-brand-line bg-white p-5">
+                <span className="block font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-brand-steel">{item.tag}</span>
+                <h3 className="mt-2.5 text-[15px] font-bold tracking-tight text-brand-navy">{item.title}</h3>
+                <p className="mt-2 text-xs leading-6 text-brand-steel">{item.description}</p>
+              </article>
+            ))}
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-brand-mist py-20 sm:py-24" id="bukti">
-        <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] gap-7 lg:grid-cols-[1.08fr_.92fr]">
+        <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] gap-7 lg:grid-cols-[1.02fr_.98fr]">
           <Reveal className="relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-xl bg-brand-navy p-8 text-white sm:p-11">
             <span aria-hidden="true" className="absolute -right-4 -top-24 font-serif text-[360px] leading-none text-white/[0.04]">“</span>
             <blockquote className="relative max-w-[620px] text-[clamp(24px,3vw,38px)] font-semibold leading-[1.35] tracking-tight">“Barang sampai di Rotterdam sesuai jadwal, invoice sama dengan quote, dan kami tahu posisinya tanpa harus bertanya.”</blockquote>
@@ -307,21 +315,31 @@ export default function HomePage() {
             <div className="relative mt-9 flex items-center gap-3.5" data-production><span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/[0.06] font-mono text-[11px] text-brand-amber">RK</span><div><strong className="block text-xs">Rina Kusuma</strong><span className="mt-1 block text-[10px] text-[#a7b8ca]">Pemilik · Eksportir Kopi &amp; Kerajinan, Jawa Timur</span></div></div>
           </Reveal>
           <Reveal delay={0.08} className="rounded-xl border border-brand-line bg-white p-7 sm:p-9">
-            <span className="demo-label" data-demo>Studi kasus demo · belum diverifikasi</span>
-            <span className="demo-label" data-production>Studi kasus</span>
-            <h3 className="mt-6 text-2xl leading-tight tracking-tight">20ft Reefer<br />Surabaya → Jebel Ali</h3>
-            <p className="mb-7 mt-4 text-[13px] leading-7 text-brand-steel">Kargo reefer dikirim dengan pre-clearance dokumen sebelum berangkat. Status dipantau per milestone dan tidak ada biaya demurrage.</p>
-            <div className="grid grid-cols-3 gap-3 border-t border-brand-line pt-6"><div><strong className="block font-mono text-2xl font-medium">18</strong><span className="mt-1.5 block font-mono text-[7px] uppercase text-brand-steel">hari<span data-demo> · demo</span></span></div><div><strong className="block font-mono text-2xl font-medium">0</strong><span className="mt-1.5 block font-mono text-[7px] uppercase text-brand-steel">demurrage<span data-demo> · demo</span></span></div><div><strong className="block font-mono text-2xl font-medium">1</strong><span className="mt-1.5 block font-mono text-[7px] uppercase text-brand-steel">PIC<span data-demo> · demo</span></span></div></div>
+            <span className="demo-label" data-demo>Pengalaman proyek · data demo</span>
+            <span className="demo-label" data-production>Pengalaman proyek internasional</span>
+            <h3 className="mt-5 text-2xl leading-tight tracking-tight">Rekam Jejak Mobilisasi<br />Lintas Negara &amp; Benua</h3>
+            <ul className="mb-6 mt-5 grid gap-3">
+              {internationalProjects.map((project) => (
+                <li key={`${project.route}-${project.title}`} className="rounded-lg border border-brand-line bg-brand-mist/60 px-4 py-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[9px] font-semibold uppercase tracking-wider text-brand-navy">{project.route}</span>
+                    <span className="font-mono text-[8px] uppercase tracking-wider text-brand-steel">{project.scope}</span>
+                  </div>
+                  <strong className="mt-1 block text-xs text-brand-navy">{project.title}</strong>
+                  <span className="mt-0.5 block text-[11px] text-brand-steel">{project.client}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="grid grid-cols-3 gap-3 border-t border-brand-line pt-5"><div><strong className="block font-mono text-lg font-medium sm:text-xl">USA · MY</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">Koridor proyek<span data-demo> · demo</span></span></div><div><strong className="block font-mono text-lg font-medium sm:text-xl">LCT &amp; Heavy</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">Darat ke laut<span data-demo> · demo</span></span></div><div><strong className="block font-mono text-lg font-medium sm:text-xl">1 PIC</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">End-to-end<span data-demo> · demo</span></span></div></div>
           </Reveal>
         </div>
       </section>
 
-      <section className="border-y border-brand-line bg-white py-8" aria-label="Standar operasional dan kepatuhan">
+      <section className="border-y border-brand-line bg-white py-8" aria-label="Dipercaya oleh pelanggan lintas industri">
         <div className="mx-auto flex w-[min(1240px,calc(100%-2rem))] flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <p className="max-w-[200px] font-mono text-[8px] uppercase leading-5 tracking-wider text-brand-steel" data-demo>Standar &amp; kepatuhan<br />Belum diverifikasi · placeholder</p>
-          <p className="max-w-[200px] font-mono text-[8px] uppercase leading-5 tracking-wider text-brand-steel" data-production>Standar operasional<br />&amp; perlindungan kargo</p>
-          <div className="flex flex-wrap gap-2.5" data-demo>{["Sertifikasi Demo 01", "Sertifikasi Demo 02", "Sertifikasi Demo 03", "Sertifikasi Demo 04", "Sertifikasi Demo 05"].map((item) => <span key={item} className="rounded border border-brand-line px-3.5 py-2.5 font-mono text-[9px] font-medium text-[#53677c]">{item}</span>)}</div>
-          <div className="flex flex-wrap gap-2.5" data-production>{["Pre-Clearance Dokumen", "Asuransi Kargo All-Risk", "Quote All-In & SLA Tertulis", "Penanganan Kepabeanan / PPJK", "Tracking Milestone 24/7"].map((item) => <span key={item} className="rounded border border-brand-line px-3.5 py-2.5 font-mono text-[9px] font-medium text-[#53677c]">{item}</span>)}</div>
+          <p className="max-w-[200px] shrink-0 font-mono text-[8px] uppercase leading-5 tracking-wider text-brand-steel" data-demo>Pelanggan &amp; mitra<br />Referensi portofolio · demo</p>
+          <p className="max-w-[200px] shrink-0 font-mono text-[8px] uppercase leading-5 tracking-wider text-brand-steel" data-production>Dipercaya pelanggan<br />lintas industri</p>
+          <div className="flex flex-wrap gap-2">{trustedCustomers.map((customer) => <span key={customer} className="rounded border border-brand-line px-3 py-2 font-mono text-[9px] font-medium text-[#53677c]">{customer}</span>)}</div>
         </div>
       </section>
 
@@ -336,7 +354,7 @@ export default function HomePage() {
 
       <section className="quote-surface relative overflow-hidden py-20 text-white sm:py-24" id="quote">
         <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-start gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-          <Reveal><p className="eyebrow text-[#8fa3ba]">Mulai rute</p><h2 className="section-title">Siap Kirim?<br />Quote dalam 1×24 Jam.</h2><p className="mt-5 text-sm leading-7 text-[#93a7bd]">{copy.quoteIntro}</p><div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-demo><a href="tel:+620000000000" className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />+62 00 0000 0000 · nomor demo</a><a href="mailto:nama@example.com" className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />nama@example.com · email demo</a></div><div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-production><div className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />Balasan quote all-in maksimal 1×24 jam kerja</div><div className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />Konsultasi incoterms &amp; pre-clearance dokumen gratis</div></div></Reveal>
+          <Reveal><p className="eyebrow text-[#8fa3ba]">Mulai rute</p><h2 className="section-title">Siap Kirim?<br />Quote dalam 1×24 Jam.</h2><p className="mt-5 text-sm leading-7 text-[#93a7bd]">{copy.quoteIntro}</p><div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-demo><a href="tel:+620000000000" className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />+62 00 0000 0000 · nomor demo</a><a href="mailto:nama@example.com" className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />nama@example.com · email demo</a></div><div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-production><div className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 shrink-0 text-brand-cyan" />Balasan quote all-in maksimal 1×24 jam kerja</div><div className="flex items-center gap-2.5"><FileText className="h-4 w-4 shrink-0 text-brand-cyan" />Konsultasi incoterms &amp; pre-clearance dokumen gratis</div></div><div className="mt-6 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-xs leading-6 text-[#9eb2c7]"><span className="block font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]">Kantor Pusat</span><p className="mt-1 text-[#d4e0ec]">{copy.headOfficeAddress}</p></div></Reveal>
           <Reveal delay={0.08}><QuoteForm /></Reveal>
         </div>
       </section>

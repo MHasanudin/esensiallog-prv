@@ -3,23 +3,22 @@
 - **Versi:** 1.0
 - **Tanggal:** 26 November 2026
 - **Status:** Siap diimplementasikan ke `web/` · masih development, belum produksi
-- **Acuan:** `01-brand-deck.md` (source of truth Esensial) dan pola penulisan di projek Biforst
+- **Acuan:** `01-brand-deck.md` dan portofolio operasional perusahaan
 
 ---
 
 ## 1. Prinsip pengerjaan
 
 1. **Brand Esensial tetap Esensial.** Nama, logo "The Essential E", palet warna, tipografi, layout, komponen, animasi, dan routing tidak diubah.
-2. **Biforst hanya referensi pola.** Yang diadaptasi: cara membuka hero (eyebrow + judul dua baris + sub + dua CTA), pola deskripsi layanan satu kalimat + tiga bullet, pola angka statistik besar dengan label pendek, pola langkah "journey", dan pola penutup CTA. **Tidak ada satu pun data Biforst yang dipindahkan.**
-3. **Tidak mengklaim data palsu.** Angka operasional, testimoni, studi kasus, sertifikasi, dan kontak tetap diberi label **demo / belum diverifikasi** sesuai `04-implementation-plan.md` §1.1.
-4. **Bahasa Indonesia saja.** Tidak mengikuti fitur bilingual Biforst.
-5. **Jumlah elemen tidak berubah.** 3 kartu layanan, 4 langkah, 4 layanan tambahan, 5 FAQ, 4 angka trust, 3 kapal demo, 4 milestone per kapal — supaya layout tidak berubah.
+2. **Konten terintegrasi.** Menggabungkan tiga lini utama (`Esensial Ocean`, `Esensial Air`, `Esensial Land`) dengan kapabilitas rantai dingin (*cold chain*), logistik 3PL, kurir B2C, angkutan antar pulau, kepabeanan, pergudangan, serta perpindahan proyek & charter marine (LCT/barge).
+3. **Bahasa Indonesia saja.**
+4. **Struktur layout tidak berubah.**
 
 ---
 
 ## 2. Mapping sumber konten
 
-| Section di Esensial | Pola yang diambil dari Biforst | Isi final berasal dari |
+| Section di Esensial | Fokus pesan | Isi utama |
 |---|---|---|
 | Hero | Eyebrow, judul dua baris, sub-paragraf, dua CTA, tiga bullet | Brand deck §8 (tagline, headline, sub-headline, CTA) |
 | Trust strip | Angka besar + label pendek | Brand deck §8 angka **placeholder**, berlabel demo |
