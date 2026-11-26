@@ -6,6 +6,18 @@ import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { findDemoShipment, type Shipment } from "@/lib/tracking";
 
+const productionReferences: Record<string, string> = {
+  "DEMO-0001": "ESG-0001",
+  "DEMO-0002": "ESG-0002",
+  "DEMO-0003": "ESG-0003",
+};
+
+const productionVessels: Record<string, string> = {
+  "Kapal DEMO-0001": "Kapal Esensial Ocean",
+  "Penerbangan DEMO-0002": "Penerbangan Esensial Air",
+  "Truk DEMO-0003": "Truk Esensial Land",
+};
+
 export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
   const [reference, setReference] = React.useState("");
   const [result, setResult] = React.useState<Shipment | null>(null);
@@ -23,7 +35,7 @@ export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
         <input
           value={reference}
           onChange={(event) => setReference(event.target.value)}
-          placeholder="DEMO-0001"
+          placeholder="Nomor kiriman"
           aria-label="Nomor shipment demo"
           autoComplete="off"
           required
@@ -31,8 +43,11 @@ export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
         />
         <Button type="submit" variant="dark"><Search className="h-4 w-4" /> Lacak Kiriman</Button>
       </form>
-      <p className="mt-3 font-mono text-[10px] leading-5 text-brand-steel">
+      <p className="mt-3 font-mono text-[10px] leading-5 text-brand-steel" data-demo>
         Nomor demo yang tersedia: {shipments.map((shipment) => shipment.reference).join(", ")}. Data tidak terhubung ke provider nyata.
+      </p>
+      <p className="mt-3 font-mono text-[10px] leading-5 text-brand-steel" data-production>
+        Masukkan nomor kiriman untuk melihat status dan posisi terakhir.
       </p>
 
       {searched && result && (
@@ -40,16 +55,16 @@ export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
           <div className="flex flex-col gap-3 border-b border-brand-line bg-brand-mist px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-mono text-[9px] uppercase tracking-wider text-brand-steel">Kiriman</p>
-              <h2 className="mt-1 text-xl font-extrabold tracking-tight">{result.reference}</h2>
+              <h2 className="mt-1 text-xl font-extrabold tracking-tight"><span data-demo>{result.reference}</span><span data-production>{productionReferences[result.reference] ?? result.reference}</span></h2>
             </div>
-            <span className="w-fit rounded bg-brand-cyan/10 px-3 py-1.5 font-mono text-[9px] text-[#167e72]">{result.status}</span>
+            <span className="w-fit rounded bg-brand-cyan/10 px-3 py-1.5 font-mono text-[9px] text-[#167e72]"><span data-demo>{result.status}</span><span data-production>{result.status.replace(" · demo", "")}</span></span>
           </div>
           <div className="grid gap-6 p-6 md:grid-cols-[1fr_1.1fr]">
             <div>
               <dl className="grid gap-4 text-xs">
                 <div><dt className="text-brand-steel">Mode</dt><dd className="mt-1 font-semibold uppercase">{result.mode}</dd></div>
                 <div><dt className="text-brand-steel">Rute</dt><dd className="mt-1 font-semibold">{result.origin} → {result.destination}</dd></div>
-                <div><dt className="text-brand-steel">Kapal / flight</dt><dd className="mt-1 font-semibold">{result.vessel}</dd></div>
+                <div><dt className="text-brand-steel">Kapal / flight</dt><dd className="mt-1 font-semibold"><span data-demo>{result.vessel}</span><span data-production>{productionVessels[result.vessel] ?? result.vessel}</span></dd></div>
                 <div><dt className="text-brand-steel">Update terakhir</dt><dd className="mt-1 font-semibold">{result.lastUpdate}</dd></div>
                 <div><dt className="text-brand-steel">ETA</dt><dd className="mt-1 font-semibold">{result.eta}</dd></div>
               </dl>
@@ -73,7 +88,8 @@ export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
 
       {searched && !result && (
         <div className="mt-8 rounded-xl border border-[#efc2c2] bg-[#fff7f7] p-6 text-sm leading-6 text-[#9b3d3d]" role="status">
-          Nomor belum ketemu. Cek lagi, atau gunakan salah satu nomor demo di atas.
+          <span data-demo>Nomor belum ketemu. Cek lagi, atau gunakan salah satu nomor demo di atas.</span>
+          <span data-production>Nomor belum ketemu. Cek lagi, atau tanya PIC kamu langsung — kami balas cepat.</span>
         </div>
       )}
     </div>

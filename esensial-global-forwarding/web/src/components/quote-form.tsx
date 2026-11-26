@@ -66,7 +66,7 @@ export function QuoteForm() {
       <Field label="Catatan" error={errors.notes?.message} full>
         <textarea {...register("notes")} className={`${fieldClass} min-h-24 resize-y`} placeholder="Ceritakan kebutuhan kirimanmu..." />
       </Field>
-      <p className="text-[10px] leading-5 text-[#62788f] sm:col-span-2">
+      <p className="text-[10px] leading-5 text-[#62788f] sm:col-span-2" data-demo>
         Development prototype: form ini belum mengirim atau menyimpan data. Validasi berjalan di client menggunakan Zod.
       </p>
       <div className="sm:col-span-2">
@@ -75,7 +75,8 @@ export function QuoteForm() {
       {submitted && (
         <div className="flex items-start gap-2.5 rounded-md border border-brand-cyan/25 bg-brand-cyan/[0.08] p-4 text-xs leading-6 text-[#bdece5] sm:col-span-2" role="status">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
-          Masuk. Tim kami balas dengan quote lengkap dalam 1×24 jam kerja. Referensi demo: DEMO-Q-0001. Data tidak dikirim ke server pada prototype ini.
+          Masuk. Tim kami balas dengan quote lengkap dalam 1×24 jam kerja.
+          <span data-demo> Referensi demo: DEMO-Q-0001. Data tidak dikirim ke server pada prototype ini.</span>
         </div>
       )}
     </form>

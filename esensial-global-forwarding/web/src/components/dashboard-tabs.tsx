@@ -7,8 +7,10 @@ const modeData = {
   ocean: {
     label: "Esensial Ocean",
     name: "Kapal DEMO-0001",
+    productionName: "Kapal Esensial Ocean",
     route: "SURABAYA → SINGAPURA → ROTTERDAM",
     vessel: "DEMO-0001 · 24,6 kn",
+    productionVessel: "24,6 kn",
     events: [
       ["Berangkat dari pelabuhan asal", "18 Nov, 21.40"],
       ["Transit di Singapura", "22 Nov, 06.15"],
@@ -19,8 +21,10 @@ const modeData = {
   air: {
     label: "Esensial Air",
     name: "Penerbangan DEMO-0002",
+    productionName: "Penerbangan Esensial Air",
     route: "JAKARTA → DUBAI → AMSTERDAM",
     vessel: "DEMO-0002 · 910 km/j",
+    productionVessel: "910 km/j",
     events: [
       ["Kargo diterima", "24 Nov, 08.10"],
       ["Clearance ekspor selesai", "24 Nov, 11.25"],
@@ -31,8 +35,10 @@ const modeData = {
   land: {
     label: "Esensial Land",
     name: "Truk DEMO-0003",
+    productionName: "Truk Esensial Land",
     route: "GUDANG A → HUB C → GUDANG B",
     vessel: "DEMO-0003 · 62 km/j",
+    productionVessel: "62 km/j",
     events: [
       ["Pickup selesai", "24 Nov, 07.30"],
       ["Tiba di hub", "24 Nov, 13.15"],
@@ -61,7 +67,8 @@ export function DashboardTabs() {
           <span className="grid h-5 w-5 place-items-center rounded-sm bg-brand-amber font-extrabold text-brand-night">E</span>
           Esensial Control Tower
         </div>
-        <span className="font-mono text-[8px] tracking-wider text-[#61778e]">DATA DEMO · REFRESH 60s</span>
+        <span className="font-mono text-[8px] tracking-wider text-[#61778e]" data-demo>DATA DEMO · REFRESH 60s</span>
+        <span className="font-mono text-[8px] tracking-wider text-[#61778e]" data-production>REFRESH 60s</span>
       </div>
       <div className="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2" role="tablist" aria-label="Mode transport">
         {tabs.map((tab) => (
@@ -105,12 +112,14 @@ export function DashboardTabs() {
           <span className="absolute left-[13%] top-[27%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">SURABAYA</span>
           <span className="absolute left-[56%] top-[38%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">SINGAPURA</span>
           <span className="absolute bottom-[20%] right-[10%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">ROTTERDAM</span>
-          <span className="absolute left-[42%] top-[47%] inline-flex items-center gap-1.5 rounded border border-brand-cyan/25 bg-[#05141c]/[0.9] px-2 py-1.5 font-mono text-[7px] text-brand-cyan"><ArrowUpRight className="h-3 w-3" />{data.vessel}</span>
+          <span className="absolute left-[42%] top-[47%] inline-flex items-center gap-1.5 rounded border border-brand-cyan/25 bg-[#05141c]/[0.9] px-2 py-1.5 font-mono text-[7px] text-brand-cyan" data-demo><ArrowUpRight className="h-3 w-3" />{data.vessel}</span>
+          <span className="absolute left-[42%] top-[47%] inline-flex items-center gap-1.5 rounded border border-brand-cyan/25 bg-[#05141c]/[0.9] px-2 py-1.5 font-mono text-[7px] text-brand-cyan" data-production><ArrowUpRight className="h-3 w-3" />{data.productionVessel}</span>
         </div>
         <div className="flex flex-col">
           <div className="border-b border-white/10 p-4">
             <small className="font-mono text-[7px] uppercase tracking-[0.12em] text-[#61788f]">{data.label}</small>
-            <strong className="mt-2 block text-[13px] text-white">{data.name}</strong>
+            <strong className="mt-2 block text-[13px] text-white" data-demo>{data.name}</strong>
+            <strong className="mt-2 block text-[13px] text-white" data-production>{data.productionName}</strong>
             <p className="mt-1.5 font-mono text-[8px] text-[#7e93aa]">{data.route}</p>
           </div>
           <div className="px-4 py-1">

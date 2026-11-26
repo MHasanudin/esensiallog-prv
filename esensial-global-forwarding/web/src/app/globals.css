@@ -193,3 +193,8 @@ summary::-webkit-details-marker { display: none; }
     transition-duration: .01ms !important;
   }
 }
+
+/* Preview mode: label demo tampil di development, hilang di production. */
+[data-production] { display: none; }
+html[data-preview="production"] [data-demo] { display: none !important; }
+html[data-preview="production"] [data-production] { display: revert; }

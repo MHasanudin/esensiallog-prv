@@ -14,8 +14,8 @@ export default function TrackingPage() {
   return (
     <main className="min-h-[75vh] bg-brand-mist py-20 sm:py-24">
       <section className="mx-auto w-[min(960px,calc(100%-2rem))] text-center">
-        <p className="eyebrow justify-center">Lacak kiriman / Demo</p>
-        <h1 className="section-title">Lacak Kiriman<br />Demo.</h1>
+        <p className="eyebrow justify-center"><span data-demo>Lacak kiriman / Demo</span><span data-production>Lacak kiriman</span></p>
+        <h1 className="section-title"><span data-demo>Lacak Kiriman<br />Demo.</span><span data-production>Lacak Kiriman.</span></h1>
         <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-brand-steel">
           {copy.trackingIntro}
         </p>

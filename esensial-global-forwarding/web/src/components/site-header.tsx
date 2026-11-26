@@ -60,6 +60,7 @@ export function SiteHeader() {
             href="tel:+620000000000"
             className="hidden flex-col items-end leading-tight xl:flex"
             aria-label="Nomor telepon demo"
+            data-demo
           >
             <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]">
               Hotline (demo)

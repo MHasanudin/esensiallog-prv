@@ -32,7 +32,7 @@ export function SiteFooter() {
           </div>
           <div>
             <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#d9e3ec]">Kontak</h2>
-            <ul className="grid gap-2.5 text-[11px] leading-5 text-[#788da3]">
+            <ul className="grid gap-2.5 text-[11px] leading-5 text-[#788da3]" data-demo>
               <li><a href="tel:+620000000000">+62 00 0000 0000</a></li>
               <li><a href="mailto:nama@example.com">nama@example.com</a></li>
               <li>WhatsApp (demo): +62 00 0000 0000</li>
@@ -41,7 +41,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 font-mono text-[8px] tracking-wide text-[#4f6479] sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 Esensial Global Forwarding. Development prototype.</span>
+          <span>© 2026 Esensial Global Forwarding<span data-demo>. Development prototype.</span></span>
           <div className="flex gap-5"><span>Privasi</span><span>Syarat</span><span>Legal</span></div>
         </div>
       </div>

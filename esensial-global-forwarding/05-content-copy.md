@@ -146,6 +146,14 @@
 
 ---
 
-## 4. Gerbang publikasi
+## 4. Toggle preview development / production
+
+Banner development dilengkapi toggle **Development ↔ Produksi**:
+- **Development (default):** seluruh label demo/placeholder tampil seperti daftar di atas.
+- **Produksi:** semua elemen bertanda `data-demo` disembunyikan oleh CSS, elemen `data-production` ditampilkan sebagai penggantinya. Banner menyusut menjadi satu baris "Tampilan produksi aktif" dan tombol toggle tetap tersedia untuk kembali.
+- Pilihan disimpan di `localStorage` (`esensial-preview-mode`) dan diterapkan lewat `data-preview` pada `<html>`.
+- Toggle ini **hanya mengubah tampilan label**, bukan data. Data shipment demo tetap berfungsi dengan nomor `DEMO-000x` (di tampilan produksi hanya label teksnya yang diganti).
+
+## 5. Gerbang publikasi
 
 Copy di atas **belum boleh dipublish** sampai: kontak resmi diverifikasi, angka di trust strip memiliki sumber, testimoni & studi kasus mendapat persetujuan, sertifikasi dikonfirmasi, dan banner development + `noindex` dihapus.
