@@ -33,10 +33,10 @@ export const copy = {
 };
 
 export const navigation = [
-  { label: "Layanan", href: "#layanan" },
-  { label: "Control Tower", href: "#control-tower" },
-  { label: "Jaringan", href: "#jaringan" },
-  { label: "Cara Kerja", href: "#cara-kerja" },
+  { label: "Layanan", href: "/#layanan" },
+  { label: "Control Tower", href: "/#control-tower" },
+  { label: "Jaringan", href: "/#jaringan" },
+  { label: "Cara Kerja", href: "/#cara-kerja" },
 ];
 
 export const services = [

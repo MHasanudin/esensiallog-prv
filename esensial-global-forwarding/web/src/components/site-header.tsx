@@ -68,7 +68,7 @@ export function SiteHeader() {
             <span className="mt-1 font-mono text-[11px] font-semibold text-white">+62 00 0000 0000</span>
           </a>
           <Button asChild size="sm" className="hidden md:inline-flex">
-            <Link href="#quote">Minta Quote</Link>
+            <Link href="/#quote">Minta Quote</Link>
           </Button>
           <Button
             variant="ghost"
@@ -112,7 +112,7 @@ export function SiteHeader() {
               }
             />
             <Button asChild className="mt-2" onClick={() => setMenuOpen(false)}>
-              <Link href="#quote">Minta Quote</Link>
+              <Link href="/#quote">Minta Quote</Link>
             </Button>
           </div>
         </nav>
