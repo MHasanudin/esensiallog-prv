@@ -109,19 +109,21 @@ export default function HomePage() {
       </section>
 
       <section className="scroll-mt-16 bg-brand-mist py-20 sm:py-24" id="tentang">
-        <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-          <Reveal>
-            <p className="eyebrow">{copy.aboutEyebrow}</p>
-            <h2 className="section-title">
-              {copy.aboutTitle1}
-              <br />
-              {copy.aboutTitle2}
-            </h2>
-            <p className="mt-5 text-sm leading-7 text-brand-steel">{copy.aboutP1}</p>
-            <p className="mt-4 text-sm leading-7 text-brand-steel">{copy.aboutP2}</p>
+        <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] items-stretch gap-12 lg:grid-cols-[1.02fr_.98fr] lg:gap-14">
+          <Reveal className="flex flex-col justify-between">
+            <div>
+              <p className="eyebrow">{copy.aboutEyebrow}</p>
+              <h2 className="section-title">
+                {copy.aboutTitle1}
+                <br />
+                {copy.aboutTitle2}
+              </h2>
+              <p className="mt-5 text-sm leading-7 text-brand-steel">{copy.aboutP1}</p>
+              <p className="mt-4 text-sm leading-7 text-brand-steel">{copy.aboutP2}</p>
+            </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <article className="rounded-xl border border-brand-line bg-white p-5">
+              <article className="flex flex-col rounded-xl border border-brand-line bg-white p-5">
                 <div className="flex items-center gap-2.5">
                   <span className="grid h-8 w-8 place-items-center rounded-md bg-brand-mist text-brand-navy">
                     <Compass className="h-4 w-4" />
@@ -134,7 +136,7 @@ export default function HomePage() {
                 <p className="mt-1.5 text-xs leading-6 text-brand-steel">{copy.visionDesc}</p>
               </article>
 
-              <article className="rounded-xl border border-brand-line bg-white p-5">
+              <article className="flex flex-col rounded-xl border border-brand-line bg-white p-5">
                 <div className="flex items-center gap-2.5">
                   <span className="grid h-8 w-8 place-items-center rounded-md bg-brand-mist text-brand-navy">
                     <Target className="h-4 w-4" />
@@ -149,8 +151,8 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="grid gap-4">
-            <div className="relative h-[300px] overflow-hidden rounded-xl border border-brand-line bg-brand-navy sm:h-[340px]">
+          <Reveal delay={0.08} className="flex flex-col justify-between gap-4">
+            <div className="relative min-h-[300px] flex-1 overflow-hidden rounded-xl border border-brand-line bg-brand-navy sm:min-h-[360px]">
               <Image
                 src="/images/projects/flat-track-my.jpeg"
                 alt="Operasional logistik proyek dan kargo Esensial Global Forwarding"
@@ -200,15 +202,15 @@ export default function HomePage() {
             {services.map((service, index) => {
               const Icon = serviceIcons[index];
               return (
-                <article key={service.title} className="relative min-h-[370px] bg-white p-7 transition-colors hover:bg-[#fbfcfe] md:p-8 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-brand-line md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0">
+                <article key={service.title} className="relative flex min-h-[370px] flex-col bg-white p-7 transition-colors hover:bg-[#fbfcfe] md:p-8 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-brand-line md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0">
                   <span className="absolute right-7 top-8 font-mono text-[10px] text-[#b7c2ce]">{service.index}</span>
                   <span className="grid h-[52px] w-[52px] place-items-center rounded-lg border border-brand-line bg-brand-mist text-brand-navy"><Icon className="h-6 w-6" /></span>
                   <h3 className="mb-2 mt-11 text-[23px] tracking-tight">{service.title}</h3>
                   <p className="min-h-[72px] text-[13px] leading-6 text-brand-steel">{service.description}</p>
                   <ul className="mb-7 mt-6 grid gap-2.5 text-xs text-[#35495e]">
-                    {service.items.map((item) => <li key={item} className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-brand-cyan" />{item}</li>)}
+                    {service.items.map((item) => <li key={item} className="flex items-center gap-2"><Check className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />{item}</li>)}
                   </ul>
-                  <Link href="#quote" className="inline-flex items-center gap-2 text-[13px] font-bold text-brand-navy">{service.cta} <ArrowRight className="h-4 w-4" /></Link>
+                  <Link href="#quote" className="mt-auto inline-flex items-center gap-2 pt-2 text-[13px] font-bold text-brand-navy">{service.cta} <ArrowRight className="h-4 w-4" /></Link>
                 </article>
               );
             })}
@@ -489,18 +491,24 @@ export default function HomePage() {
       </section>
 
       <section className="quote-surface relative scroll-mt-16 overflow-hidden py-20 text-white sm:py-24" id="quote">
-        <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-start gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-          <Reveal>
-            <p className="eyebrow text-[#8fa3ba]">Mulai rute</p>
-            <h2 className="section-title">Siap Kirim?<br />Quote dalam 1×24 Jam.</h2>
-            <p className="mt-5 text-sm leading-7 text-[#93a7bd]">{copy.quoteIntro}</p>
-            <div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-demo>
-              <a href="tel:+620000000000" className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />+62 00 0000 0000 · nomor demo</a>
-              <a href="mailto:nama@example.com" className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />nama@example.com · email demo</a>
-            </div>
-            <div className="mt-8 grid gap-3.5 text-xs text-[#c6d3e0]" data-production>
-              <div className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 shrink-0 text-brand-cyan" />Balasan quote all-in maksimal 1×24 jam kerja</div>
-              <div className="flex items-center gap-2.5"><FileText className="h-4 w-4 shrink-0 text-brand-cyan" />Konsultasi incoterms &amp; pre-clearance dokumen gratis</div>
+        <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-stretch gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+          <Reveal className="flex flex-col justify-between">
+            <div>
+              <p className="eyebrow text-[#8fa3ba]">Mulai rute</p>
+              <h2 className="section-title">
+                Siap Kirim?
+                <br />
+                <span className="sm:whitespace-nowrap">Quote dalam 1×24 Jam.</span>
+              </h2>
+              <p className="mt-5 text-sm leading-7 text-[#93a7bd]">{copy.quoteIntro}</p>
+              <div className="mt-7 grid gap-3 text-xs text-[#c6d3e0]" data-demo>
+                <a href="tel:+620000000000" className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />+62 00 0000 0000 · nomor demo</a>
+                <a href="mailto:nama@example.com" className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />nama@example.com · email demo</a>
+              </div>
+              <div className="mt-7 grid gap-3 text-xs text-[#c6d3e0]" data-production>
+                <div className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 shrink-0 text-brand-cyan" />Balasan quote all-in maksimal 1×24 jam kerja</div>
+                <div className="flex items-center gap-2.5"><FileText className="h-4 w-4 shrink-0 text-brand-cyan" />Konsultasi incoterms &amp; pre-clearance dokumen gratis</div>
+              </div>
             </div>
 
             <div className="mt-7 rounded-xl border border-white/10 bg-[#040b12]/70 p-5 text-xs leading-6 text-[#9eb2c7]">

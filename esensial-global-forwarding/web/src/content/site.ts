@@ -200,7 +200,7 @@ export const internationalProjects = [
     route: "Surabaya → Kalimantan & Sumatera",
     title: "Konstruksi Jhonlin & Transhipment Batubara",
     client: "Wika Rekayasa Konstruksi · PT Dua Maju Makmur",
-    scope: "Cargo Handling, Stevedoring & Marine LCT",
+    scope: "Stevedoring & Marine LCT",
     image: "/images/projects/marine-lct.jpeg",
   },
 ];
