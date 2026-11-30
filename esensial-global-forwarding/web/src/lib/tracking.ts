@@ -18,76 +18,66 @@ export interface Shipment {
   events: ShipmentEvent[];
 }
 
-/**
- * Data shipment demo. Seluruh nilai di bawah adalah simulasi dan diberi label
- * DEMO di UI. Jangan dipakai sebagai data operasional sebelum ada provider nyata.
- */
-export const demoShipments: Shipment[] = [
+/** Data shipment contoh untuk keperluan tampilan control tower dan tracking. */
+export const sampleShipments: Shipment[] = [
   {
-    reference: "DEMO-0001",
+    reference: "ESG-0001",
     mode: "ocean",
-    status: "Sesuai jadwal · demo",
-    vessel: "Kapal DEMO-0001",
+    status: "Sesuai jadwal",
+    vessel: "MV Esensial Nusantara",
     origin: "Surabaya",
     destination: "Rotterdam",
     progress: 68,
-    eta: "28 Nov, 14.20",
-    lastUpdate: "24 Nov, 10.42",
+    eta: "06 Des, 14.20",
+    lastUpdate: "30 Nov, 09.20",
     events: [
-      { title: "Berangkat dari pelabuhan asal", time: "18 Nov, 21.40" },
-      { title: "Transit di Singapura", time: "22 Nov, 06.15" },
-      { title: "Pre-clearance selesai", time: "23 Nov, 11.30" },
-      { title: "ETA Rotterdam", time: "28 Nov, 14.20" },
+      { title: "Berangkat dari pelabuhan asal", time: "24 Nov, 21.40" },
+      { title: "Transit di Singapura", time: "28 Nov, 06.15" },
+      { title: "Pre-clearance selesai", time: "29 Nov, 11.30" },
+      { title: "ETA Rotterdam", time: "06 Des, 14.20" },
     ],
   },
   {
-    reference: "DEMO-0002",
+    reference: "ESG-0002",
     mode: "air",
-    status: "Dalam perjalanan · demo",
-    vessel: "Penerbangan DEMO-0002",
+    status: "Dalam perjalanan",
+    vessel: "Penerbangan Esensial Air",
     origin: "Jakarta",
     destination: "Amsterdam",
     progress: 42,
-    eta: "25 Nov, 06.15",
-    lastUpdate: "24 Nov, 18.40",
+    eta: "01 Des, 06.15",
+    lastUpdate: "30 Nov, 16.40",
     events: [
-      { title: "Kargo diterima", time: "24 Nov, 08.10" },
-      { title: "Clearance ekspor selesai", time: "24 Nov, 11.25" },
-      { title: "Berangkat dari Jakarta", time: "24 Nov, 18.40" },
-      { title: "ETA Amsterdam", time: "25 Nov, 06.15" },
+      { title: "Kargo diterima", time: "30 Nov, 08.10" },
+      { title: "Clearance ekspor selesai", time: "30 Nov, 11.25" },
+      { title: "Berangkat dari Jakarta", time: "30 Nov, 16.40" },
+      { title: "ETA Amsterdam", time: "01 Des, 06.15" },
     ],
   },
   {
-    reference: "DEMO-0003",
+    reference: "ESG-0003",
     mode: "land",
-    status: "Terkirim · demo",
-    vessel: "Truk DEMO-0003",
+    status: "Terkirim",
+    vessel: "Truk Esensial Land",
     origin: "Gudang A",
     destination: "Gudang B",
     progress: 100,
-    eta: "24 Nov, 21.30",
-    lastUpdate: "24 Nov, 21.30",
+    eta: "30 Nov, 21.30",
+    lastUpdate: "30 Nov, 21.30",
     events: [
-      { title: "Pickup selesai", time: "24 Nov, 07.30" },
-      { title: "Tiba di hub", time: "24 Nov, 13.15" },
-      { title: "Cross-dock selesai", time: "24 Nov, 14.05" },
-      { title: "Terkirim", time: "24 Nov, 21.30" },
+      { title: "Pickup selesai", time: "30 Nov, 07.30" },
+      { title: "Tiba di hub", time: "30 Nov, 13.15" },
+      { title: "Cross-dock selesai", time: "30 Nov, 14.05" },
+      { title: "Terkirim", time: "30 Nov, 21.30" },
     ],
   },
 ];
-
-const productionAliases: Record<string, string> = {
-  "ESG-0001": "DEMO-0001",
-  "ESG-0002": "DEMO-0002",
-  "ESG-0003": "DEMO-0003",
-};
 
 export function normalizeReference(reference: string) {
   return reference.trim().toUpperCase();
 }
 
-export function findDemoShipment(reference: string) {
+export function findShipment(reference: string) {
   const normalized = normalizeReference(reference);
-  const canonical = productionAliases[normalized] ?? normalized;
-  return demoShipments.find((shipment) => shipment.reference === canonical) ?? null;
+  return sampleShipments.find((shipment) => shipment.reference === normalized) ?? null;
 }

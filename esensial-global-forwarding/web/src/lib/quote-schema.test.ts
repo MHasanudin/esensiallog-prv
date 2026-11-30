@@ -7,14 +7,14 @@ const validQuote = {
   destination: "Port B",
   mode: "ocean" as const,
   weight: "850 kg",
-  cargo: "Kargo demo",
-  name: "Nama Demo",
+  cargo: "Green bean kopi",
+  name: "Rina Kusuma",
   contact: "nama@example.com",
   notes: "",
 };
 
 describe("quote schema", () => {
-  it("accepts a complete demo quote", () => {
+  it("accepts a complete quote", () => {
     expect(quoteSchema.safeParse(validQuote).success).toBe(true);
   });
 

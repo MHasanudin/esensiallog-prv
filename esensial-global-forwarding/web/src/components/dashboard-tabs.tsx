@@ -18,10 +18,8 @@ interface MapPin {
 interface ModeConfig {
   label: string;
   name: string;
-  productionName: string;
   route: string;
   vessel: string;
-  productionVessel: string;
   routePath: string;
   altPath: string;
   activePoint: { x: number; y: number; badgeLeft: string; badgeTop: string };
@@ -32,11 +30,9 @@ interface ModeConfig {
 const modeData: Record<"ocean" | "air" | "land", ModeConfig> = {
   ocean: {
     label: "Esensial Ocean",
-    name: "Kapal DEMO-0001",
-    productionName: "MV Esensial Nusantara",
+    name: "MV Esensial Nusantara",
     route: "SURABAYA → SINGAPURA → ROTTERDAM",
-    vessel: "DEMO-0001 · 24,6 kn",
-    productionVessel: "ESG-0001 · 24,6 kn",
+    vessel: "ESG-0001 · 24,6 kn",
     routePath:
       "M469 313 L437 281 C395 276 372 270 351 266 C295 256 248 248 215 239 L175 170 C122 158 75 152 37 145 C28 112 45 86 73 72",
     altPath: "M469 313 C365 292 260 230 73 72",
@@ -47,19 +43,17 @@ const modeData: Record<"ocean" | "air" | "land", ModeConfig> = {
       { name: "ROTTERDAM", x: 73, y: 72, labelX: 83, labelY: 66, align: "start" },
     ],
     events: [
-      ["Berangkat dari pelabuhan asal", "18 Nov, 21.40"],
-      ["Transit di Singapura", "22 Nov, 06.15"],
-      ["Pre-clearance selesai", "23 Nov, 11.30"],
-      ["ETA Rotterdam", "28 Nov, 14.20"],
+      ["Berangkat dari pelabuhan asal", "24 Nov, 21.40"],
+      ["Transit di Singapura", "28 Nov, 06.15"],
+      ["Pre-clearance selesai", "29 Nov, 11.30"],
+      ["ETA Rotterdam", "06 Des, 14.20"],
     ],
   },
   air: {
     label: "Esensial Air",
-    name: "Penerbangan DEMO-0002",
-    productionName: "Penerbangan Esensial Air",
+    name: "Penerbangan Esensial Air",
     route: "JAKARTA → DUBAI → AMSTERDAM",
-    vessel: "DEMO-0002 · 910 km/j",
-    productionVessel: "ESG-0002 · 910 km/j",
+    vessel: "ESG-0002 · 910 km/j",
     routePath: "M448 309 Q362 222 259 189 Q168 108 74 70",
     altPath: "M448 309 Q260 150 74 70",
     activePoint: { x: 348, y: 235, badgeLeft: "53%", badgeTop: "52%" },
@@ -69,19 +63,17 @@ const modeData: Record<"ocean" | "air" | "land", ModeConfig> = {
       { name: "AMSTERDAM", x: 74, y: 70, labelX: 84, labelY: 64, align: "start" },
     ],
     events: [
-      ["Kargo diterima", "24 Nov, 08.10"],
-      ["Clearance ekspor selesai", "24 Nov, 11.25"],
-      ["Berangkat dari Jakarta", "24 Nov, 18.40"],
-      ["ETA Amsterdam", "25 Nov, 06.15"],
+      ["Kargo diterima", "30 Nov, 08.10"],
+      ["Clearance ekspor selesai", "30 Nov, 11.25"],
+      ["Berangkat dari Jakarta", "30 Nov, 16.40"],
+      ["ETA Amsterdam", "01 Des, 06.15"],
     ],
   },
   land: {
     label: "Esensial Land",
-    name: "Truk DEMO-0003",
-    productionName: "Truk Esensial Land",
+    name: "Truk Esensial Land",
     route: "GUDANG A → HUB C → GUDANG B",
-    vessel: "DEMO-0003 · 62 km/j",
-    productionVessel: "ESG-0003 · 62 km/j",
+    vessel: "ESG-0003 · 62 km/j",
     routePath: "M469 313 Q450 298 437 281 Q422 245 414 210",
     altPath: "M469 313 L437 281 L414 210",
     activePoint: { x: 425, y: 245, badgeLeft: "56%", badgeTop: "54%" },
@@ -91,10 +83,10 @@ const modeData: Record<"ocean" | "air" | "land", ModeConfig> = {
       { name: "GUDANG B", x: 414, y: 210, labelX: 414, labelY: 195, align: "middle" },
     ],
     events: [
-      ["Pickup selesai", "24 Nov, 07.30"],
-      ["Tiba di hub", "24 Nov, 13.15"],
-      ["Cross-dock selesai", "24 Nov, 14.05"],
-      ["ETA Gudang B", "24 Nov, 21.30"],
+      ["Pickup selesai", "30 Nov, 07.30"],
+      ["Tiba di hub", "30 Nov, 13.15"],
+      ["Cross-dock selesai", "30 Nov, 14.05"],
+      ["ETA Gudang B", "30 Nov, 21.30"],
     ],
   },
 };
@@ -120,8 +112,7 @@ export function DashboardTabs() {
           </span>
           Esensial Control Tower
         </div>
-        <span className="font-mono text-[8px] tracking-wider text-[#6e84ab]" data-demo>DATA DEMO · REFRESH 60s</span>
-        <span className="font-mono text-[8px] tracking-wider text-[#6e84ab]" data-production>REFRESH 60s</span>
+        <span className="font-mono text-[8px] tracking-wider text-[#6e84ab]">REFRESH 60s</span>
       </div>
       <div className="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2" role="tablist" aria-label="Mode transport">
         {tabs.map((tab) => (
@@ -264,27 +255,15 @@ export function DashboardTabs() {
           <span
             style={{ left: data.activePoint.badgeLeft, top: data.activePoint.badgeTop }}
             className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#030d30]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
-            data-demo
           >
             <ArrowUpRight className="h-3 w-3" />
             {data.vessel}
-          </span>
-          <span
-            style={{ left: data.activePoint.badgeLeft, top: data.activePoint.badgeTop }}
-            className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#030d30]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
-            data-production
-          >
-            <ArrowUpRight className="h-3 w-3" />
-            {data.productionVessel}
           </span>
         </div>
         <div className="flex flex-col">
           <div className="border-b border-white/10 p-4">
             <small className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#7086ad]">{data.label}</small>
-            <strong className="mt-2 block text-[13px] text-white">
-              <span data-demo>{data.name}</span>
-              <span data-production>{data.productionName}</span>
-            </strong>
+            <strong className="mt-2 block text-[13px] text-white">{data.name}</strong>
             <p className="mt-1.5 font-mono text-[8px] text-[#8ba1c7]">{data.route}</p>
           </div>
           <div className="px-4 py-1">

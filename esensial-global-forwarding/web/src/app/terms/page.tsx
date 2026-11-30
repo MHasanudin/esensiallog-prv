@@ -8,7 +8,6 @@ import { copy } from "@/content/site";
 export const metadata: Metadata = {
   title: "Syarat & Ketentuan — Esensial Global Forwarding",
   description: "Syarat dan ketentuan penggunaan situs Esensial Global Forwarding.",
-  robots: { index: false, follow: false, nocache: true },
 };
 
 const sections = [

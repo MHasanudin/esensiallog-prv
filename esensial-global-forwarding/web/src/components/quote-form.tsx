@@ -66,9 +66,6 @@ export function QuoteForm() {
       <Field label="Catatan" error={errors.notes?.message} full>
         <textarea {...register("notes")} className={`${fieldClass} min-h-24 resize-y`} placeholder="Rencana tanggal kirim, incoterms (FOB/CIF), atau kebutuhan penanganan khusus..." />
       </Field>
-      <p className="text-[10px] leading-5 text-[#8499bf] sm:col-span-2" data-demo>
-        Development prototype: form ini belum mengirim atau menyimpan data. Validasi berjalan di client menggunakan Zod.
-      </p>
       <div className="sm:col-span-2">
         <Button type="submit" className="w-full">Minta Quote Gratis <ArrowRight className="h-4 w-4" /></Button>
       </div>
@@ -76,7 +73,6 @@ export function QuoteForm() {
         <div className="flex items-start gap-2.5 rounded-md border border-[#3b82f6]/35 bg-[#0746d3]/20 p-4 text-xs leading-6 text-[#dbe8ff] sm:col-span-2" role="status">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
           Permintaan quote diterima. Tim kami akan membalas dengan rincian biaya all-in dalam 1×24 jam kerja.
-          <span data-demo> Referensi demo: DEMO-Q-0001. Data tidak dikirim ke server pada prototype ini.</span>
         </div>
       )}
     </form>

@@ -45,7 +45,6 @@ export const copy = {
     "Halaman yang Anda cari tidak ditemukan. Kembali ke beranda atau pantau posisi kiriman melalui halaman pelacakan.",
   trackingIntro:
     "Masukkan nomor referensi kiriman untuk melihat posisi terakhir, riwayat milestone, dan estimasi waktu tiba.",
-  trackingDemoNotice: "Data di halaman ini adalah data demonstrasi.",
 };
 
 export const navigation = [

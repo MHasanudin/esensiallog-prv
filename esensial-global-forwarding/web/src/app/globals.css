@@ -71,28 +71,6 @@ summary::-webkit-details-marker { display: none; }
   line-height: 1.08;
   letter-spacing: -.045em;
 }
-.demo-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 8px;
-  border: 1px solid rgba(7, 70, 211, .28);
-  border-radius: 4px;
-  color: #0746d3;
-  background: rgba(7, 70, 211, .07);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.network-surface .demo-label,
-.control-surface .demo-label,
-.quote-surface .demo-label {
-  border-color: rgba(96, 165, 250, .35);
-  color: #93c5fd;
-  background: rgba(37, 99, 235, .15);
-}
 .status-dot {
   display: inline-block;
   width: 7px;
@@ -215,8 +193,3 @@ summary::-webkit-details-marker { display: none; }
   }
 }
 
-/* Preview mode: label demo tampil di development, hilang di production. */
-@layer utilities {
-  html:not([data-preview="production"]) [data-production] { display: none !important; }
-  html[data-preview="production"] [data-demo] { display: none !important; }
-}

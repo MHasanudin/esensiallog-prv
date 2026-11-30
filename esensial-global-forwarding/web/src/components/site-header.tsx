@@ -56,17 +56,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href="tel:+620000000000"
-            className="hidden flex-col items-end leading-tight xl:flex"
-            aria-label="Nomor telepon demo"
-            data-demo
-          >
-            <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-brand-steel">
-              Hotline (demo)
-            </span>
-            <span className="mt-1 font-mono text-[11px] font-semibold text-brand-navy">+62 00 0000 0000</span>
-          </a>
           <Button asChild size="sm" className="hidden md:inline-flex">
             <Link href="/#quote">Minta Quote</Link>
           </Button>

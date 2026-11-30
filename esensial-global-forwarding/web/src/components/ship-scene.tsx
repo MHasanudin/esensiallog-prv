@@ -2,11 +2,7 @@ import { Radio, Thermometer } from "lucide-react";
 
 export function ShipScene() {
   return (
-    <div className="relative mt-2 min-h-[520px] w-full lg:mt-0 lg:min-h-[560px]" aria-label="Ilustrasi demo kapal kontainer">
-      <div className="absolute left-0 top-1 z-10 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#7f93aa]" data-demo>
-        <span className="h-px w-7 bg-[#456079]" />
-        <span>DEMO-0001 / Esensial Ocean / Preview</span>
-      </div>
+    <div className="relative mt-2 min-h-[520px] w-full lg:mt-0 lg:min-h-[560px]" aria-label="Ilustrasi kapal kontainer Esensial">
 
       <svg
         className="ship-scene-art absolute inset-x-[-4%] top-10 z-[1] h-[calc(100%_-_2rem)] w-[108%] overflow-visible"
@@ -15,7 +11,7 @@ export function ShipScene() {
         aria-labelledby="ship-title ship-description"
       >
         <title id="ship-title">Ilustrasi kapal kontainer Esensial</title>
-        <desc id="ship-description">Ilustrasi demonstrasi kapal kontainer di laut dengan panel data dummy.</desc>
+        <desc id="ship-description">Ilustrasi kapal kontainer Esensial di laut dengan panel kontrol pengiriman.</desc>
         <defs>
           <linearGradient id="sea-gradient" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#0746d3" stopOpacity=".16" />
@@ -110,19 +106,18 @@ export function ShipScene() {
 
       <div className="hud-card absolute right-0 top-6 z-[6] w-[204px] p-3 sm:top-8 sm:w-[244px] sm:p-4">
         <div className="flex items-center justify-between gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#96add4]">
-          <span data-demo>Vessel / DEMO-0001</span><span data-production>Esensial Ocean · FCL</span><span className="text-brand-cyan" data-demo>● Data demo</span>
+          <span>Esensial Ocean · FCL</span><span className="text-brand-cyan">● Live</span>
         </div>
-        <p className="mt-2 text-xs font-bold text-white sm:mt-2.5 sm:text-sm" data-demo>Kapal DEMO-0001</p>
-        <p className="mt-2 text-xs font-bold text-white sm:mt-2.5 sm:text-sm" data-production>MV Esensial Nusantara</p>
+        <p className="mt-2 text-xs font-bold text-white sm:mt-2.5 sm:text-sm">MV Esensial Nusantara</p>
         <p className="mt-1 font-mono text-[8px] text-[#a3b8db] sm:text-[9px]">Surabaya → Singapura → Rotterdam</p>
         <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-2.5 sm:mt-3.5 sm:gap-3 sm:pt-3">
           <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">Status</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">Sesuai jadwal</strong></div>
-          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">ETA</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">28 Nov, 14.20</strong></div>
+          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">ETA</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">06 Des, 14.20</strong></div>
         </div>
       </div>
 
       <div className="hud-card absolute bottom-4 left-0 z-[6] w-[184px] p-3 sm:bottom-14 sm:w-[238px] sm:p-4">
-        <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em] text-[#8aa1c7]"><span>Telemetri<span data-demo> · demo</span></span><span>68%</span></div>
+        <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em] text-[#8aa1c7]"><span>Telemetri</span><span>68%</span></div>
         <div className="mt-3 grid grid-cols-3 gap-1.5 sm:mt-3.5 sm:gap-2">
           <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">Speed</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">24,6 <span className="text-[8px] text-[#96add1] sm:text-[9px]">kn</span></strong></div>
           <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">Distance</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">2.410 <span className="text-[8px] text-[#96add1] sm:text-[9px]">nm</span></strong></div>
@@ -137,8 +132,7 @@ export function ShipScene() {
           <span>
             <strong className="block text-[11px]">Pantau kontainer</strong>
             <small className="mt-1 block font-mono text-[8px] text-[#8ea8d6]">
-              <span data-demo>DEMO 2048 · Bay 07</span>
-              <span data-production>Bay 07</span>
+              Bay 07
             </small>
           </span>
         </div>

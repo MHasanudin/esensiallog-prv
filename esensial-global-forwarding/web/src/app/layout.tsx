@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
-import { DevelopmentBanner } from "@/components/development-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -26,14 +25,9 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Esensial Global Forwarding — Development",
+  title: "Esensial Global Forwarding",
   description:
-    "Freight forwarding end-to-end dari Indonesia ke seluruh dunia. Quote all-in, tracking per milestone, dan satu PIC dari pickup sampai tiba. Prototype development.",
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-  },
+    "Freight forwarding end-to-end dari Indonesia ke seluruh dunia. Quote all-in dalam 1×24 jam kerja, pelacakan per milestone, dan satu PIC dari pickup sampai kargo tiba.",
 };
 
 export const viewport: Viewport = {
@@ -47,7 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakartaSans.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
       <body>
-        <DevelopmentBanner />
         <SiteHeader />
         {children}
         <SiteFooter />

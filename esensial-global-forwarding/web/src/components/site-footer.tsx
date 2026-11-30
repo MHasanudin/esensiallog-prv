@@ -40,10 +40,6 @@ export function SiteFooter() {
               <p>Jakarta Utara, DKI Jakarta 14310</p>
               <p className="mt-1.5 text-[#889ec4]">{copy.headOfficeHours}</p>
             </address>
-            <ul className="mt-3 grid gap-2 text-[11px] leading-5 text-[#889ec4]" data-demo>
-              <li><a href="tel:+620000000000">+62 00 0000 0000 (demo)</a></li>
-              <li><a href="mailto:nama@example.com">nama@example.com (demo)</a></li>
-            </ul>
             <div className="mt-3 flex flex-wrap gap-3 text-[11px] leading-5 text-[#889ec4]">
               <a
                 href={copy.headOfficeMapUrl}
@@ -53,14 +49,14 @@ export function SiteFooter() {
               >
                 Google Maps →
               </a>
-              <Link href="/#quote" className="text-[#60a5fa] transition-colors hover:text-white" data-production>
+              <Link href="/#quote" className="text-[#60a5fa] transition-colors hover:text-white">
                 Minta Quote →
               </Link>
             </div>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 font-mono text-[8px] tracking-wide text-[#8499bf] sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 Esensial Global Forwarding<span data-demo>. Development prototype.</span></span>
+          <span>© 2026 Esensial Global Forwarding</span>
           <div className="flex gap-5">
             <Link href="/privacy" className="transition-colors hover:text-white">Kebijakan Privasi</Link>
             <Link href="/terms" className="transition-colors hover:text-white">Syarat &amp; Ketentuan</Link>

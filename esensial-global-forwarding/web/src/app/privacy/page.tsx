@@ -8,7 +8,6 @@ import { copy } from "@/content/site";
 export const metadata: Metadata = {
   title: "Kebijakan Privasi — Esensial Global Forwarding",
   description: "Kebijakan privasi layanan situs web Esensial Global Forwarding.",
-  robots: { index: false, follow: false, nocache: true },
 };
 
 const sections = [
@@ -18,7 +17,7 @@ const sections = [
   },
   {
     title: "2. Informasi yang Kami Kumpulkan",
-    body: "Saat Anda mengirimkan formulir permintaan quote atau konsultasi rute, kami hanya memproses informasi yang relevan untuk perhitungan logistik: nama/PIC, perusahaan, kontak (email atau nomor telepon/WhatsApp), rute asal dan tujuan, moda transportasi, serta spesifikasi kargo. Situs ini juga menggunakan penyimpanan lokal peramban (localStorage) semata-mata untuk mengingat preferensi tampilan Anda.",
+    body: "Saat Anda mengirimkan formulir permintaan quote atau konsultasi rute, kami hanya memproses informasi yang relevan untuk perhitungan logistik: nama/PIC, perusahaan, kontak (email atau nomor telepon/WhatsApp), rute asal dan tujuan, moda transportasi, serta spesifikasi kargo.",
   },
   {
     title: "3. Penggunaan Informasi",

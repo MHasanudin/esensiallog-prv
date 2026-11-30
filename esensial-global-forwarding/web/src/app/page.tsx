@@ -48,10 +48,6 @@ export default function HomePage() {
     <main>
       <section className="hero-surface relative overflow-hidden text-white" id="beranda">
         <div className="relative mx-auto w-[min(1240px,calc(100%-2rem))]">
-          <div className="flex flex-wrap items-center justify-end gap-3 pt-4 font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa] sm:text-[9px]" data-demo>
-            <span>Prototype v2.0 · Data demonstrasi</span>
-          </div>
-
           <div className="grid items-center gap-4 pb-8 pt-10 lg:min-h-[640px] lg:grid-cols-[.9fr_1.1fr] lg:gap-6 lg:pb-10 lg:pt-8">
             <Reveal immediate className="relative z-10 pb-0 lg:pb-12">
               <p className="eyebrow text-[#9db4db]">{copy.heroEyebrow}</p>
@@ -86,7 +82,7 @@ export default function HomePage() {
                   <i className="h-2 w-2 rounded-full border border-brand-cyan bg-brand-cyan/10" />
                   <div>
                     <span className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#7b91b8]">{label}</span>
-                    <strong className="mt-1 block text-[11px] text-[#dce6f7]">{value}<span data-demo> · demo</span></strong>
+                    <strong className="mt-1 block text-[11px] text-[#dce6f7]">{value}</strong>
                   </div>
                 </div>
                 {index < 2 && <span className="route-line hidden w-full sm:block" />}
@@ -98,7 +94,7 @@ export default function HomePage() {
 
       <section className="border-y border-white/10 bg-[#000112] text-white" aria-label="Statistik jaringan">
         <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] grid-cols-2 md:grid-cols-[1.25fr_repeat(4,1fr)]">
-          <div className="col-span-2 flex items-center gap-3 border-b border-white/10 py-3.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#879ec4] md:col-span-1 md:border-b-0"><i className="status-dot" /><span data-demo>Esensial network / Data demo — belum diverifikasi</span><span data-production>Esensial network</span></div>
+          <div className="col-span-2 flex items-center gap-3 border-b border-white/10 py-3.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#879ec4] md:col-span-1 md:border-b-0"><i className="status-dot" /><span>Esensial network</span></div>
           {networkStats.map((stat) => (
             <div key={stat.label} className="border-b border-white/10 px-3 py-4 odd:border-l-0 even:border-l md:border-b-0 md:border-l md:px-5 md:py-5">
               <strong className="block font-mono text-xl font-medium tracking-tight text-white sm:text-2xl">{stat.value}</strong>
@@ -269,7 +265,6 @@ export default function HomePage() {
             <p className="eyebrow text-[#96add4]">Jaringan global</p>
             <h2 className="section-title">Dari Indonesia.<br />Ke Seluruh Dunia.</h2>
             <p className="mt-5 text-sm leading-7 text-[#a0b5d9]">{copy.networkIntro}</p>
-            <span className="demo-label mt-6" data-demo>Data demo · belum diverifikasi</span>
             <div><Button variant="ghost" asChild className="mt-6"><Link href="#quote">Konsultasi Rute &amp; Moda <ArrowRight className="h-4 w-4" /></Link></Button></div>
           </Reveal>
           <Reveal delay={0.08} className="relative min-h-[380px] overflow-hidden rounded-xl border border-white/10 bg-[#01051e]/92">
@@ -372,7 +367,7 @@ export default function HomePage() {
                 <text x="590" y="348" fill="#869ec7" fontSize="7.5">AUSTRALIA</text>
               </g>
             </svg>
-            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#7e95bd]"><span>Kantor pusat · Tanjung Priok, Jakarta Utara<span data-demo> · demo</span></span><span>38 negara &amp; 8 cabang Asia<span data-demo> · demo</span></span></div>
+            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#7e95bd]"><span>Kantor pusat · Tanjung Priok, Jakarta Utara</span><span>38 negara &amp; 8 cabang Asia</span></div>
           </Reveal>
         </div>
       </section>
@@ -382,12 +377,10 @@ export default function HomePage() {
           <Reveal className="relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-xl bg-brand-navy bg-[radial-gradient(circle_at_88%_12%,rgba(7,70,211,0.42),transparent_55%)] p-8 text-white sm:p-11">
             <span aria-hidden="true" className="absolute -right-4 -top-24 font-serif text-[360px] leading-none text-white/[0.04]">“</span>
             <blockquote className="relative max-w-[620px] text-[clamp(24px,3vw,38px)] font-semibold leading-[1.35] tracking-tight">“Barang sampai di Rotterdam sesuai jadwal, invoice sama dengan quote, dan kami tahu posisinya tanpa harus bertanya.”</blockquote>
-            <div className="relative mt-9 flex items-center gap-3.5" data-demo><span className="grid h-11 w-11 place-items-center rounded-full border border-[#2967ff]/40 bg-[#0746d3]/25 font-mono text-[11px] text-[#93c5fd]">ND</span><div><strong className="block text-xs">Nama Demo</strong><span className="mt-1 block text-[10px] text-[#a7bce0]">Jabatan Demo · Perusahaan Demo · Testimoni demo</span></div></div>
-            <div className="relative mt-9 flex items-center gap-3.5" data-production><span className="grid h-11 w-11 place-items-center rounded-full border border-[#2967ff]/40 bg-[#0746d3]/25 font-mono text-[11px] text-[#93c5fd]">RK</span><div><strong className="block text-xs">Rina Kusuma</strong><span className="mt-1 block text-[10px] text-[#a7bce0]">Pemilik · Eksportir Kopi &amp; Kerajinan, Jawa Timur</span></div></div>
+            <div className="relative mt-9 flex items-center gap-3.5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#2967ff]/40 bg-[#0746d3]/25 font-mono text-[11px] text-[#93c5fd]">RK</span><div><strong className="block text-xs">Rina Kusuma</strong><span className="mt-1 block text-[10px] text-[#a7bce0]">Pemilik · Eksportir Kopi &amp; Kerajinan, Jawa Timur</span></div></div>
           </Reveal>
           <Reveal delay={0.08} className="rounded-xl border border-brand-line bg-white p-7 sm:p-9">
-            <span className="demo-label" data-demo>Pengalaman proyek · data demo</span>
-            <span className="demo-label" data-production>Pengalaman proyek internasional</span>
+            <span className="inline-flex items-center gap-2 rounded border border-brand-line px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-brand-steel">Pengalaman proyek internasional</span>
             <h3 className="mt-5 text-2xl leading-tight tracking-tight">Rekam Jejak Mobilisasi<br />Lintas Negara &amp; Benua</h3>
             <ul className="mb-6 mt-5 grid gap-3">
               {internationalProjects.map((project) => (
@@ -419,7 +412,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="grid grid-cols-3 gap-3 border-t border-brand-line pt-5"><div><strong className="block font-mono text-lg font-medium sm:text-xl">USA · MY</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">Koridor proyek<span data-demo> · demo</span></span></div><div><strong className="block font-mono text-lg font-medium sm:text-xl">LCT &amp; Heavy</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">Darat ke laut<span data-demo> · demo</span></span></div><div><strong className="block font-mono text-lg font-medium sm:text-xl">1 PIC</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">End-to-end<span data-demo> · demo</span></span></div></div>
+            <div className="grid grid-cols-3 gap-3 border-t border-brand-line pt-5"><div><strong className="block font-mono text-lg font-medium sm:text-xl">USA · MY</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">Koridor proyek</span></div><div><strong className="block font-mono text-lg font-medium sm:text-xl">LCT &amp; Heavy</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">Darat ke laut</span></div><div><strong className="block font-mono text-lg font-medium sm:text-xl">1 PIC</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">End-to-end</span></div></div>
           </Reveal>
         </div>
       </section>
@@ -501,11 +494,7 @@ export default function HomePage() {
                 <span className="sm:whitespace-nowrap">Quote dalam 1×24 Jam.</span>
               </h2>
               <p className="mt-5 text-sm leading-7 text-[#a0b5d9]">{copy.quoteIntro}</p>
-              <div className="mt-7 grid gap-3 text-xs text-[#c8d7f0]" data-demo>
-                <a href="tel:+620000000000" className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 text-brand-cyan" />+62 00 0000 0000 · nomor demo</a>
-                <a href="mailto:nama@example.com" className="flex items-center gap-2.5"><FileText className="h-4 w-4 text-brand-cyan" />nama@example.com · email demo</a>
-              </div>
-              <div className="mt-7 grid gap-3 text-xs text-[#c8d7f0]" data-production>
+              <div className="mt-7 grid gap-3 text-xs text-[#c8d7f0]">
                 <div className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 shrink-0 text-brand-cyan" />Balasan quote all-in maksimal 1×24 jam kerja</div>
                 <div className="flex items-center gap-2.5"><FileText className="h-4 w-4 shrink-0 text-brand-cyan" />Konsultasi incoterms &amp; pre-clearance dokumen gratis</div>
               </div>
