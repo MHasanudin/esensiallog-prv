@@ -51,7 +51,7 @@ export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
       </p>
 
       {searched && result && (
-        <article className="mt-8 overflow-hidden rounded-xl border border-brand-line bg-white" role="status">
+        <article className="mt-8 overflow-hidden rounded-xl border border-brand-line bg-white text-left" role="status">
           <div className="flex flex-col gap-3 border-b border-brand-line bg-brand-mist px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-mono text-[9px] uppercase tracking-wider text-brand-steel">Kiriman</p>

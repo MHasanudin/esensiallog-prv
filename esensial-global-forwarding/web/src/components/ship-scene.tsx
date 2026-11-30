@@ -108,16 +108,16 @@ export function ShipScene() {
         </g>
       </svg>
 
-      <div className="hud-card absolute right-0 top-6 z-[6] w-[196px] p-3 sm:top-8 sm:w-[228px] sm:p-4">
-        <div className="flex items-center justify-between gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#8aa1c7]">
+      <div className="hud-card absolute right-0 top-6 z-[6] w-[204px] p-3 sm:top-8 sm:w-[244px] sm:p-4">
+        <div className="flex items-center justify-between gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#96add4]">
           <span data-demo>Vessel / DEMO-0001</span><span data-production>Esensial Ocean · FCL</span><span className="text-brand-cyan" data-demo>● Data demo</span>
         </div>
         <p className="mt-2 text-xs font-bold text-white sm:mt-2.5 sm:text-sm" data-demo>Kapal DEMO-0001</p>
         <p className="mt-2 text-xs font-bold text-white sm:mt-2.5 sm:text-sm" data-production>MV Esensial Nusantara</p>
-        <p className="mt-1 font-mono text-[8px] text-[#9eb3d6] sm:text-[9px]">Surabaya → Singapura → Rotterdam</p>
-        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-2.5 sm:mt-3.5 sm:gap-3 sm:pt-3">
-          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#7a91b8]">Status</span><strong className="mt-1 block whitespace-nowrap font-mono text-[9.5px] font-medium text-white sm:text-[11px]">Sesuai jadwal<span data-demo> · demo</span></strong></div>
-          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#7a91b8]">ETA</span><strong className="mt-1 block whitespace-nowrap font-mono text-[9.5px] font-medium text-white sm:text-[11px]">28 Nov, 14.20<span data-demo> · demo</span></strong></div>
+        <p className="mt-1 font-mono text-[8px] text-[#a3b8db] sm:text-[9px]">Surabaya → Singapura → Rotterdam</p>
+        <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-2.5 sm:mt-3.5 sm:gap-3 sm:pt-3">
+          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">Status</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">Sesuai jadwal</strong></div>
+          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">ETA</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">28 Nov, 14.20</strong></div>
         </div>
       </div>
 
