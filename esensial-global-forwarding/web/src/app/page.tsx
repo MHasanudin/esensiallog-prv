@@ -203,7 +203,7 @@ export default function HomePage() {
               const Icon = serviceIcons[index];
               return (
                 <article key={service.title} className="relative flex min-h-[370px] flex-col bg-white p-7 transition-colors hover:bg-[#f8faff] md:p-8 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-brand-line md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0">
-                  <span className="absolute right-7 top-8 font-mono text-[10px] text-[#aebbd1]">{service.index}</span>
+                  <span className="absolute right-7 top-8 font-mono text-[10px] text-brand-steel">{service.index}</span>
                   <span className="grid h-[52px] w-[52px] place-items-center rounded-lg border border-brand-blue/15 bg-brand-blue/[0.07] text-brand-blue"><Icon className="h-6 w-6" /></span>
                   <h3 className="mb-2 mt-11 text-[23px] tracking-tight">{service.title}</h3>
                   <p className="min-h-[72px] text-[13px] leading-6 text-brand-steel">{service.description}</p>
@@ -379,7 +379,7 @@ export default function HomePage() {
 
       <section className="scroll-mt-16 bg-brand-mist py-20 sm:py-24" id="bukti">
         <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] gap-7 lg:grid-cols-[1.02fr_.98fr]">
-          <Reveal className="relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-xl bg-[radial-gradient(circle_at_88%_12%,rgba(7,70,211,0.38),transparent_55%),#00021d] p-8 text-white sm:p-11">
+          <Reveal className="relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-xl bg-brand-navy bg-[radial-gradient(circle_at_88%_12%,rgba(7,70,211,0.42),transparent_55%)] p-8 text-white sm:p-11">
             <span aria-hidden="true" className="absolute -right-4 -top-24 font-serif text-[360px] leading-none text-white/[0.04]">“</span>
             <blockquote className="relative max-w-[620px] text-[clamp(24px,3vw,38px)] font-semibold leading-[1.35] tracking-tight">“Barang sampai di Rotterdam sesuai jadwal, invoice sama dengan quote, dan kami tahu posisinya tanpa harus bertanya.”</blockquote>
             <div className="relative mt-9 flex items-center gap-3.5" data-demo><span className="grid h-11 w-11 place-items-center rounded-full border border-[#2967ff]/40 bg-[#0746d3]/25 font-mono text-[11px] text-[#93c5fd]">ND</span><div><strong className="block text-xs">Nama Demo</strong><span className="mt-1 block text-[10px] text-[#a7bce0]">Jabatan Demo · Perusahaan Demo · Testimoni demo</span></div></div>
@@ -470,9 +470,9 @@ export default function HomePage() {
           </Reveal>
           <Reveal className="grid md:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, index) => (
-              <article key={step.number} className="relative pb-8 pr-6 md:pb-0 md:pr-8 lg:pl-8 [&:not(:last-child)]:border-b [&:not(:last-child)]:border-[#d7dfe8] lg:[&:not(:last-child)]:border-b-0 lg:[&:not(:first-child)]:border-l">
-                <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-[#ccd7e3] bg-white font-mono text-[10px] font-semibold text-brand-navy">{step.number}</span>
-                {index < processSteps.length - 1 && <span className="absolute left-10 right-0 top-5 hidden h-px bg-[#d7dfe8] lg:block" />}
+              <article key={step.number} className="relative border-brand-line pb-8 pr-6 md:pb-0 md:pr-8 lg:pl-8 [&:not(:last-child)]:border-b lg:[&:not(:last-child)]:border-b-0 lg:[&:not(:first-child)]:border-l">
+                <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-brand-line bg-white font-mono text-[10px] font-semibold text-brand-blue">{step.number}</span>
+                {index < processSteps.length - 1 && <span className="absolute left-10 right-0 top-5 hidden h-px bg-brand-line lg:block" />}
                 <h3 className="mt-6 text-lg tracking-tight md:mt-0 md:pl-0 lg:mt-6">{step.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-brand-steel">{step.description}</p>
               </article>

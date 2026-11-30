@@ -53,6 +53,12 @@ summary::-webkit-details-marker { display: none; }
   text-transform: uppercase;
 }
 .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--brand-blue); }
+.hero-surface .eyebrow,
+.control-surface .eyebrow,
+.network-surface .eyebrow,
+.quote-surface .eyebrow {
+  color: #a8c0e8;
+}
 .hero-surface .eyebrow::before,
 .control-surface .eyebrow::before,
 .network-surface .eyebrow::before,

@@ -142,7 +142,7 @@ export function DashboardTabs() {
         ))}
       </div>
       <div className="grid min-h-[380px] md:grid-cols-[1.25fr_.75fr]">
-        <div className="relative min-h-[330px] overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_52%_48%,rgba(7,70,211,.28),transparent_62%),#020724] md:border-b-0 md:border-r">
+        <div className="relative min-h-[330px] overflow-hidden border-b border-white/10 bg-[#020724] bg-[radial-gradient(circle_at_52%_48%,rgba(7,70,211,.28),transparent_62%)] md:border-b-0 md:border-r">
           <svg
             className="absolute inset-0 h-full w-full"
             viewBox="0 0 600 380"

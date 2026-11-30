@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { quoteSchema, type QuoteFormValues } from "@/lib/quote-schema";
 
 const fieldClass =
-  "min-h-[46px] w-full rounded-md border border-white/15 bg-white/[0.04] px-3 py-3 text-xs text-white outline-none transition-colors placeholder:text-[#657b9e] focus:border-[#3b82f6] focus:bg-[#2967ff]/[0.08]";
+  "min-h-[46px] w-full rounded-md border border-white/15 bg-white/[0.04] px-3 py-3 text-xs text-white outline-none transition-colors placeholder:text-[#7e95bd] focus:border-[#3b82f6] focus:bg-[#2967ff]/[0.08]";
 
 export function QuoteForm() {
   const [submitted, setSubmitted] = React.useState(false);
@@ -44,11 +44,11 @@ export function QuoteForm() {
       </Field>
       <Field label="Mode" error={errors.mode?.message}>
         <select {...register("mode")} className={fieldClass} defaultValue="">
-          <option value="">Pilih mode</option>
-          <option value="ocean">Laut (Ocean)</option>
-          <option value="air">Udara (Air)</option>
-          <option value="land">Darat (Land)</option>
-          <option value="multimodal">Multimodal</option>
+          <option value="" className="bg-[#030829] text-white">Pilih mode</option>
+          <option value="ocean" className="bg-[#030829] text-white">Laut (Ocean)</option>
+          <option value="air" className="bg-[#030829] text-white">Udara (Air)</option>
+          <option value="land" className="bg-[#030829] text-white">Darat (Land)</option>
+          <option value="multimodal" className="bg-[#030829] text-white">Multimodal</option>
         </select>
       </Field>
       <Field label="Berat / volume" error={errors.weight?.message}>
@@ -66,7 +66,7 @@ export function QuoteForm() {
       <Field label="Catatan" error={errors.notes?.message} full>
         <textarea {...register("notes")} className={`${fieldClass} min-h-24 resize-y`} placeholder="Rencana tanggal kirim, incoterms (FOB/CIF), atau kebutuhan penanganan khusus..." />
       </Field>
-      <p className="text-[10px] leading-5 text-[#62788f] sm:col-span-2" data-demo>
+      <p className="text-[10px] leading-5 text-[#8499bf] sm:col-span-2" data-demo>
         Development prototype: form ini belum mengirim atau menyimpan data. Validasi berjalan di client menggunakan Zod.
       </p>
       <div className="sm:col-span-2">
