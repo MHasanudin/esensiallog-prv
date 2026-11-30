@@ -18,8 +18,8 @@ const en = {
   localeSwitcher: {
     label: "Language",
     switchTo: "Switch to",
-    english: "EN",
-    indonesian: "ID",
+    english: "English",
+    indonesian: "Indonesia",
   },
   footer: {
     servicesHeading: "Services",
@@ -307,8 +307,8 @@ const id: UiDictionary = {
   localeSwitcher: {
     label: "Bahasa",
     switchTo: "Ganti ke",
-    english: "EN",
-    indonesian: "ID",
+    english: "English",
+    indonesian: "Indonesia",
   },
   footer: {
     servicesHeading: "Layanan",

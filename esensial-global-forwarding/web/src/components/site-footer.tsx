@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
 import { getSiteContent } from "@/content/site";
-import { localeHref, locales, localeNames, type Locale } from "@/i18n/config";
+import { localeHref, type Locale } from "@/i18n/config";
 import { getUiDictionary } from "@/i18n/ui";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
@@ -65,20 +65,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <Link href={href("/privacy")} className="transition-colors hover:text-white">{ui.privacyLink}</Link>
             <Link href={href("/terms")} className="transition-colors hover:text-white">{ui.termsLink}</Link>
             <Link href={href("/#quote")} className="transition-colors hover:text-white">{ui.contactLink}</Link>
-            <span className="flex gap-3">
-              {locales.map((item) => (
-                <Link
-                  key={item}
-                  href={localeHref(item, "/")}
-                  hrefLang={item}
-                  aria-current={item === locale ? "true" : undefined}
-                  aria-label={localeNames[item]}
-                  className="transition-colors hover:text-white"
-                >
-                  {item.toUpperCase()}
-                </Link>
-              ))}
-            </span>
           </div>
         </div>
       </div>
