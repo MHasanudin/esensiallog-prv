@@ -35,8 +35,7 @@ export const copy = {
     "Send us your route and cargo details today. Our team will reply with an all-in quote within 24 hours, complete with a clear breakdown of every cost component.",
   footerAbout:
     "Esensial Global Forwarding is an intercontinental logistics and freight forwarding partner across sea, air, and land — handling regular cargo, cold chain, 3PL, and international project mobilization.",
-  headOfficeAddress:
-    "Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, North Jakarta, DKI Jakarta 14310",
+  headOfficeAddress: "North Jakarta, Indonesia",
   headOfficeHours: "Monday–Friday, 08:00–17:00 WIB (Western Indonesian Time)",
   headOfficeAccess: "Direct access to Tanjung Priok Port & Soekarno-Hatta Airport",
   headOfficeMapUrl:
@@ -303,7 +302,7 @@ export const privacySections: { title: string; body: string }[] = [
   },
   {
     title: "5. Head Office & Privacy Contact",
-    body: "If you have questions or requests regarding updates to or deletion of your quote data, please contact our team at the head office: Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, North Jakarta, DKI Jakarta 14310.",
+    body: "If you have questions or requests regarding updates to or deletion of your quote data, please contact our team at the head office in North Jakarta, Indonesia.",
   },
 ];
 
@@ -326,6 +325,6 @@ export const termsSections: { title: string; body: string }[] = [
   },
   {
     title: "5. Domicile & Official Contact",
-    body: "All operational and customer service correspondence is centralized at the Esensial Global Forwarding head office: Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, North Jakarta, DKI Jakarta 14310.",
+    body: "All operational and customer service correspondence is centralized at the Esensial Global Forwarding head office in North Jakarta, Indonesia.",
   },
 ];

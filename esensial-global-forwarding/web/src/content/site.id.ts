@@ -35,8 +35,7 @@ export const copy = {
     "Kirim detail rute dan kargo Anda sekarang. Tim kami membalas dengan quote all-in dalam 1×24 jam kerja, lengkap dengan rincian setiap komponen biaya.",
   footerAbout:
     "Esensial Global Forwarding adalah mitra logistik dan freight forwarding lintas benua melalui jalur laut, udara, dan darat — melayani pengiriman kargo reguler, rantai dingin (cold chain), 3PL, hingga mobilisasi proyek internasional.",
-  headOfficeAddress:
-    "Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, Jakarta Utara, DKI Jakarta 14310",
+  headOfficeAddress: "Jakarta Utara, Indonesia",
   headOfficeHours: "Senin–Jumat · 08.00–17.00 WIB",
   headOfficeAccess: "Akses langsung Pelabuhan Tanjung Priok & Bandara Soekarno-Hatta",
   headOfficeMapUrl:

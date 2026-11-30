@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Boxes,
   Check,
   Clock,
@@ -531,26 +530,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </div>
 
             <div className="mt-7 rounded-xl border border-white/10 bg-[#01051e]/75 p-5 text-xs leading-6 text-[#a2b7db]">
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#60a5fa]">
-                  <MapPin className="h-3.5 w-3.5" /> {h.officeLabel}
-                </span>
-                <span className="rounded bg-[#0746d3]/25 px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#93c5fd]">
-                  Tanjung Priok
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#60a5fa]">
+                <MapPin className="h-3.5 w-3.5" /> {h.officeLabel}
+              </span>
+              <p className="mt-2.5 text-[13px] font-medium leading-6 text-white">{copy.headOfficeAddress}</p>
               <div className="mt-3 grid gap-1.5 border-t border-white/10 pt-3 text-[11px] text-[#96add4]">
                 <span className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />{copy.headOfficeHours}</span>
-                <span className="flex items-center gap-2"><Ship className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />{copy.headOfficeAccess}</span>
               </div>
-              <a
-                href={copy.headOfficeMapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#60a5fa] transition-colors hover:text-white"
-              >
-                {h.mapsLink} <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
             </div>
           </Reveal>
           <Reveal delay={0.08}><QuoteForm /></Reveal>

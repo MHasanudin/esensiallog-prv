@@ -40,16 +40,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </div>
           <div>
             <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#dce5f7]">{ui.officeHeading}</h2>
-            <p className="text-[11px] leading-5 text-[#889ec4]">{copy.headOfficeHours}</p>
+            <p className="text-[11px] leading-5 text-[#c8d6ef]">{copy.headOfficeAddress}</p>
+            <p className="mt-1 text-[11px] leading-5 text-[#889ec4]">{copy.headOfficeHours}</p>
             <div className="mt-3 flex flex-wrap gap-3 text-[11px] leading-5 text-[#889ec4]">
-              <a
-                href={copy.headOfficeMapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#c8d6ef] transition-colors hover:text-white"
-              >
-                {ui.mapsLink}
-              </a>
               <Link href={href("/#quote")} className="text-[#60a5fa] transition-colors hover:text-white">
                 {ui.quoteLink}
               </Link>
