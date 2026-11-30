@@ -539,7 +539,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   Tanjung Priok
                 </span>
               </div>
-              <p className="mt-2.5 text-[13px] font-medium leading-6 text-white">{copy.headOfficeAddress}</p>
               <div className="mt-3 grid gap-1.5 border-t border-white/10 pt-3 text-[11px] text-[#96add4]">
                 <span className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />{copy.headOfficeHours}</span>
                 <span className="flex items-center gap-2"><Ship className="h-3.5 w-3.5 shrink-0 text-brand-cyan" />{copy.headOfficeAccess}</span>

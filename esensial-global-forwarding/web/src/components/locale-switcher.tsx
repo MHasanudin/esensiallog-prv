@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Check, Languages } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { locales, localeNames, type Locale } from "@/i18n/config";
 import { useI18n } from "@/i18n/context";
 
@@ -50,17 +51,18 @@ export function LocaleSwitcher() {
 
   return (
     <div ref={rootRef} className="relative inline-flex">
-      <button
+      <Button
         type="button"
+        variant="outline"
+        size="icon"
         onClick={() => setOpen((value) => !value)}
         aria-label={ui.localeSwitcher.label}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls="locale-menu"
-        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-brand-line bg-white text-[#5a6b87] transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
       >
         <Languages className="h-4 w-4" aria-hidden="true" />
-      </button>
+      </Button>
 
       {open ? (
         <div

@@ -40,10 +40,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </div>
           <div>
             <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#dce5f7]">{ui.officeHeading}</h2>
-            <address className="not-italic text-[11px] leading-5 text-[#7f93b8]">
-              {ui.addressLines.map((line) => <p key={line}>{line}</p>)}
-              <p className="mt-1.5 text-[#889ec4]">{copy.headOfficeHours}</p>
-            </address>
+            <p className="text-[11px] leading-5 text-[#889ec4]">{copy.headOfficeHours}</p>
             <div className="mt-3 flex flex-wrap gap-3 text-[11px] leading-5 text-[#889ec4]">
               <a
                 href={copy.headOfficeMapUrl}
