@@ -32,7 +32,7 @@ import { getSiteContent } from "@/content/site";
 import { globalLandPath } from "@/content/world-map-data";
 import { defaultLocale, isLocale, localeHref } from "@/i18n/config";
 import { getUiDictionary } from "@/i18n/ui";
-import { localizedMetadata, siteName } from "@/i18n/metadata";
+import { localizedMetadata } from "@/i18n/metadata";
 
 const serviceIcons = [Ship, Plane, Truck];
 const additionalIcons = [FileText, ShieldCheck, Warehouse, Boxes];
@@ -46,7 +46,7 @@ export async function generateMetadata({
   return localizedMetadata({
     locale,
     path: "/",
-    title: siteName,
+    title: getUiDictionary(locale).home.metaTitle,
     description: getSiteContent(locale).copy.heroSubtitle,
   });
 }

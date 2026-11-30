@@ -20,9 +20,10 @@ export function localizedMetadata({
   description: string;
 }): Metadata {
   const canonical = localeHref(locale, path);
+  const pageTitle = `${title} | ${siteName}`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: {
       canonical,
@@ -33,7 +34,7 @@ export function localizedMetadata({
       },
     },
     openGraph: {
-      title,
+      title: pageTitle,
       description,
       url: canonical,
       siteName,

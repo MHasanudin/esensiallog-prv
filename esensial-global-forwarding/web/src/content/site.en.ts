@@ -5,7 +5,7 @@
 export const copy = {
   heroEyebrow: "Freight forwarding · Air · Sea · Land",
   heroSubtitle:
-    "End-to-end logistics and freight forwarding partner from Indonesia to the world's major ports and airports. All-in quotes within 1×24 working hours, milestone-by-milestone tracking, and one point of contact from pickup through cargo arrival.",
+    "End-to-end logistics and freight forwarding partner from Indonesia to the world's major ports and airports. All-in quotes within 24 hours, milestone-by-milestone tracking, and one dedicated point of contact from pickup through cargo arrival.",
   aboutEyebrow: "Company profile · About Esensial",
   aboutTitle1: "Your Trusted",
   aboutTitle2: "Logistics Partner.",
@@ -18,26 +18,26 @@ export const copy = {
     "To be a trusted global logistics and freight forwarding partner for every inter-island and intercontinental cargo journey.",
   missionTitle: "Best-in-class service & technology-adaptive partner",
   missionDesc:
-    "Delivering cost certainty, real-time visibility at every milestone, and disciplined on-the-ground execution with one accountable point of contact (PIC).",
+    "Delivering cost certainty, real-time visibility at every milestone, and disciplined on-the-ground execution with one accountable point of contact.",
   serviceIntro:
-    "From temperature-controlled cold chain and 3PL logistics to cross-border project cargo — every sea, air, and land route is managed to a single coordination standard.",
+    "From temperature-controlled cold chain and third-party logistics (3PL) to cross-border project cargo — every sea, air, and land route is managed to a single coordination standard.",
   controlIntro:
-    "One dashboard to monitor every shipment across modes. See status by milestone, detect potential delays early, and reach the responsible point of contact directly.",
+    "One dashboard to monitor every shipment across modes. See status by milestone, detect potential delays early, and reach your point of contact directly.",
   processIntro:
-    "From the first cost estimate to goods arriving at the destination warehouse. Four measurable stages with one point of contact and no surprise charges at the end.",
+    "From the first cost estimate to goods arriving at the destination warehouse. Four measurable stages with one point of contact and no unexpected charges on delivery.",
   networkIntro:
     "Based in Tanjung Priok, North Jakarta, we connect exporters, importers, and industrial players with the main corridors of Southeast Asia, East Asia, the Middle East, Europe, and the United States.",
   additionalIntro:
     "Multi-temperature cold chain, 3PL logistics, customs brokerage, project mobilization, and vessel charter — handled as one integrated plan from the planning stage.",
   faqIntro:
-    "The questions we hear most often before a shipment. Still weighing FOB against CIF, or unsure about export-import documents? Consult our team for free before you ship.",
+    "The questions we hear most often before a shipment. Still weighing FOB against CIF, or unsure about export-import documents? Consult our team free of charge before you ship.",
   quoteIntro:
-    "Send us your route and cargo details today. Our team will reply with an all-in quote within 1×24 working hours, complete with a clear breakdown of every cost component.",
+    "Send us your route and cargo details today. Our team will reply with an all-in quote within 24 hours, complete with a clear breakdown of every cost component.",
   footerAbout:
     "Esensial Global Forwarding is an intercontinental logistics and freight forwarding partner across sea, air, and land — handling regular cargo, cold chain, 3PL, and international project mobilization.",
   headOfficeAddress:
     "Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, Jakarta Utara, DKI Jakarta 14310",
-  headOfficeHours: "Monday–Friday · 08.00–17.00 WIB",
+  headOfficeHours: "Monday–Friday · 08:00–17:00 WIB (Indonesia Western Time)",
   headOfficeAccess: "Direct access to Tanjung Priok Port & Soekarno-Hatta Airport",
   headOfficeMapUrl:
     "https://www.google.com/maps/search/?api=1&query=Ruko+Enggano+Megah+Jl.+Enggano+No.11A+Tanjung+Priok+Jakarta+Utara",
@@ -58,7 +58,7 @@ export const navigation = [
 
 export const networkStats = [
   { value: "950,000+", label: "cargo shipments completed" },
-  { value: "38", label: "destination countries & corridors" },
+  { value: "38", label: "destination countries & trade corridors" },
   { value: "8", label: "branches & hubs across Asia" },
   { value: "99.2%", label: "on-time clearance" },
 ];
@@ -72,9 +72,9 @@ export const services = [
     items: [
       "FCL, LCL & inter-island ocean freight",
       "Reefer containers & oversize (OOG) cargo",
-      "LCT / barge charter & customs pre-clearance",
+      "LCT (Landing Craft Tank) / barge charter & customs pre-clearance",
     ],
-    cta: "Calculate Ocean Route",
+    cta: "Request an Ocean Quote",
   },
   {
     index: "02 / AIR",
@@ -84,9 +84,9 @@ export const services = [
     items: [
       "Scheduled cross-border & inter-island air freight",
       "Express booking & air cargo consolidation",
-      "AOG emergency cargo, pharmaceuticals & critical components",
+      "AOG (aircraft on ground) emergency cargo, pharmaceuticals & critical components",
     ],
-    cta: "Calculate Air Route",
+    cta: "Request an Air Quote",
   },
   {
     index: "03 / LAND",
@@ -98,16 +98,16 @@ export const services = [
       "Factory-to-port trucking & cross-border logistics",
       "3PL logistics, B2C courier & door-to-door delivery (POD)",
     ],
-    cta: "Schedule Land Fleet",
+    cta: "Request a Land Quote",
   },
 ];
 
 export const processSteps = [
   {
     number: "01",
-    title: "Quote All-In",
+    title: "All-In Quote",
     description:
-      "Send your route, mode, and cargo specifications. A fully itemized all-in quote with no hidden components is delivered within 1×24 working hours.",
+      "Send your route, mode, and cargo specifications. A fully itemized all-in quote with no hidden components is delivered within 24 hours.",
   },
   {
     number: "02",
@@ -117,23 +117,23 @@ export const processSteps = [
   },
   {
     number: "03",
-    title: "Transit & Milestone",
+    title: "Transit & Milestone Updates",
     description:
       "Track cargo position by milestone — booked, departed, arrived, cleared, delivered — with proactive updates from your point of contact.",
   },
   {
     number: "04",
-    title: "Clearance & Delivered",
+    title: "Clearance & Delivery",
     description:
-      "Customs clearance completed, cargo delivered to the destination warehouse, and POD plus closing documents handed over in one tidy package.",
+      "Customs clearance completed, cargo delivered to the destination warehouse, and POD and closing documents handed over in a single complete package.",
   },
 ];
 
 export const additionalServices = [
   {
-    title: "Customs Brokerage & Clearance (PPJK)",
+    title: "Customs Brokerage & Clearance",
     description:
-      "Professional customs handling and clearance, HS code verification, and complete documentation for smooth international shipments.",
+      "Licensed customs brokerage (PPJK) with professional handling, HS code verification, and complete documentation for smooth international shipments.",
   },
   {
     title: "Cold Chain",
@@ -197,7 +197,7 @@ export const internationalProjects = [
   },
   {
     route: "Surabaya → Kalimantan & Sumatera",
-    title: "Jhonlin Construction & Coal Transhipment",
+    title: "Jhonlin Construction & Coal Transshipment",
     client: "Wika Rekayasa Konstruksi · PT Dua Maju Makmur",
     scope: "Stevedoring & Marine LCT",
     image: "/images/projects/marine-lct.jpeg",
@@ -260,12 +260,12 @@ export const faqs = [
   {
     question: "What is the difference between FOB and CIF shipping?",
     answer:
-      "Under FOB terms, responsibility for main ocean freight and insurance transfers to the buyer once the cargo crosses the ship's rail at the port of loading. Under CIF, the seller covers freight and basic insurance to the destination port. Our team helps you compare both before you decide — free incoterms consultation included.",
+      "Under FOB terms, the seller delivers the goods once they are loaded on board the vessel nominated by the buyer at the port of loading, and risk transfers at that point; the buyer then bears main ocean freight and insurance. Under CIF, the seller also arranges freight and minimum insurance to the destination port. Our team helps you compare both before you decide — Incoterms® consultation included at no charge.",
   },
   {
     question: "How quickly is an all-in quote issued?",
     answer:
-      "Within 1×24 working hours of our receiving your route details and cargo specifications. Every quote itemizes freight, clearance, trucking, and upfront handling, so there are no additional charges without your written approval.",
+      "Within 24 hours after we receive your route details and cargo specifications. Every quote itemizes freight, clearance, trucking, and upfront handling, so there are no additional charges without your written approval.",
   },
   {
     question: "Do you handle cold chain shipments and project cargo?",
@@ -275,7 +275,7 @@ export const faqs = [
   {
     question: "What documents do I need to prepare for export or import?",
     answer:
-      "Typically a Commercial Invoice, Packing List, and commodity-specific supporting documents (such as a Certificate of Origin, Phytosanitary certificate, or MSDS). From the booking stage, our point of contact sends a complete checklist and performs pre-clearance before the cargo departs.",
+      "Typically a Commercial Invoice, Packing List, and commodity-specific supporting documents (such as a Certificate of Origin, Phytosanitary Certificate, or Safety Data Sheet (SDS)). From the booking stage, our point of contact sends a complete checklist and performs pre-clearance before the cargo departs.",
   },
   {
     question: "What happens if a vessel or flight schedule changes?",
@@ -314,7 +314,7 @@ export const termsSections: { title: string; body: string }[] = [
   },
   {
     title: "2. All-In Quotes & Service Agreements",
-    body: "Route and service information on this site is for reference only. The official cost breakdown is issued in writing as an All-In Quote after cargo specifications, schedules, and incoterms (such as FOB, CIF, or DDP) have been verified with our point of contact. Rate validity follows the terms stated in each quotation document.",
+    body: "Route and service information on this site is for reference only. The official cost breakdown is issued in writing as an All-In Quote after cargo specifications, schedules, and Incoterms® rules (such as FOB, CIF, or DDP) have been verified with our point of contact. Rate validity follows the terms stated in each quotation document.",
   },
   {
     title: "3. Document & Customs Compliance",

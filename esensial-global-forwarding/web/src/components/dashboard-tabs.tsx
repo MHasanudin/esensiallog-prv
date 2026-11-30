@@ -6,6 +6,7 @@ import { ArrowUpRight, Plane, Ship, Truck } from "lucide-react";
 import { LogoMark } from "@/components/brand/logo";
 import { corridorLandPath } from "@/content/world-map-data";
 import { useI18n } from "@/i18n/context";
+import type { Locale } from "@/i18n/config";
 
 type PinKey = "origin" | "transit" | "destination";
 
@@ -65,11 +66,18 @@ const modeData: Record<"ocean" | "air" | "land", ModeConfig> = {
 
 type Mode = keyof typeof modeData;
 
-/** Timestamps are locale-neutral, so they stay outside the dictionaries. */
-const eventTimes: Record<Mode, string[]> = {
-  ocean: ["24 Nov, 21.40", "28 Nov, 06.15", "29 Nov, 11.30", "06 Des, 14.20"],
-  air: ["30 Nov, 08.10", "30 Nov, 11.25", "30 Nov, 16.40", "01 Des, 06.15"],
-  land: ["30 Nov, 07.30", "30 Nov, 13.15", "30 Nov, 14.05", "30 Nov, 21.30"],
+/** Timestamp formatting differs by locale; month names stay neutral. */
+const eventTimes: Record<Locale, Record<Mode, string[]>> = {
+  en: {
+    ocean: ["24 Nov, 21:40", "28 Nov, 06:15", "29 Nov, 11:30", "06 Dec, 14:20"],
+    air: ["30 Nov, 08:10", "30 Nov, 11:25", "30 Nov, 16:40", "01 Dec, 06:15"],
+    land: ["30 Nov, 07:30", "30 Nov, 13:15", "30 Nov, 14:05", "30 Nov, 21:30"],
+  },
+  id: {
+    ocean: ["24 Nov, 21.40", "28 Nov, 06.15", "29 Nov, 11.30", "06 Des, 14.20"],
+    air: ["30 Nov, 08.10", "30 Nov, 11.25", "30 Nov, 16.40", "01 Des, 06.15"],
+    land: ["30 Nov, 07.30", "30 Nov, 13.15", "30 Nov, 14.05", "30 Nov, 21.30"],
+  },
 };
 
 const tabs: { id: Mode; label: string; icon: React.ReactNode }[] = [
@@ -79,10 +87,11 @@ const tabs: { id: Mode; label: string; icon: React.ReactNode }[] = [
 ];
 
 export function DashboardTabs() {
-  const { ui } = useI18n();
+  const { ui, locale } = useI18n();
   const labels = ui.dashboard;
   const [mode, setMode] = React.useState<Mode>("ocean");
   const data = modeData[mode];
+  const times = eventTimes[locale][mode];
 
   return (
     <div className="overflow-hidden rounded-xl border border-white/10 bg-[#01051e]/[0.84] shadow-2xl">
@@ -253,7 +262,7 @@ export function DashboardTabs() {
               <div key={title} className="relative border-b border-white/[0.08] py-3.5 pl-[18px] last:border-b-0">
                 <span className="absolute left-0 top-[19px] h-1.5 w-1.5 rounded-full border border-brand-cyan bg-brand-cyan/10" />
                 <strong className="block text-[10px] text-[#d2def2]">{title}</strong>
-                <span className="mt-1 block font-mono text-[7px] text-[#7086ad]">{eventTimes[mode][index]}</span>
+                <span className="mt-1 block font-mono text-[7px] text-[#7086ad]">{times[index]}</span>
               </div>
             ))}
           </div>

@@ -118,16 +118,16 @@ export function ShipScene({ locale }: { locale: Locale }) {
         <p className="mt-1 font-mono text-[8px] text-[#a3b8db] sm:text-[9px]">{labels.route}</p>
         <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-2.5 sm:mt-3.5 sm:gap-3 sm:pt-3">
           <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">{labels.status}</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">{labels.onSchedule}</strong></div>
-          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">ETA</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">06 Des, 14.20</strong></div>
+          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">ETA</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">{labels.etaValue}</strong></div>
         </div>
       </div>
 
       <div className="hud-card absolute bottom-4 left-0 z-[6] w-[184px] p-3 sm:bottom-14 sm:w-[238px] sm:p-4">
         <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em] text-[#8aa1c7]"><span>{labels.telemetry}</span><span>68%</span></div>
         <div className="mt-3 grid grid-cols-3 gap-1.5 sm:mt-3.5 sm:gap-2">
-          <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">Speed</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">24,6 <span className="text-[8px] text-[#96add1] sm:text-[9px]">kn</span></strong></div>
-          <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">Distance</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">2.410 <span className="text-[8px] text-[#96add1] sm:text-[9px]">nm</span></strong></div>
-          <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">Temp</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">22°C</strong></div>
+          <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">{labels.speedLabel}</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">{labels.speedValue} <span className="text-[8px] text-[#96add1] sm:text-[9px]">kn</span></strong></div>
+          <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">{labels.distanceLabel}</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">{labels.distanceValue} <span className="text-[8px] text-[#96add1] sm:text-[9px]">nm</span></strong></div>
+          <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">{labels.temperatureLabel}</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">22°C</strong></div>
         </div>
         <div className="mt-3.5 h-[3px] overflow-hidden rounded-full bg-white/10 sm:mt-4"><div className="h-full w-[68%] bg-brand-cyan" /></div>
       </div>
