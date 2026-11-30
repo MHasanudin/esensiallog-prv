@@ -5,11 +5,18 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 import { Logo } from "@/components/brand/logo";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { TrackingDialog } from "@/components/tracking-dialog";
 import { Button } from "@/components/ui/button";
-import { navigation } from "@/content/site";
+import { useI18n } from "@/i18n/context";
 
-export function SiteHeader() {
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+export function SiteHeader({ navigation }: { navigation: NavItem[] }) {
+  const { ui, href } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -36,11 +43,11 @@ export function SiteHeader() {
       <div className="mx-auto flex h-full w-[min(1240px,calc(100%-2rem))] items-center justify-between gap-6">
         <Logo theme="light" />
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigasi utama">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label={ui.header.primaryNav}>
           {navigation.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={href(item.href)}
               className="text-[13px] font-semibold text-[#33415c] transition-colors hover:text-brand-blue"
             >
               {item.label}
@@ -49,22 +56,26 @@ export function SiteHeader() {
           <TrackingDialog
             trigger={
               <button className="text-[13px] font-semibold text-[#33415c] transition-colors hover:text-brand-blue">
-                Lacak
+                {ui.header.trackShort}
               </button>
             }
           />
+          <LocaleSwitcher />
         </nav>
 
         <div className="flex items-center gap-3">
           <Button asChild size="sm" className="hidden md:inline-flex">
-            <Link href="/#quote">Minta Quote</Link>
+            <Link href={href("/#quote")}>{ui.header.getQuote}</Link>
           </Button>
+          <div className="lg:hidden">
+            <LocaleSwitcher />
+          </div>
           <Button
             variant="outline"
             size="icon"
             className="lg:hidden"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+            aria-label={menuOpen ? ui.header.closeMenu : ui.header.openMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
           >
@@ -77,13 +88,13 @@ export function SiteHeader() {
         <nav
           id="mobile-navigation"
           className="fixed left-0 right-0 top-[72px] border-b border-brand-line bg-white/[0.98] px-4 py-4 shadow-2xl lg:hidden"
-          aria-label="Navigasi mobile"
+          aria-label={ui.header.mobileNav}
         >
           <div className="mx-auto grid max-w-[1240px] gap-1">
             {navigation.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={href(item.href)}
                 onClick={() => setMenuOpen(false)}
                 className="rounded-md px-3 py-3 text-sm font-medium text-[#33415c] transition-colors hover:bg-brand-mist hover:text-brand-blue"
               >
@@ -96,12 +107,12 @@ export function SiteHeader() {
                   className="rounded-md px-3 py-3 text-left text-sm font-medium text-[#33415c] transition-colors hover:bg-brand-mist hover:text-brand-blue"
                   onClick={() => setMenuOpen(false)}
                 >
-                  Lacak Kiriman
+                  {ui.header.trackLong}
                 </button>
               }
             />
             <Button asChild className="mt-2" onClick={() => setMenuOpen(false)}>
-              <Link href="/#quote">Minta Quote</Link>
+              <Link href={href("/#quote")}>{ui.header.getQuote}</Link>
             </Button>
           </div>
         </nav>

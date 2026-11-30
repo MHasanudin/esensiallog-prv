@@ -2,7 +2,7 @@
 
 Panduan men-deploy aplikasi Next.js ini ke Vercel. Path aplikasi **bukan di root repository**, jadi **Root Directory** wajib di-set.
 
-> Status: tampilan sudah **production-like** (toggle development dan label demo dihapus, indexing aktif). URL pendek gratis: <https://esensiallog.vercel.app>. Data shipment/reference dan form quote masih memakai data contoh; baca [Gerbang konten](#gerbang-konten).
+> Status: tampilan sudah **production-like** (toggle development dan label demo dihapus, indexing aktif). URL pendek gratis: <https://esensiallog.vercel.app>. Situs tersedia dalam **English (default)** dan **Bahasa Indonesia**; baca [Multi-bahasa](#multi-bahasa). Data shipment/reference dan form quote masih memakai data contoh; baca [Gerbang konten](#gerbang-konten).
 
 ## Prasyarat
 
@@ -30,7 +30,7 @@ Panduan men-deploy aplikasi Next.js ini ke Vercel. Path aplikasi **bukan di root
 
 4. **Environment Variables**: kosongkan dulu, lihat tabel di bawah untuk fase berikutnya.
 5. Klik **Deploy**. Vercel akan membuat Preview Deployment dengan URL `*.vercel.app`.
-6. Cek route: `/`, `/tracking`, `/privacy`, `/terms`, `/robots.txt`, `/sitemap.xml`.
+6. Cek route: `/` (redirect ke `/en` atau `/id`), `/en`, `/id`, `/en/tracking`, `/id/tracking`, `/en/privacy`, `/id/terms`, `/robots.txt`, `/sitemap.xml`.
 
 > **Penting:** `output: "standalone"` dan script `postbuild` di repo ini dipakai untuk aaPanel. Builder Vercel meng-override `output`, sehingga `.next/standalone/server.js` tidak dibuat. Kalau Build Command dibiarkan `npm run build`, npm menjalankan `postbuild` dan build gagal dengan `Standalone server.js tidak ditemukan`. Pakai `next build` agar lifecycle `postbuild` tidak jalan di Vercel. Build aaPanel tetap memakai `npm run build` seperti biasa.
 
@@ -60,7 +60,7 @@ Belum ada yang wajib untuk build. Siapkan saat fitur backend aktif:
 
 | Variable | Environment | Catatan |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Preview + Production | URL kanonik untuk `robots.ts` dan `sitemap.ts`. Sudah di-set ke `https://esensiallog.vercel.app`. Tanpa ini, fallback ke domain Vercel project. |
+| `NEXT_PUBLIC_SITE_URL` | Preview + Production | URL kanonik untuk metadata hreflang, `robots.ts`, dan `sitemap.ts`. Sudah di-set ke `https://esensiallog.vercel.app`. Tanpa ini, fallback ke domain Vercel project. |
 | `NEXT_PUBLIC_SUPABASE_URL` | Preview + Production | fase integrasi quote |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Preview + Production | aman di client |
 | `SUPABASE_SERVICE_ROLE_KEY` | Production only | **jangan** pakai prefix `NEXT_PUBLIC_` |
@@ -73,13 +73,25 @@ Simpan lewat **Project Settings → Environment Variables**, jangan commit. Pola
 
 Default Vercel: `main` sebagai Production Branch; branch lain (termasuk `dev-front-v2`) jadi Preview Deployment. Ubah di **Settings → Git → Production Branch** kalau mau `dev-front-v2` yang jadi production.
 
+## Multi-bahasa
+
+Situs memakai dua bahasa tanpa dependency i18n tambahan:
+
+- **English adalah default** dan lives di `/en`; Bahasa Indonesia lives di `/id`.
+- `/` di-redirect (307) oleh `src/proxy.ts` berdasarkan `Accept-Language`; tanpa header yang cocok, fallback ke `/en`. Contoh: `/tracking` → `/en/tracking`.
+- `robots.txt` dan `sitemap.xml` tetap di root dan tidak di-redirect. Sitemap memuat keempat halaman (`/`, `/tracking`, `/privacy`, `/terms`) untuk kedua locale, lengkap dengan `xhtml:link hreflang="en"|"id"`.
+- Tiap halaman punya `<html lang="...">`, canonical URL, dan tag `hreflang` (`en`, `id`, `x-default` → English).
+- Switcher EN/ID di header dan footer mengganti segmen locale di path saat ini, sehingga pengguna tetap di halaman yang sama.
+- URL yang tidak cocok dengan route memakai `src/app/global-not-found.tsx` (404 berbahasa sesuai path, `noindex`). File ini diperlukan karena root layout berada di segmen dinamis `[lang]`; `src/proxy.ts` meneruskan header `x-locale` agar halaman 404 bisa membaca bahasanya.
+- Copy antarmuka pendek ada di `src/i18n/ui.ts`; konten marketing/legal ada di `src/content/site.en.ts` dan `src/content/site.id.ts` lewat barrel `src/content/site.ts`. Data contoh pelacakan di `src/lib/tracking.ts` dan pesan validasi quote di `src/lib/quote-schema.ts` juga mengikuti locale.
+
 ## Gerbang konten
 
 Sudah berubah dari setup awal:
 
 - Toggle `Development / Produksi`, banner development, dan semua label demo sudah dihapus dari UI dan kode.
-- `robots.ts` kini `Allow: /` dan `sitemap.ts` berisi `/`, `/tracking`, `/privacy`, `/terms`; metadata `noindex` sudah dicabut.
-- Domain `esensiallog.vercel.app` (gratis) sudah terpasang ke project dan diarahkan ke branch `dev-front-v2`. `NEXT_PUBLIC_SITE_URL` sudah memakai domain tersebut supaya sitemap/robots kanonik. Kalau pindah ke domain berbayar, update env var dan arahkan domain ke branch/env yang sesuai.
+- `robots.ts` kini `Allow: /` dan `sitemap.ts` berisi versi `/en` dan `/id` untuk `/`, `/tracking`, `/privacy`, `/terms`; metadata `noindex` sudah dicabut.
+- Domain `esensiallog.vercel.app` (gratis) sudah terpasang ke project dan diarahkan ke branch `dev-front-v2`. `NEXT_PUBLIC_SITE_URL` sudah memakai domain tersebut supaya canonical/sitemap/robots konsisten. Kalau pindah ke domain berbayar, update env var dan arahkan domain ke branch/env yang sesuai.
 
 Masih perlu diselesaikan sebelum benar-benar go-live:
 
@@ -92,8 +104,8 @@ Masih perlu diselesaikan sebelum benar-benar go-live:
 
 ```text
 npm ci        # 0 vulnerabilities
-npm run build # sukses — Next.js 16.4.6 (Turbopack)
-npm run check # typecheck + lint + 9 test lulus (3 file test)
+npm run build # sukses — Next.js 16.4.6 (Turbopack), Proxy (Middleware) terdeteksi
+npm run check # typecheck + lint + 12 test lulus (4 file test)
 ```
 
 Catatan: `npm ci` memberi peringatan `EBADENGINE` untuk `jsdom@31` pada Node lokal v24.8.0 (butuh `^22.22.2 || ^24.15.0 || >=26.0.0`). Test tetap lulus. Di Vercel, default `26.x` maupun `22.x` / `24.x` memakai patch terbaru sehingga memenuhi syarat tersebut.
@@ -110,6 +122,9 @@ Deployment terbaru (Preview, branch `dev-front-v2`) sudah **READY** dan bisa dib
 | Env var tidak terbaca | Set di environment yang benar (Preview vs Production), lalu redeploy |
 | Form "berhasil" tapi tidak ada data masuk | Backend quote belum diintegrasikan |
 | Sitemap memakai domain deployment lama | Set `NEXT_PUBLIC_SITE_URL` ke domain yang diinginkan, lalu redeploy |
+| `/` atau `/tracking` 404, tidak redirect ke `/en` | `proxy.ts` harus berada di `src/` (satu level dengan `app/`), bukan di root folder `web` saat memakai `src/` |
+| Halaman `/en` masih berbahasa Indonesia | Pastikan halaman mengambil dictionary dari `src/i18n/ui.ts` dan konten dari `getSiteContent(locale)` |
+| 404 masih memakai UI default Next.js | `experimental.globalNotFound` harus aktif dan `src/app/global-not-found.tsx` harus mengembalikan dokumen `<html>` lengkap |
 
 ## Referensi
 

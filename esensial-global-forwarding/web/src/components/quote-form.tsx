@@ -6,22 +6,26 @@ import { useForm } from "react-hook-form";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { quoteSchema, type QuoteFormValues } from "@/lib/quote-schema";
+import { useI18n } from "@/i18n/context";
+import { createQuoteSchema, type QuoteFormValues } from "@/lib/quote-schema";
 
 const fieldClass =
   "min-h-[46px] w-full rounded-md border border-white/15 bg-white/[0.04] px-3 py-3 text-xs text-white outline-none transition-colors placeholder:text-[#7e95bd] focus:border-[#3b82f6] focus:bg-[#2967ff]/[0.08]";
 
 export function QuoteForm() {
+  const { ui } = useI18n();
   const [submitted, setSubmitted] = React.useState(false);
+  const schema = React.useMemo(() => createQuoteSchema(ui.quote.validation), [ui]);
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<QuoteFormValues>({
-    resolver: zodResolver(quoteSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       origin: "",
       destination: "",
+      mode: undefined,
       weight: "",
       cargo: "",
       name: "",
@@ -34,45 +38,47 @@ export function QuoteForm() {
     setSubmitted(true);
   }
 
+  const labels = ui.quote;
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4 rounded-xl border border-white/10 bg-[#01051e]/[0.72] p-6 sm:grid-cols-2 sm:p-8">
-      <Field label="Asal" error={errors.origin?.message}>
-        <input {...register("origin")} className={fieldClass} placeholder="Contoh: Surabaya" />
+      <Field label={labels.origin} error={errors.origin?.message}>
+        <input {...register("origin")} className={fieldClass} placeholder={labels.placeholders.origin} />
       </Field>
-      <Field label="Tujuan" error={errors.destination?.message}>
-        <input {...register("destination")} className={fieldClass} placeholder="Contoh: Rotterdam" />
+      <Field label={labels.destination} error={errors.destination?.message}>
+        <input {...register("destination")} className={fieldClass} placeholder={labels.placeholders.destination} />
       </Field>
-      <Field label="Mode" error={errors.mode?.message}>
+      <Field label={labels.mode} error={errors.mode?.message}>
         <select {...register("mode")} className={fieldClass} defaultValue="">
-          <option value="" className="bg-[#030829] text-white">Pilih mode</option>
-          <option value="ocean" className="bg-[#030829] text-white">Laut (Ocean)</option>
-          <option value="air" className="bg-[#030829] text-white">Udara (Air)</option>
-          <option value="land" className="bg-[#030829] text-white">Darat (Land)</option>
-          <option value="multimodal" className="bg-[#030829] text-white">Multimodal</option>
+          <option value="" className="bg-[#030829] text-white">{labels.selectMode}</option>
+          <option value="ocean" className="bg-[#030829] text-white">{labels.ocean}</option>
+          <option value="air" className="bg-[#030829] text-white">{labels.air}</option>
+          <option value="land" className="bg-[#030829] text-white">{labels.land}</option>
+          <option value="multimodal" className="bg-[#030829] text-white">{labels.multimodal}</option>
         </select>
       </Field>
-      <Field label="Berat / volume" error={errors.weight?.message}>
-        <input {...register("weight")} className={fieldClass} placeholder="Contoh: 850 kg / 2,4 CBM" />
+      <Field label={labels.weight} error={errors.weight?.message}>
+        <input {...register("weight")} className={fieldClass} placeholder={labels.placeholders.weight} />
       </Field>
-      <Field label="Jenis cargo" error={errors.cargo?.message} full>
-        <input {...register("cargo")} className={fieldClass} placeholder="Contoh: Green bean kopi, 10 palet / 1×20ft FCL" />
+      <Field label={labels.cargo} error={errors.cargo?.message} full>
+        <input {...register("cargo")} className={fieldClass} placeholder={labels.placeholders.cargo} />
       </Field>
-      <Field label="Nama" error={errors.name?.message}>
-        <input {...register("name")} className={fieldClass} placeholder="Nama lengkap / PIC perusahaan" />
+      <Field label={labels.name} error={errors.name?.message}>
+        <input {...register("name")} className={fieldClass} placeholder={labels.placeholders.name} />
       </Field>
-      <Field label="Email / WhatsApp" error={errors.contact?.message}>
-        <input {...register("contact")} className={fieldClass} placeholder="nama@perusahaan.co.id / +62 812..." />
+      <Field label={labels.contact} error={errors.contact?.message}>
+        <input {...register("contact")} className={fieldClass} placeholder={labels.placeholders.contact} />
       </Field>
-      <Field label="Catatan" error={errors.notes?.message} full>
-        <textarea {...register("notes")} className={`${fieldClass} min-h-24 resize-y`} placeholder="Rencana tanggal kirim, incoterms (FOB/CIF), atau kebutuhan penanganan khusus..." />
+      <Field label={labels.notes} error={errors.notes?.message} full>
+        <textarea {...register("notes")} className={`${fieldClass} min-h-24 resize-y`} placeholder={labels.placeholders.notes} />
       </Field>
       <div className="sm:col-span-2">
-        <Button type="submit" className="w-full">Minta Quote Gratis <ArrowRight className="h-4 w-4" /></Button>
+        <Button type="submit" className="w-full">{labels.submit} <ArrowRight className="h-4 w-4" /></Button>
       </div>
       {submitted && (
         <div className="flex items-start gap-2.5 rounded-md border border-[#3b82f6]/35 bg-[#0746d3]/20 p-4 text-xs leading-6 text-[#dbe8ff] sm:col-span-2" role="status">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
-          Permintaan quote diterima. Tim kami akan membalas dengan rincian biaya all-in dalam 1×24 jam kerja.
+          {labels.success}
         </div>
       )}
     </form>

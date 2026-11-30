@@ -5,9 +5,12 @@ import { ArrowUpRight, Plane, Ship, Truck } from "lucide-react";
 
 import { LogoMark } from "@/components/brand/logo";
 import { corridorLandPath } from "@/content/world-map-data";
+import { useI18n } from "@/i18n/context";
+
+type PinKey = "origin" | "transit" | "destination";
 
 interface MapPin {
-  name: string;
+  key: PinKey;
   x: number;
   y: number;
   labelX: number;
@@ -17,81 +20,57 @@ interface MapPin {
 
 interface ModeConfig {
   label: string;
-  name: string;
-  route: string;
-  vessel: string;
   routePath: string;
   altPath: string;
   activePoint: { x: number; y: number; badgeLeft: string; badgeTop: string };
   pins: [MapPin, MapPin, MapPin];
-  events: [string, string][];
 }
 
 const modeData: Record<"ocean" | "air" | "land", ModeConfig> = {
   ocean: {
     label: "Esensial Ocean",
-    name: "MV Esensial Nusantara",
-    route: "SURABAYA → SINGAPURA → ROTTERDAM",
-    vessel: "ESG-0001 · 24,6 kn",
     routePath:
       "M469 313 L437 281 C395 276 372 270 351 266 C295 256 248 248 215 239 L175 170 C122 158 75 152 37 145 C28 112 45 86 73 72",
     altPath: "M469 313 C365 292 260 230 73 72",
     activePoint: { x: 282, y: 253, badgeLeft: "47%", badgeTop: "56%" },
     pins: [
-      { name: "SURABAYA", x: 469, y: 313, labelX: 459, labelY: 326, align: "end" },
-      { name: "SINGAPURA", x: 437, y: 281, labelX: 437, labelY: 265, align: "middle" },
-      { name: "ROTTERDAM", x: 73, y: 72, labelX: 83, labelY: 66, align: "start" },
-    ],
-    events: [
-      ["Berangkat dari pelabuhan asal", "24 Nov, 21.40"],
-      ["Transit di Singapura", "28 Nov, 06.15"],
-      ["Pre-clearance selesai", "29 Nov, 11.30"],
-      ["ETA Rotterdam", "06 Des, 14.20"],
+      { key: "origin", x: 469, y: 313, labelX: 459, labelY: 326, align: "end" },
+      { key: "transit", x: 437, y: 281, labelX: 437, labelY: 265, align: "middle" },
+      { key: "destination", x: 73, y: 72, labelX: 83, labelY: 66, align: "start" },
     ],
   },
   air: {
     label: "Esensial Air",
-    name: "Penerbangan Esensial Air",
-    route: "JAKARTA → DUBAI → AMSTERDAM",
-    vessel: "ESG-0002 · 910 km/j",
     routePath: "M448 309 Q362 222 259 189 Q168 108 74 70",
     altPath: "M448 309 Q260 150 74 70",
     activePoint: { x: 348, y: 235, badgeLeft: "53%", badgeTop: "52%" },
     pins: [
-      { name: "JAKARTA", x: 448, y: 309, labelX: 438, labelY: 322, align: "end" },
-      { name: "DUBAI", x: 259, y: 189, labelX: 259, labelY: 173, align: "middle" },
-      { name: "AMSTERDAM", x: 74, y: 70, labelX: 84, labelY: 64, align: "start" },
-    ],
-    events: [
-      ["Kargo diterima", "30 Nov, 08.10"],
-      ["Clearance ekspor selesai", "30 Nov, 11.25"],
-      ["Berangkat dari Jakarta", "30 Nov, 16.40"],
-      ["ETA Amsterdam", "01 Des, 06.15"],
+      { key: "origin", x: 448, y: 309, labelX: 438, labelY: 322, align: "end" },
+      { key: "transit", x: 259, y: 189, labelX: 259, labelY: 173, align: "middle" },
+      { key: "destination", x: 74, y: 70, labelX: 84, labelY: 64, align: "start" },
     ],
   },
   land: {
     label: "Esensial Land",
-    name: "Truk Esensial Land",
-    route: "GUDANG A → HUB C → GUDANG B",
-    vessel: "ESG-0003 · 62 km/j",
     routePath: "M469 313 Q450 298 437 281 Q422 245 414 210",
     altPath: "M469 313 L437 281 L414 210",
     activePoint: { x: 425, y: 245, badgeLeft: "56%", badgeTop: "54%" },
     pins: [
-      { name: "GUDANG A", x: 469, y: 313, labelX: 459, labelY: 326, align: "end" },
-      { name: "HUB C", x: 437, y: 281, labelX: 425, labelY: 284, align: "end" },
-      { name: "GUDANG B", x: 414, y: 210, labelX: 414, labelY: 195, align: "middle" },
-    ],
-    events: [
-      ["Pickup selesai", "30 Nov, 07.30"],
-      ["Tiba di hub", "30 Nov, 13.15"],
-      ["Cross-dock selesai", "30 Nov, 14.05"],
-      ["ETA Gudang B", "30 Nov, 21.30"],
+      { key: "origin", x: 469, y: 313, labelX: 459, labelY: 326, align: "end" },
+      { key: "transit", x: 437, y: 281, labelX: 425, labelY: 284, align: "end" },
+      { key: "destination", x: 414, y: 210, labelX: 414, labelY: 195, align: "middle" },
     ],
   },
 };
 
 type Mode = keyof typeof modeData;
+
+/** Timestamps are locale-neutral, so they stay outside the dictionaries. */
+const eventTimes: Record<Mode, string[]> = {
+  ocean: ["24 Nov, 21.40", "28 Nov, 06.15", "29 Nov, 11.30", "06 Des, 14.20"],
+  air: ["30 Nov, 08.10", "30 Nov, 11.25", "30 Nov, 16.40", "01 Des, 06.15"],
+  land: ["30 Nov, 07.30", "30 Nov, 13.15", "30 Nov, 14.05", "30 Nov, 21.30"],
+};
 
 const tabs: { id: Mode; label: string; icon: React.ReactNode }[] = [
   { id: "ocean", label: "Ocean", icon: <Ship className="h-3.5 w-3.5" /> },
@@ -100,6 +79,8 @@ const tabs: { id: Mode; label: string; icon: React.ReactNode }[] = [
 ];
 
 export function DashboardTabs() {
+  const { ui } = useI18n();
+  const labels = ui.dashboard;
   const [mode, setMode] = React.useState<Mode>("ocean");
   const data = modeData[mode];
 
@@ -110,11 +91,11 @@ export function DashboardTabs() {
           <span className="inline-flex h-6 items-center rounded border border-[#2967ff]/35 bg-[#0746d3]/20 px-1.5">
             <LogoMark theme="dark" className="h-3 w-auto" />
           </span>
-          Esensial Control Tower
+          {labels.title}
         </div>
-        <span className="font-mono text-[8px] tracking-wider text-[#6e84ab]">REFRESH 60s</span>
+        <span className="font-mono text-[8px] tracking-wider text-[#6e84ab]">{labels.refresh}</span>
       </div>
-      <div className="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2" role="tablist" aria-label="Mode transport">
+      <div className="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2" role="tablist" aria-label={labels.tabLabel}>
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -177,10 +158,10 @@ export function DashboardTabs() {
 
             {/* Region watermarks */}
             <g fill="#5b75a3" fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.4" opacity=".78">
-              <text x="108" y="95">EROPA</text>
-              <text x="208" y="195">TIMUR TENGAH</text>
-              <text x="262" y="295">SAMUDRA HINDIA</text>
-              <text x="458" y="346">INDONESIA</text>
+              <text x="108" y="95">{labels.regions.europe}</text>
+              <text x="208" y="195">{labels.regions.middleEast}</text>
+              <text x="262" y="295">{labels.regions.indianOcean}</text>
+              <text x="458" y="346">{labels.regions.indonesia}</text>
             </g>
 
             {/* Secondary & primary route curves */}
@@ -211,7 +192,8 @@ export function DashboardTabs() {
               const isOrigin = index === 0;
               const isTransit = index === 1;
               const dotColor = isOrigin ? "#3b82f6" : isTransit ? "#60a5fa" : "#38bdf8";
-              const pillWidth = pin.name.length * 5.2 + 12;
+              const name = labels.pins[pin.key];
+              const pillWidth = name.length * 5.2 + 12;
               const pillX =
                 pin.align === "end"
                   ? pin.labelX - pillWidth
@@ -219,7 +201,7 @@ export function DashboardTabs() {
                     ? pin.labelX - pillWidth / 2
                     : pin.labelX;
               return (
-                <g key={pin.name}>
+                <g key={pin.key}>
                   {isOrigin && (
                     <circle cx={pin.x} cy={pin.y} r="9" fill="none" stroke="#3b82f6" strokeOpacity=".45" />
                   )}
@@ -245,7 +227,7 @@ export function DashboardTabs() {
                     fontSize="7"
                     letterSpacing="0.8"
                   >
-                    {pin.name}
+                    {name}
                   </text>
                 </g>
               );
@@ -257,21 +239,21 @@ export function DashboardTabs() {
             className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#030d30]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
           >
             <ArrowUpRight className="h-3 w-3" />
-            {data.vessel}
+            {labels.vessels[mode]}
           </span>
         </div>
         <div className="flex flex-col">
           <div className="border-b border-white/10 p-4">
             <small className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#7086ad]">{data.label}</small>
-            <strong className="mt-2 block text-[13px] text-white">{data.name}</strong>
-            <p className="mt-1.5 font-mono text-[8px] text-[#8ba1c7]">{data.route}</p>
+            <strong className="mt-2 block text-[13px] text-white">{labels.names[mode]}</strong>
+            <p className="mt-1.5 font-mono text-[8px] text-[#8ba1c7]">{labels.routes[mode]}</p>
           </div>
           <div className="px-4 py-1">
-            {data.events.map(([title, time]) => (
+            {labels.events[mode].map((title, index) => (
               <div key={title} className="relative border-b border-white/[0.08] py-3.5 pl-[18px] last:border-b-0">
                 <span className="absolute left-0 top-[19px] h-1.5 w-1.5 rounded-full border border-brand-cyan bg-brand-cyan/10" />
                 <strong className="block text-[10px] text-[#d2def2]">{title}</strong>
-                <span className="mt-1 block font-mono text-[7px] text-[#7086ad]">{time}</span>
+                <span className="mt-1 block font-mono text-[7px] text-[#7086ad]">{eventTimes[mode][index]}</span>
               </div>
             ))}
           </div>

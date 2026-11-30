@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -27,23 +28,54 @@ import { Reveal } from "@/components/reveal";
 import { ShipScene } from "@/components/ship-scene";
 import { TrackingDialog } from "@/components/tracking-dialog";
 import { Button } from "@/components/ui/button";
-import {
-  additionalServices,
-  copy,
-  customerLogos,
-  faqs,
-  fleetCapabilities,
-  internationalProjects,
-  networkStats,
-  processSteps,
-  services,
-} from "@/content/site";
+import { getSiteContent } from "@/content/site";
 import { globalLandPath } from "@/content/world-map-data";
+import { defaultLocale, isLocale, localeHref } from "@/i18n/config";
+import { getUiDictionary } from "@/i18n/ui";
+import { localizedMetadata, siteName } from "@/i18n/metadata";
 
 const serviceIcons = [Ship, Plane, Truck];
 const additionalIcons = [FileText, ShieldCheck, Warehouse, Boxes];
 
-export default function HomePage() {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  const locale = isLocale(lang) ? lang : defaultLocale;
+
+  return localizedMetadata({
+    locale,
+    path: "/",
+    title: siteName,
+    description: getSiteContent(locale).copy.heroSubtitle,
+  });
+}
+
+export default async function HomePage({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  const locale = isLocale(lang) ? lang : defaultLocale;
+  const content = getSiteContent(locale);
+  const {
+    copy,
+    services,
+    networkStats,
+    processSteps,
+    additionalServices,
+    fleetCapabilities,
+    internationalProjects,
+    customerLogos,
+    faqs,
+  } = content;
+  const t = getUiDictionary(locale);
+  const h = t.home;
+  const href = (path: string) => localeHref(locale, path);
+
+  const routePoints = [
+    { label: h.routeLabels.origin, value: h.routeValues.origin },
+    { label: h.routeLabels.transit, value: h.routeValues.transit },
+    { label: h.routeLabels.destination, value: h.routeValues.destination },
+  ];
+
   return (
     <main>
       <section className="hero-surface relative overflow-hidden text-white" id="beranda">
@@ -52,37 +84,33 @@ export default function HomePage() {
             <Reveal immediate className="relative z-10 pb-0 lg:pb-12">
               <p className="eyebrow text-[#9db4db]">{copy.heroEyebrow}</p>
               <h1 className="text-[clamp(36px,4.2vw,60px)] font-extrabold leading-[1.06] tracking-[-0.03em]">
-                <span className="sm:whitespace-nowrap">Sampai ke Mana Pun,</span>
+                <span className="sm:whitespace-nowrap">{h.heroTitle1}</span>
                 <br />
-                <span className="text-[#4f8bff]">Tetap Esensial.</span>
+                <span className="text-[#4f8bff]">{h.heroTitle2}</span>
               </h1>
               <p className="mt-6 max-w-[540px] text-[15px] leading-7 text-[#b4c5e4] sm:text-base sm:leading-8">{copy.heroSubtitle}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button asChild><Link href="#quote">Minta Quote Gratis <ArrowRight className="h-4 w-4" /></Link></Button>
-                <TrackingDialog trigger={<Button variant="ghost"><Radar className="h-4 w-4" /> Lacak Kiriman</Button>} />
+                <Button asChild><Link href={href("/#quote")}>{t.quote.submit} <ArrowRight className="h-4 w-4" /></Link></Button>
+                <TrackingDialog trigger={<Button variant="ghost"><Radar className="h-4 w-4" /> {t.header.trackLong}</Button>} />
               </div>
               <ul className="mt-8 grid gap-3 text-[13px] text-[#d8e3f5]">
-                <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-brand-cyan" /> Quote all-in, tanpa biaya kejutan</li>
-                <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-brand-cyan" /> Tracking per milestone, update proaktif</li>
-                <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-brand-cyan" /> Satu PIC dari pickup sampai POD · respons &lt; 15 menit</li>
+                {h.heroBullets.map((bullet) => (
+                  <li key={bullet} className="flex items-center gap-2.5"><Check className="h-4 w-4 text-brand-cyan" /> {bullet}</li>
+                ))}
               </ul>
             </Reveal>
 
-            <Reveal immediate delay={0.08}><ShipScene /></Reveal>
+            <Reveal immediate delay={0.08}><ShipScene locale={locale} /></Reveal>
           </div>
 
           <div className="relative z-10 grid gap-2 border-t border-white/10 py-5 sm:grid-cols-[auto_1fr_auto_1fr_auto] sm:items-center sm:gap-5">
-            {[
-              ["Asal", "Surabaya"],
-              ["Transit", "Singapura"],
-              ["Tujuan", "Rotterdam"],
-            ].map(([label, value], index) => (
-              <div className="contents" key={label}>
+            {routePoints.map((point, index) => (
+              <div className="contents" key={point.label}>
                 <div className="flex items-center gap-3 py-1.5 sm:py-0">
                   <i className="h-2 w-2 rounded-full border border-brand-cyan bg-brand-cyan/10" />
                   <div>
-                    <span className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#7b91b8]">{label}</span>
-                    <strong className="mt-1 block text-[11px] text-[#dce6f7]">{value}</strong>
+                    <span className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#7b91b8]">{point.label}</span>
+                    <strong className="mt-1 block text-[11px] text-[#dce6f7]">{point.value}</strong>
                   </div>
                 </div>
                 {index < 2 && <span className="route-line hidden w-full sm:block" />}
@@ -92,9 +120,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#000112] text-white" aria-label="Statistik jaringan">
+      <section className="border-y border-white/10 bg-[#000112] text-white" aria-label={h.networkStatsAria}>
         <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] grid-cols-2 md:grid-cols-[1.25fr_repeat(4,1fr)]">
-          <div className="col-span-2 flex items-center gap-3 border-b border-white/10 py-3.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#879ec4] md:col-span-1 md:border-b-0"><i className="status-dot" /><span>Esensial network</span></div>
+          <div className="col-span-2 flex items-center gap-3 border-b border-white/10 py-3.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#879ec4] md:col-span-1 md:border-b-0"><i className="status-dot" /><span>{h.networkLabel}</span></div>
           {networkStats.map((stat) => (
             <div key={stat.label} className="border-b border-white/10 px-3 py-4 odd:border-l-0 even:border-l md:border-b-0 md:border-l md:px-5 md:py-5">
               <strong className="block font-mono text-xl font-medium tracking-tight text-white sm:text-2xl">{stat.value}</strong>
@@ -125,7 +153,7 @@ export default function HomePage() {
                     <Compass className="h-4 w-4" />
                   </span>
                   <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-steel">
-                    Visi
+                    {h.visionLabel}
                   </span>
                 </div>
                 <h3 className="mt-3 text-base font-bold tracking-tight text-brand-navy">{copy.visionTitle}</h3>
@@ -138,7 +166,7 @@ export default function HomePage() {
                     <Target className="h-4 w-4" />
                   </span>
                   <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-steel">
-                    Misi
+                    {h.missionLabel}
                   </span>
                 </div>
                 <h3 className="mt-3 text-base font-bold tracking-tight text-brand-navy">{copy.missionTitle}</h3>
@@ -151,7 +179,7 @@ export default function HomePage() {
             <div className="relative min-h-[300px] flex-1 overflow-hidden rounded-xl border border-brand-line bg-brand-navy sm:min-h-[360px]">
               <Image
                 src="/images/projects/flat-track-my.jpeg"
-                alt="Operasional logistik proyek dan kargo Esensial Global Forwarding"
+                alt={h.aboutImageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 560px"
                 className="object-cover"
@@ -160,27 +188,23 @@ export default function HomePage() {
               <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4 text-white">
                 <div>
                   <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#60a5fa]">
-                    Operasional Lapangan · Multimodal
+                    {h.aboutImageEyebrow}
                   </span>
                   <strong className="mt-1 block text-base font-bold">
-                    Dari Darat ke Laut, dari Kapal hingga Proyek
+                    {h.aboutImageTitle}
                   </strong>
                 </div>
                 <span className="rounded border border-white/15 bg-[#00021d]/85 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-wider text-[#d5e2f7]">
-                  Tanjung Priok · Global Hub
+                  {h.aboutImageBadge}
                 </span>
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-              {[
-                ["Harga Pasti", "Quote all-in tertulis di depan"],
-                ["Status Pasti", "Update per milestone 24/7"],
-                ["Orang Pasti", "Satu PIC dari pickup ke POD"],
-              ].map(([title, desc]) => (
-                <div key={title} className="rounded-xl border border-brand-line bg-white p-4">
-                  <strong className="block text-xs font-bold text-brand-navy">{title}</strong>
-                  <span className="mt-1 block text-[11px] leading-5 text-brand-steel">{desc}</span>
+              {h.certainty.map((item) => (
+                <div key={item.title} className="rounded-xl border border-brand-line bg-white p-4">
+                  <strong className="block text-xs font-bold text-brand-navy">{item.title}</strong>
+                  <span className="mt-1 block text-[11px] leading-5 text-brand-steel">{item.description}</span>
                 </div>
               ))}
             </div>
@@ -191,7 +215,7 @@ export default function HomePage() {
       <section className="scroll-mt-16 bg-white py-20 sm:py-24" id="layanan">
         <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-            <div><p className="eyebrow">Layanan utama</p><h2 className="section-title">Tiga Jalur.<br />Satu Standar.</h2></div>
+            <div><p className="eyebrow">{h.servicesEyebrow}</p><h2 className="section-title">{h.servicesTitle1}<br />{h.servicesTitle2}</h2></div>
             <p className="max-w-[430px] text-sm leading-7 text-brand-steel">{copy.serviceIntro}</p>
           </Reveal>
           <Reveal className="grid overflow-hidden rounded-xl border border-brand-line md:grid-cols-3">
@@ -206,7 +230,7 @@ export default function HomePage() {
                   <ul className="mb-7 mt-6 grid gap-2.5 text-xs text-[#2d3d59]">
                     {service.items.map((item) => <li key={item} className="flex items-center gap-2"><Check className="h-3.5 w-3.5 shrink-0 text-brand-blue" />{item}</li>)}
                   </ul>
-                  <Link href="#quote" className="mt-auto inline-flex items-center gap-2 pt-2 text-[13px] font-bold text-brand-blue transition-colors hover:text-brand-navy">{service.cta} <ArrowRight className="h-4 w-4" /></Link>
+                  <Link href={href("/#quote")} className="mt-auto inline-flex items-center gap-2 pt-2 text-[13px] font-bold text-brand-blue transition-colors hover:text-brand-navy">{service.cta} <ArrowRight className="h-4 w-4" /></Link>
                 </article>
               );
             })}
@@ -217,17 +241,15 @@ export default function HomePage() {
       <section className="control-surface relative scroll-mt-16 overflow-hidden py-20 text-white sm:py-24" id="control-tower">
         <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-center gap-12 lg:grid-cols-[.78fr_1.22fr] lg:gap-16">
           <Reveal>
-            <p className="eyebrow text-[#96add4]">Visibilitas kiriman</p>
-            <h2 className="section-title">Satu Layar.<br />Semua Posisi.</h2>
+            <p className="eyebrow text-[#96add4]">{h.controlEyebrow}</p>
+            <h2 className="section-title">{h.controlTitle1}<br />{h.controlTitle2}</h2>
             <p className="mt-5 text-sm leading-7 text-[#a4b8dc]">{copy.controlIntro}</p>
             <div className="mt-8 grid gap-5">
-              {[
-                [Radar, "Status Pasti · Pelacakan per milestone", "Booked, departed, arrived, cleared, hingga delivered — seluruh tahapan terpantau jelas di satu layar."],
-                [Thermometer, "Harga Pasti · Early warning & transparansi", "Potensi perubahan jadwal atau biaya dikabari lebih awal beserta opsi penanganannya, tanpa kejutan di invoice akhir."],
-                [Route, "Orang Pasti · Satu PIC per shipment", "Nomor kontak langsung, bukan sekadar nomor kantor. Satu penanggung jawab dari pickup hingga dokumen POD tuntas."],
-              ].map(([Icon, title, description]) => {
-                const ItemIcon = Icon as typeof Radar;
-                return <div key={String(title)} className="flex gap-3.5"><ItemIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" /><div><strong className="text-[13px] text-[#edf3fc]">{String(title)}</strong><p className="mt-1.5 text-xs leading-6 text-[#8da3c9]">{String(description)}</p></div></div>;
+              {h.controlFeatures.map((feature, index) => {
+                const FeatureIcon = [Radar, Thermometer, Route][index];
+                return (
+                  <div key={feature.title} className="flex gap-3.5"><FeatureIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-cyan" /><div><strong className="text-[13px] text-[#edf3fc]">{feature.title}</strong><p className="mt-1.5 text-xs leading-6 text-[#8da3c9]">{feature.description}</p></div></div>
+                );
               })}
             </div>
           </Reveal>
@@ -238,7 +260,7 @@ export default function HomePage() {
       <section className="scroll-mt-16 bg-white py-20 sm:py-24" id="layanan-tambahan">
         <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-            <div><p className="eyebrow">Layanan &amp; kapabilitas armada</p><h2 className="section-title">Detail Kecil.<br />Dampak Besar.</h2></div>
+            <div><p className="eyebrow">{h.additionalEyebrow}</p><h2 className="section-title">{h.additionalTitle1}<br />{h.additionalTitle2}</h2></div>
             <p className="max-w-[420px] text-sm leading-7 text-brand-steel">{copy.additionalIntro}</p>
           </Reveal>
           <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -262,10 +284,10 @@ export default function HomePage() {
       <section className="network-surface relative scroll-mt-16 overflow-hidden py-20 text-white sm:py-24" id="jaringan">
         <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-center gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <Reveal>
-            <p className="eyebrow text-[#96add4]">Jaringan global</p>
-            <h2 className="section-title">Dari Indonesia.<br />Ke Seluruh Dunia.</h2>
+            <p className="eyebrow text-[#96add4]">{h.networkEyebrow}</p>
+            <h2 className="section-title">{h.networkTitle1}<br />{h.networkTitle2}</h2>
             <p className="mt-5 text-sm leading-7 text-[#a0b5d9]">{copy.networkIntro}</p>
-            <div><Button variant="ghost" asChild className="mt-6"><Link href="#quote">Konsultasi Rute &amp; Moda <ArrowRight className="h-4 w-4" /></Link></Button></div>
+            <div><Button variant="ghost" asChild className="mt-6"><Link href={href("/#quote")}>{t.header.getQuote} <ArrowRight className="h-4 w-4" /></Link></Button></div>
           </Reveal>
           <Reveal delay={0.08} className="relative min-h-[380px] overflow-hidden rounded-xl border border-white/10 bg-[#01051e]/92">
             <svg
@@ -349,25 +371,25 @@ export default function HomePage() {
 
               {/* Geographically accurate corridor labels */}
               <g fontFamily="var(--font-mono)" letterSpacing="1">
-                <text x="105" y="132" fill="#a8bee3" fontSize="8" fontWeight="600">AMERIKA UTARA</text>
+                <text x="105" y="132" fill="#a8bee3" fontSize="8" fontWeight="600">{h.mapLabels.northAmerica}</text>
                 <text x="105" y="143" fill="#6d86b0" fontSize="6.8">LAX · NYC</text>
 
-                <text x="315" y="96" fill="#a8bee3" fontSize="8" fontWeight="600">EROPA</text>
+                <text x="315" y="96" fill="#a8bee3" fontSize="8" fontWeight="600">{h.mapLabels.europe}</text>
                 <text x="315" y="106" fill="#6d86b0" fontSize="6.8">RTM · HAM · AMS</text>
 
-                <text x="412" y="177" fill="#a8bee3" fontSize="7.5" fontWeight="600">TIMUR TENGAH</text>
+                <text x="412" y="177" fill="#a8bee3" fontSize="7.5" fontWeight="600">{h.mapLabels.middleEast}</text>
                 <text x="412" y="186" fill="#6d86b0" fontSize="6.5">JEA · DXB</text>
 
-                <text x="572" y="142" fill="#a8bee3" fontSize="8" fontWeight="600">ASIA TIMUR</text>
+                <text x="572" y="142" fill="#a8bee3" fontSize="8" fontWeight="600">{h.mapLabels.eastAsia}</text>
                 <text x="572" y="152" fill="#6d86b0" fontSize="6.8">SIN · PVG · TYO</text>
 
-                <text x="482" y="286" fill="#60a5fa" fontSize="7.8" fontWeight="700">TANJUNG PRIOK HUB</text>
-                <text x="482" y="296" fill="#89a5d6" fontSize="6.5">JAKARTA · INDONESIA</text>
+                <text x="482" y="286" fill="#60a5fa" fontSize="7.8" fontWeight="700">{h.mapLabels.hub}</text>
+                <text x="482" y="296" fill="#89a5d6" fontSize="6.5">{h.mapLabels.hubSub}</text>
 
-                <text x="590" y="348" fill="#869ec7" fontSize="7.5">AUSTRALIA</text>
+                <text x="590" y="348" fill="#869ec7" fontSize="7.5">{h.mapLabels.australia}</text>
               </g>
             </svg>
-            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#7e95bd]"><span>Kantor pusat · Tanjung Priok, Jakarta Utara</span><span>38 negara &amp; 8 cabang Asia</span></div>
+            <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 font-mono text-[7px] uppercase tracking-wider text-[#7e95bd]"><span>{h.mapFooterLeft}</span><span>{h.mapFooterRight}</span></div>
           </Reveal>
         </div>
       </section>
@@ -376,12 +398,12 @@ export default function HomePage() {
         <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] gap-7 lg:grid-cols-[1.02fr_.98fr]">
           <Reveal className="relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-xl bg-brand-navy bg-[radial-gradient(circle_at_88%_12%,rgba(7,70,211,0.42),transparent_55%)] p-8 text-white sm:p-11">
             <span aria-hidden="true" className="absolute -right-4 -top-24 font-serif text-[360px] leading-none text-white/[0.04]">“</span>
-            <blockquote className="relative max-w-[620px] text-[clamp(24px,3vw,38px)] font-semibold leading-[1.35] tracking-tight">“Barang sampai di Rotterdam sesuai jadwal, invoice sama dengan quote, dan kami tahu posisinya tanpa harus bertanya.”</blockquote>
-            <div className="relative mt-9 flex items-center gap-3.5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#2967ff]/40 bg-[#0746d3]/25 font-mono text-[11px] text-[#93c5fd]">RK</span><div><strong className="block text-xs">Rina Kusuma</strong><span className="mt-1 block text-[10px] text-[#a7bce0]">Pemilik · Eksportir Kopi &amp; Kerajinan, Jawa Timur</span></div></div>
+            <blockquote className="relative max-w-[620px] text-[clamp(24px,3vw,38px)] font-semibold leading-[1.35] tracking-tight">{h.testimonial}</blockquote>
+            <div className="relative mt-9 flex items-center gap-3.5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#2967ff]/40 bg-[#0746d3]/25 font-mono text-[11px] text-[#93c5fd]">RK</span><div><strong className="block text-xs">{h.testimonialName}</strong><span className="mt-1 block text-[10px] text-[#a7bce0]">{h.testimonialRole}</span></div></div>
           </Reveal>
           <Reveal delay={0.08} className="rounded-xl border border-brand-line bg-white p-7 sm:p-9">
-            <span className="inline-flex items-center gap-2 rounded border border-brand-line px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-brand-steel">Pengalaman proyek internasional</span>
-            <h3 className="mt-5 text-2xl leading-tight tracking-tight">Rekam Jejak Mobilisasi<br />Lintas Negara &amp; Benua</h3>
+            <span className="inline-flex items-center gap-2 rounded border border-brand-line px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-brand-steel">{h.proofEyebrow}</span>
+            <h3 className="mt-5 text-2xl leading-tight tracking-tight">{h.proofTitle1}<br />{h.proofTitle2}</h3>
             <ul className="mb-6 mt-5 grid gap-3">
               {internationalProjects.map((project) => (
                 <li
@@ -412,24 +434,28 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="grid grid-cols-3 gap-3 border-t border-brand-line pt-5"><div><strong className="block font-mono text-lg font-medium sm:text-xl">USA · MY</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">Koridor proyek</span></div><div><strong className="block font-mono text-lg font-medium sm:text-xl">LCT &amp; Heavy</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">Darat ke laut</span></div><div><strong className="block font-mono text-lg font-medium sm:text-xl">1 PIC</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">End-to-end</span></div></div>
+            <div className="grid grid-cols-3 gap-3 border-t border-brand-line pt-5">
+              {h.projectStats.map((stat) => (
+                <div key={stat.label}><strong className="block font-mono text-lg font-medium sm:text-xl">{stat.value}</strong><span className="mt-1 block font-mono text-[7px] uppercase text-brand-steel">{stat.label}</span></div>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="border-y border-brand-line bg-white py-12" aria-label="Dipercaya oleh pelanggan lintas industri">
+      <section className="border-y border-brand-line bg-white py-12" aria-label={h.customersAria}>
         <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-brand-steel">
-                Pelanggan &amp; Mitra Industri
+                {h.customersEyebrow}
               </p>
               <h2 className="mt-1 text-xl font-extrabold tracking-tight text-brand-navy sm:text-2xl">
-                Dipercaya Pelanggan Lintas Industri.
+                {h.customersTitle}
               </h2>
             </div>
             <p className="max-w-md text-xs leading-6 text-brand-steel">
-              Bermitra dengan perusahaan FMCG, farmasi, ritel, hingga konstruksi dan industri berat dalam menjaga kelancaran distribusi setiap hari.
+              {h.customersDescription}
             </p>
           </div>
 
@@ -443,7 +469,7 @@ export default function HomePage() {
                 <div className="relative h-9 w-full">
                   <Image
                     src={logo.src}
-                    alt={`Logo ${logo.name}`}
+                    alt={`${h.logoAlt} ${logo.name}`}
                     fill
                     sizes="120px"
                     className="object-contain"
@@ -458,7 +484,7 @@ export default function HomePage() {
       <section className="scroll-mt-16 bg-brand-mist py-20 sm:py-24" id="cara-kerja">
         <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-            <div><p className="eyebrow">Cara kerja</p><h2 className="section-title">Empat Langkah.<br />Tanpa Drama.</h2></div>
+            <div><p className="eyebrow">{h.processEyebrow}</p><h2 className="section-title">{h.processTitle1}<br />{h.processTitle2}</h2></div>
             <p className="max-w-[360px] text-sm leading-7 text-brand-steel">{copy.processIntro}</p>
           </Reveal>
           <Reveal className="grid md:grid-cols-2 lg:grid-cols-4">
@@ -476,7 +502,7 @@ export default function HomePage() {
 
       <section className="scroll-mt-16 bg-white py-20 sm:py-24" id="faq">
         <div className="mx-auto grid w-[min(1240px,calc(100%-2rem))] gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-20">
-          <Reveal><p className="eyebrow">FAQ</p><h2 className="section-title">Sebelum<br />Mulai Kirim.</h2><p className="mt-5 text-sm leading-7 text-brand-steel">{copy.faqIntro}</p><Link href="/tracking" className="mt-6 inline-flex items-center gap-2 text-[13px] font-bold text-brand-navy">Halaman tracking <ArrowRight className="h-4 w-4" /></Link></Reveal>
+          <Reveal><p className="eyebrow">{h.faqEyebrow}</p><h2 className="section-title">{h.faqTitle1}<br />{h.faqTitle2}</h2><p className="mt-5 text-sm leading-7 text-brand-steel">{copy.faqIntro}</p><Link href={href("/tracking")} className="mt-6 inline-flex items-center gap-2 text-[13px] font-bold text-brand-navy">{h.trackingPageLink} <ArrowRight className="h-4 w-4" /></Link></Reveal>
           <Reveal delay={0.08} className="border-t border-brand-line">
             {faqs.map((faq, index) => <details key={faq.question} className="group border-b border-brand-line" open={index === 0}><summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[15px] font-semibold"><span>{faq.question}</span><span className="grid h-6 w-6 place-items-center text-xl font-normal text-brand-steel transition-transform group-open:rotate-45">+</span></summary><p className="-mt-1 max-w-[700px] pb-6 text-[13px] leading-7 text-brand-steel">{faq.answer}</p></details>)}
           </Reveal>
@@ -487,23 +513,24 @@ export default function HomePage() {
         <div className="relative mx-auto grid w-[min(1240px,calc(100%-2rem))] items-stretch gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
           <Reveal className="flex flex-col justify-between">
             <div>
-              <p className="eyebrow text-[#96add4]">Mulai rute</p>
+              <p className="eyebrow text-[#96add4]">{h.quoteEyebrow}</p>
               <h2 className="section-title">
-                Siap Kirim?
+                {h.quoteTitle1}
                 <br />
-                <span className="sm:whitespace-nowrap">Quote dalam 1×24 Jam.</span>
+                <span className="sm:whitespace-nowrap">{h.quoteTitle2}</span>
               </h2>
               <p className="mt-5 text-sm leading-7 text-[#a0b5d9]">{copy.quoteIntro}</p>
               <div className="mt-7 grid gap-3 text-xs text-[#c8d7f0]">
-                <div className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 shrink-0 text-brand-cyan" />Balasan quote all-in maksimal 1×24 jam kerja</div>
-                <div className="flex items-center gap-2.5"><FileText className="h-4 w-4 shrink-0 text-brand-cyan" />Konsultasi incoterms &amp; pre-clearance dokumen gratis</div>
+                {h.quoteBullets.map((bullet) => (
+                  <div key={bullet} className="flex items-center gap-2.5"><Globe2 className="h-4 w-4 shrink-0 text-brand-cyan" />{bullet}</div>
+                ))}
               </div>
             </div>
 
             <div className="mt-7 rounded-xl border border-white/10 bg-[#01051e]/75 p-5 text-xs leading-6 text-[#a2b7db]">
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#60a5fa]">
-                  <MapPin className="h-3.5 w-3.5" /> Kantor Pusat Operasional
+                  <MapPin className="h-3.5 w-3.5" /> {h.officeLabel}
                 </span>
                 <span className="rounded bg-[#0746d3]/25 px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#93c5fd]">
                   Tanjung Priok
@@ -520,7 +547,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#60a5fa] transition-colors hover:text-white"
               >
-                Buka di Google Maps <ArrowUpRight className="h-3.5 w-3.5" />
+                {h.mapsLink} <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </Reveal>

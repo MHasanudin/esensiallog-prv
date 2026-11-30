@@ -1,8 +1,14 @@
+import Link from "next/link";
 import { Radio, Thermometer } from "lucide-react";
 
-export function ShipScene() {
+import { getUiDictionary } from "@/i18n/ui";
+import { localeHref, type Locale } from "@/i18n/config";
+
+export function ShipScene({ locale }: { locale: Locale }) {
+  const labels = getUiDictionary(locale).shipScene;
+
   return (
-    <div className="relative mt-2 min-h-[520px] w-full lg:mt-0 lg:min-h-[560px]" aria-label="Ilustrasi kapal kontainer Esensial">
+    <div className="relative mt-2 min-h-[520px] w-full lg:mt-0 lg:min-h-[560px]" aria-label={labels.ariaLabel}>
 
       <svg
         className="ship-scene-art absolute inset-x-[-4%] top-10 z-[1] h-[calc(100%_-_2rem)] w-[108%] overflow-visible"
@@ -10,8 +16,8 @@ export function ShipScene() {
         role="img"
         aria-labelledby="ship-title ship-description"
       >
-        <title id="ship-title">Ilustrasi kapal kontainer Esensial</title>
-        <desc id="ship-description">Ilustrasi kapal kontainer Esensial di laut dengan panel kontrol pengiriman.</desc>
+        <title id="ship-title">{labels.title}</title>
+        <desc id="ship-description">{labels.description}</desc>
         <defs>
           <linearGradient id="sea-gradient" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#0746d3" stopOpacity=".16" />
@@ -109,15 +115,15 @@ export function ShipScene() {
           <span>Esensial Ocean · FCL</span><span className="text-brand-cyan">● Live</span>
         </div>
         <p className="mt-2 text-xs font-bold text-white sm:mt-2.5 sm:text-sm">MV Esensial Nusantara</p>
-        <p className="mt-1 font-mono text-[8px] text-[#a3b8db] sm:text-[9px]">Surabaya → Singapura → Rotterdam</p>
+        <p className="mt-1 font-mono text-[8px] text-[#a3b8db] sm:text-[9px]">{labels.route}</p>
         <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-2.5 sm:mt-3.5 sm:gap-3 sm:pt-3">
-          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">Status</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">Sesuai jadwal</strong></div>
+          <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">{labels.status}</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">{labels.onSchedule}</strong></div>
           <div><span className="font-mono text-[7px] uppercase tracking-wider text-[#8ea5cc]">ETA</span><strong className="mt-1 block font-mono text-[9.5px] font-medium text-white sm:text-[11px]">06 Des, 14.20</strong></div>
         </div>
       </div>
 
       <div className="hud-card absolute bottom-4 left-0 z-[6] w-[184px] p-3 sm:bottom-14 sm:w-[238px] sm:p-4">
-        <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em] text-[#8aa1c7]"><span>Telemetri</span><span>68%</span></div>
+        <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em] text-[#8aa1c7]"><span>{labels.telemetry}</span><span>68%</span></div>
         <div className="mt-3 grid grid-cols-3 gap-1.5 sm:mt-3.5 sm:gap-2">
           <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">Speed</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">24,6 <span className="text-[8px] text-[#96add1] sm:text-[9px]">kn</span></strong></div>
           <div><span className="font-mono text-[7px] uppercase text-[#7a91b8]">Distance</span><strong className="mt-1 block whitespace-nowrap font-mono text-[11.5px] font-medium text-white sm:text-[14px]">2.410 <span className="text-[8px] text-[#96add1] sm:text-[9px]">nm</span></strong></div>
@@ -130,14 +136,14 @@ export function ShipScene() {
         <div className="flex items-center gap-2.5 text-[#dbe8ff]">
           <span className="grid h-[30px] w-[30px] place-items-center rounded-md border border-[#2967ff]/40 bg-[#0746d3]/25 text-[#60a5fa]"><Thermometer className="h-4 w-4" /></span>
           <span>
-            <strong className="block text-[11px]">Pantau kontainer</strong>
+            <strong className="block text-[11px]">{labels.monitor}</strong>
             <small className="mt-1 block font-mono text-[8px] text-[#8ea8d6]">
               Bay 07
             </small>
           </span>
         </div>
-        <p className="mt-3 text-[11px] leading-5 text-[#b8caec]">Suhu reefer terjaga stabil. Jika ada deviasi di pelabuhan transit, PIC kami mengabari lebih awal sebelum jadwal terdampak.</p>
-        <a href="/tracking" className="mt-3 inline-flex items-center gap-1.5 font-mono text-[9px] font-semibold text-[#60a5fa] transition-colors hover:text-white">Lihat detail <Radio className="h-3 w-3" /></a>
+        <p className="mt-3 text-[11px] leading-5 text-[#b8caec]">{labels.monitorDescription}</p>
+        <Link href={localeHref(locale, "/tracking")} className="mt-3 inline-flex items-center gap-1.5 font-mono text-[9px] font-semibold text-[#60a5fa] transition-colors hover:text-white">{labels.viewDetails} <Radio className="h-3 w-3" /></Link>
       </div>
     </div>
   );

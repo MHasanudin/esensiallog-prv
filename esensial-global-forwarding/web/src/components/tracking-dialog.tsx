@@ -12,9 +12,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useI18n } from "@/i18n/context";
 import { findShipment, type Shipment } from "@/lib/tracking";
 
 export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
+  const { locale, ui, href } = useI18n();
+  const labels = ui.tracking;
   const [reference, setReference] = React.useState("");
   const [result, setResult] = React.useState<Shipment | null>(null);
   const [searched, setSearched] = React.useState(false);
@@ -22,7 +25,7 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSearched(true);
-    setResult(findShipment(reference));
+    setResult(findShipment(reference, locale));
   }
 
   return (
@@ -30,25 +33,23 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Lacak Kiriman</DialogTitle>
-          <DialogDescription>
-            Masukkan nomor kiriman untuk melihat status dan posisi terakhir. Contoh: ESG-0001.
-          </DialogDescription>
+          <DialogTitle>{labels.dialogTitle}</DialogTitle>
+          <DialogDescription>{labels.dialogDescription}</DialogDescription>
         </DialogHeader>
         <div className="p-6">
           <form onSubmit={handleSubmit} className="flex gap-2">
             <input
               value={reference}
               onChange={(event) => setReference(event.target.value)}
-              placeholder="Nomor kiriman"
-              aria-label="Nomor kiriman"
+              placeholder={labels.searchPlaceholder}
+              aria-label={labels.searchLabel}
               autoComplete="off"
               required
               className="min-w-0 flex-1 rounded-md border border-brand-line bg-white px-3 py-3 font-mono text-sm uppercase text-brand-navy outline-none transition-colors placeholder:text-[#9aa9b9] focus:border-brand-navy"
             />
             <Button type="submit" variant="dark" size="sm">
               <Search className="h-4 w-4" />
-              Lacak
+              {labels.trackButton}
             </Button>
           </form>
 
@@ -73,13 +74,13 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
 
           {searched && !result && (
             <div className="mt-5 rounded-lg border border-[#efc2c2] bg-[#fff7f7] p-4 text-xs leading-6 text-[#9b3d3d]" role="status">
-              Nomor referensi belum ketemu. Periksa kembali penulisan kode, atau hubungi PIC Anda secara langsung.
+              {labels.notFound}
             </div>
           )}
 
           <Button asChild variant="outline" size="sm" className="mt-5 w-full">
-            <a href="/tracking">
-              Buka halaman tracking <ArrowRight className="h-4 w-4" />
+            <a href={href("/tracking")}>
+              {labels.openPage} <ArrowRight className="h-4 w-4" />
             </a>
           </Button>
         </div>
