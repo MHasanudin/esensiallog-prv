@@ -2,7 +2,7 @@
 
 Panduan men-deploy aplikasi Next.js ini ke Vercel. Path aplikasi **bukan di root repository**, jadi **Root Directory** wajib di-set.
 
-> Status: tampilan sudah **production-like** (toggle development dan label demo dihapus, indexing aktif). Data shipment/reference dan form quote masih memakai data contoh; baca [Gerbang konten](#gerbang-konten).
+> Status: tampilan sudah **production-like** (toggle development dan label demo dihapus, indexing aktif). URL pendek gratis: <https://esensiallog.vercel.app>. Data shipment/reference dan form quote masih memakai data contoh; baca [Gerbang konten](#gerbang-konten).
 
 ## Prasyarat
 
@@ -60,7 +60,7 @@ Belum ada yang wajib untuk build. Siapkan saat fitur backend aktif:
 
 | Variable | Environment | Catatan |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Preview + Production | URL kanonik untuk `robots.ts` dan `sitemap.ts`. Tanpa ini, fallback ke domain Vercel project. |
+| `NEXT_PUBLIC_SITE_URL` | Preview + Production | URL kanonik untuk `robots.ts` dan `sitemap.ts`. Sudah di-set ke `https://esensiallog.vercel.app`. Tanpa ini, fallback ke domain Vercel project. |
 | `NEXT_PUBLIC_SUPABASE_URL` | Preview + Production | fase integrasi quote |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Preview + Production | aman di client |
 | `SUPABASE_SERVICE_ROLE_KEY` | Production only | **jangan** pakai prefix `NEXT_PUBLIC_` |
@@ -79,7 +79,7 @@ Sudah berubah dari setup awal:
 
 - Toggle `Development / Produksi`, banner development, dan semua label demo sudah dihapus dari UI dan kode.
 - `robots.ts` kini `Allow: /` dan `sitemap.ts` berisi `/`, `/tracking`, `/privacy`, `/terms`; metadata `noindex` sudah dicabut.
-- `NEXT_PUBLIC_SITE_URL` disarankan di-set ke domain final sebelum produksi, supaya sitemap memakai URL kanonik.
+- Domain `esensiallog.vercel.app` (gratis) sudah terpasang ke project dan diarahkan ke branch `dev-front-v2`. `NEXT_PUBLIC_SITE_URL` sudah memakai domain tersebut supaya sitemap/robots kanonik. Kalau pindah ke domain berbayar, update env var dan arahkan domain ke branch/env yang sesuai.
 
 Masih perlu diselesaikan sebelum benar-benar go-live:
 
@@ -98,7 +98,7 @@ npm run check # typecheck + lint + 9 test lulus (3 file test)
 
 Catatan: `npm ci` memberi peringatan `EBADENGINE` untuk `jsdom@31` pada Node lokal v24.8.0 (butuh `^22.22.2 || ^24.15.0 || >=26.0.0`). Test tetap lulus. Di Vercel, default `26.x` maupun `22.x` / `24.x` memakai patch terbaru sehingga memenuhi syarat tersebut.
 
-Deployment Vercel pertama (Preview, branch `dev-front-v2`, commit `7094a6f`) sudah **READY**. Project memakai Vercel Authentication (`all_except_custom_domains`), jadi buka URL dengan akun Vercel yang sama.
+Deployment terbaru (Preview, branch `dev-front-v2`, commit `684d1f8`) sudah **READY** dan bisa dibuka lewat <https://esensiallog.vercel.app> tanpa login Vercel. URL deployment unik tetap tersedia dengan format panjang; project memakai Vercel Authentication (`all_except_custom_domains`) hanya untuk URL `*.vercel.app` bawaan, bukan custom domain.
 
 ## Troubleshooting
 
@@ -109,7 +109,7 @@ Deployment Vercel pertama (Preview, branch `dev-front-v2`, commit `7094a6f`) sud
 | Asset 404 | Jangan isi Output Directory manual; biarkan default Next.js |
 | Env var tidak terbaca | Set di environment yang benar (Preview vs Production), lalu redeploy |
 | Form "berhasil" tapi tidak ada data masuk | Backend quote belum diintegrasikan |
-| Sitemap memakai domain `*.vercel.app` | Set `NEXT_PUBLIC_SITE_URL` ke domain final, lalu redeploy |
+| Sitemap memakai domain deployment lama | Set `NEXT_PUBLIC_SITE_URL` ke domain yang diinginkan, lalu redeploy |
 
 ## Referensi
 
