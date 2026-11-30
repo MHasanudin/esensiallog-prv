@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ArrowUpRight, Plane, Ship, Truck } from "lucide-react";
 
+import { LogoMark } from "@/components/brand/logo";
 import { corridorLandPath } from "@/content/world-map-data";
 
 interface MapPin {
@@ -111,14 +112,16 @@ export function DashboardTabs() {
   const data = modeData[mode];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#040b12]/[0.78] shadow-2xl">
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#01051e]/[0.84] shadow-2xl">
       <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-        <div className="flex items-center gap-2.5 text-[11px] font-bold text-[#d8e3ec]">
-          <span className="grid h-5 w-5 place-items-center rounded-sm bg-brand-amber font-extrabold text-brand-night">E</span>
+        <div className="flex items-center gap-2.5 text-[11px] font-bold text-[#dce6f7]">
+          <span className="inline-flex h-6 items-center rounded border border-[#2967ff]/35 bg-[#0746d3]/20 px-1.5">
+            <LogoMark theme="dark" className="h-3 w-auto" />
+          </span>
           Esensial Control Tower
         </div>
-        <span className="font-mono text-[8px] tracking-wider text-[#61778e]" data-demo>DATA DEMO · REFRESH 60s</span>
-        <span className="font-mono text-[8px] tracking-wider text-[#61778e]" data-production>REFRESH 60s</span>
+        <span className="font-mono text-[8px] tracking-wider text-[#6e84ab]" data-demo>DATA DEMO · REFRESH 60s</span>
+        <span className="font-mono text-[8px] tracking-wider text-[#6e84ab]" data-production>REFRESH 60s</span>
       </div>
       <div className="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2" role="tablist" aria-label="Mode transport">
         {tabs.map((tab) => (
@@ -130,8 +133,8 @@ export function DashboardTabs() {
             onClick={() => setMode(tab.id)}
             className={`inline-flex items-center gap-1.5 rounded border px-3 py-2 text-[10px] font-semibold transition-colors ${
               mode === tab.id
-                ? "border-brand-cyan/20 bg-brand-cyan/[0.08] text-brand-cyan"
-                : "border-transparent text-[#72879d] hover:text-white"
+                ? "border-[#3b82f6]/35 bg-[#0746d3]/25 text-[#60a5fa]"
+                : "border-transparent text-[#7c92b8] hover:text-white"
             }`}
           >
             {tab.icon} {tab.label}
@@ -139,7 +142,7 @@ export function DashboardTabs() {
         ))}
       </div>
       <div className="grid min-h-[380px] md:grid-cols-[1.25fr_.75fr]">
-        <div className="relative min-h-[330px] overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_52%_48%,rgba(25,72,86,.36),transparent_62%),#050e18] md:border-b-0 md:border-r">
+        <div className="relative min-h-[330px] overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_52%_48%,rgba(7,70,211,.28),transparent_62%),#020724] md:border-b-0 md:border-r">
           <svg
             className="absolute inset-0 h-full w-full"
             viewBox="0 0 600 380"
@@ -148,22 +151,22 @@ export function DashboardTabs() {
           >
             <defs>
               <pattern id="dashboard-grid" width="38" height="38" patternUnits="userSpaceOnUse">
-                <path d="M38 0H0v38" fill="none" stroke="#5d91a4" strokeOpacity=".08" />
+                <path d="M38 0H0v38" fill="none" stroke="#4b79c4" strokeOpacity=".09" />
               </pattern>
               <pattern id="corridor-dots" width="6" height="6" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="0.85" fill="#5d91a4" fillOpacity=".32" />
+                <circle cx="2" cy="2" r="0.85" fill="#4f83d9" fillOpacity=".34" />
               </pattern>
               <linearGradient id="dashboard-route" x1="1" y1="1" x2="0" y2="0">
-                <stop stopColor="#f5a524" stopOpacity=".85" />
-                <stop offset=".5" stopColor="#43d7c5" />
-                <stop offset="1" stopColor="#43d7c5" stopOpacity=".45" />
+                <stop stopColor="#2967ff" stopOpacity=".95" />
+                <stop offset=".5" stopColor="#38bdf8" />
+                <stop offset="1" stopColor="#60a5fa" stopOpacity=".55" />
               </linearGradient>
             </defs>
 
             <rect width="600" height="380" fill="url(#dashboard-grid)" />
 
             {/* Radar rings centered on Indian Ocean corridor */}
-            <g fill="none" stroke="#5d91a4" strokeOpacity=".11">
+            <g fill="none" stroke="#4b79c4" strokeOpacity=".12">
               <circle cx="285" cy="210" r="85" />
               <circle cx="285" cy="210" r="155" />
               <circle cx="285" cy="210" r="230" />
@@ -171,18 +174,18 @@ export function DashboardTabs() {
             </g>
 
             {/* Accurate Natural Earth Eurasia & Indo-Pacific land silhouettes */}
-            <path d={corridorLandPath} fill="#12283a" fillOpacity=".78" />
+            <path d={corridorLandPath} fill="#0a1842" fillOpacity=".82" />
             <path
               d={corridorLandPath}
               fill="url(#corridor-dots)"
-              stroke="#3b6782"
-              strokeOpacity=".48"
+              stroke="#2d57a3"
+              strokeOpacity=".5"
               strokeWidth="0.75"
               strokeLinejoin="round"
             />
 
             {/* Region watermarks */}
-            <g fill="#4c677f" fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.4" opacity=".75">
+            <g fill="#5b75a3" fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.4" opacity=".78">
               <text x="108" y="95">EROPA</text>
               <text x="208" y="195">TIMUR TENGAH</text>
               <text x="262" y="295">SAMUDRA HINDIA</text>
@@ -190,7 +193,7 @@ export function DashboardTabs() {
             </g>
 
             {/* Secondary & primary route curves */}
-            <path d={data.altPath} fill="none" stroke="#f5a524" strokeOpacity=".18" strokeWidth="1" />
+            <path d={data.altPath} fill="none" stroke="#3b82f6" strokeOpacity=".22" strokeWidth="1" />
             <path
               className="route-dash"
               d={data.routePath}
@@ -205,18 +208,18 @@ export function DashboardTabs() {
               cx={data.activePoint.x}
               cy={data.activePoint.y}
               r="16"
-              fill="#43d7c5"
-              fillOpacity=".09"
-              stroke="#43d7c5"
-              strokeOpacity=".35"
+              fill="#38bdf8"
+              fillOpacity=".11"
+              stroke="#38bdf8"
+              strokeOpacity=".4"
             />
-            <circle cx={data.activePoint.x} cy={data.activePoint.y} r="3.5" fill="#43d7c5" />
+            <circle cx={data.activePoint.x} cy={data.activePoint.y} r="3.5" fill="#38bdf8" />
 
             {/* Route endpoint & transit pins with SVG labels */}
             {data.pins.map((pin, index) => {
               const isOrigin = index === 0;
               const isTransit = index === 1;
-              const dotColor = isOrigin ? "#f5a524" : isTransit ? "#f5a524" : "#43d7c5";
+              const dotColor = isOrigin ? "#3b82f6" : isTransit ? "#60a5fa" : "#38bdf8";
               const pillWidth = pin.name.length * 5.2 + 12;
               const pillX =
                 pin.align === "end"
@@ -227,7 +230,7 @@ export function DashboardTabs() {
               return (
                 <g key={pin.name}>
                   {isOrigin && (
-                    <circle cx={pin.x} cy={pin.y} r="9" fill="none" stroke="#f5a524" strokeOpacity=".4" />
+                    <circle cx={pin.x} cy={pin.y} r="9" fill="none" stroke="#3b82f6" strokeOpacity=".45" />
                   )}
                   <circle cx={pin.x} cy={pin.y} r="3.8" fill={dotColor} />
                   <rect
@@ -236,17 +239,17 @@ export function DashboardTabs() {
                     width={pillWidth}
                     height="13"
                     rx="2.5"
-                    fill="#040b12"
-                    fillOpacity=".86"
+                    fill="#01051e"
+                    fillOpacity=".88"
                     stroke="#ffffff"
-                    strokeOpacity=".14"
+                    strokeOpacity=".15"
                     strokeWidth="0.7"
                   />
                   <text
                     x={pin.align === "end" ? pin.labelX - 6 : pin.align === "middle" ? pin.labelX : pin.labelX + 6}
                     y={pin.labelY}
                     textAnchor={pin.align ?? "start"}
-                    fill="#b8cadb"
+                    fill="#c5d4ed"
                     fontFamily="var(--font-mono)"
                     fontSize="7"
                     letterSpacing="0.8"
@@ -260,7 +263,7 @@ export function DashboardTabs() {
 
           <span
             style={{ left: data.activePoint.badgeLeft, top: data.activePoint.badgeTop }}
-            className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#05141c]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
+            className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#030d30]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
             data-demo
           >
             <ArrowUpRight className="h-3 w-3" />
@@ -268,7 +271,7 @@ export function DashboardTabs() {
           </span>
           <span
             style={{ left: data.activePoint.badgeLeft, top: data.activePoint.badgeTop }}
-            className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#05141c]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
+            className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#030d30]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
             data-production
           >
             <ArrowUpRight className="h-3 w-3" />
@@ -277,19 +280,19 @@ export function DashboardTabs() {
         </div>
         <div className="flex flex-col">
           <div className="border-b border-white/10 p-4">
-            <small className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#61788f]">{data.label}</small>
+            <small className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#7086ad]">{data.label}</small>
             <strong className="mt-2 block text-[13px] text-white">
               <span data-demo>{data.name}</span>
               <span data-production>{data.productionName}</span>
             </strong>
-            <p className="mt-1.5 font-mono text-[8px] text-[#7e93aa]">{data.route}</p>
+            <p className="mt-1.5 font-mono text-[8px] text-[#8ba1c7]">{data.route}</p>
           </div>
           <div className="px-4 py-1">
             {data.events.map(([title, time]) => (
               <div key={title} className="relative border-b border-white/[0.08] py-3.5 pl-[18px] last:border-b-0">
                 <span className="absolute left-0 top-[19px] h-1.5 w-1.5 rounded-full border border-brand-cyan bg-brand-cyan/10" />
-                <strong className="block text-[10px] text-[#c8d5e1]">{title}</strong>
-                <span className="mt-1 block font-mono text-[7px] text-[#61788f]">{time}</span>
+                <strong className="block text-[10px] text-[#d2def2]">{title}</strong>
+                <span className="mt-1 block font-mono text-[7px] text-[#7086ad]">{time}</span>
               </div>
             ))}
           </div>

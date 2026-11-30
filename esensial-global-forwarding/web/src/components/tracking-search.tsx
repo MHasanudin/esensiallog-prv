@@ -57,7 +57,7 @@ export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
               <p className="font-mono text-[9px] uppercase tracking-wider text-brand-steel">Kiriman</p>
               <h2 className="mt-1 text-xl font-extrabold tracking-tight"><span data-demo>{result.reference}</span><span data-production>{productionReferences[result.reference] ?? result.reference}</span></h2>
             </div>
-            <span className="w-fit rounded bg-brand-cyan/10 px-3 py-1.5 font-mono text-[9px] text-[#167e72]"><span data-demo>{result.status}</span><span data-production>{result.status.replace(" · demo", "")}</span></span>
+            <span className="w-fit rounded bg-brand-blue/10 px-3 py-1.5 font-mono text-[9px] font-semibold text-brand-blue"><span data-demo>{result.status}</span><span data-production>{result.status.replace(" · demo", "")}</span></span>
           </div>
           <div className="grid gap-6 p-6 md:grid-cols-[1fr_1.1fr]">
             <div>
@@ -68,14 +68,14 @@ export function TrackingSearch({ shipments }: { shipments: Shipment[] }) {
                 <div><dt className="text-brand-steel">Update terakhir</dt><dd className="mt-1 font-semibold">{result.lastUpdate}</dd></div>
                 <div><dt className="text-brand-steel">ETA</dt><dd className="mt-1 font-semibold">{result.eta}</dd></div>
               </dl>
-              <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-[#dbe3eb]"><div className="h-full rounded-full bg-brand-cyan" style={{ width: `${result.progress}%` }} /></div>
+              <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-[#dbe3f2]"><div className="h-full rounded-full bg-brand-blue" style={{ width: `${result.progress}%` }} /></div>
             </div>
             <div>
               <h3 className="font-mono text-[9px] uppercase tracking-wider text-brand-steel">Milestone</h3>
               <ol className="mt-4 grid gap-0">
                 {result.events.map((event, index) => (
                   <li key={`${event.title}-${index}`} className="relative border-b border-brand-line pb-4 pl-6 last:border-b-0">
-                    <span className="absolute left-0 top-1.5 h-2 w-2 rounded-full border border-brand-cyan bg-brand-cyan/15" />
+                    <span className="absolute left-0 top-1.5 h-2 w-2 rounded-full border border-brand-blue bg-brand-blue/15" />
                     <strong className="block text-xs">{event.title}</strong>
                     <span className="mt-1 block font-mono text-[9px] text-brand-steel">{event.time}</span>
                   </li>

@@ -74,7 +74,7 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
             <div className="mt-5 rounded-lg border border-brand-line bg-brand-mist p-4" role="status">
               <div className="flex items-center justify-between gap-3">
                 <strong className="text-sm"><span data-demo>{result.reference}</span><span data-production>{productionReferences[result.reference] ?? result.reference}</span></strong>
-                <span className="rounded bg-brand-cyan/10 px-2 py-1 font-mono text-[9px] text-[#167e72]">
+                <span className="rounded bg-brand-blue/10 px-2 py-1 font-mono text-[9px] font-semibold text-brand-blue">
                   <span data-demo>{result.status}</span><span data-production>{result.status.replace(" · demo", "")}</span>
                 </span>
               </div>
@@ -83,8 +83,8 @@ export function TrackingDialog({ trigger }: { trigger: React.ReactElement }) {
                 <br />
                 <span data-demo>{result.vessel}</span><span data-production>{productionVessels[result.vessel] ?? result.vessel}</span> · {result.lastUpdate}
               </p>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#dbe3eb]">
-                <div className="h-full rounded-full bg-brand-cyan" style={{ width: `${result.progress}%` }} />
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#dbe3f2]">
+                <div className="h-full rounded-full bg-brand-blue" style={{ width: `${result.progress}%` }} />
               </div>
             </div>
           )}

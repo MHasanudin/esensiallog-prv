@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { quoteSchema, type QuoteFormValues } from "@/lib/quote-schema";
 
 const fieldClass =
-  "min-h-[46px] w-full rounded-md border border-white/15 bg-white/[0.035] px-3 py-3 text-xs text-white outline-none transition-colors placeholder:text-[#566c83] focus:border-brand-cyan focus:bg-brand-cyan/[0.04]";
+  "min-h-[46px] w-full rounded-md border border-white/15 bg-white/[0.04] px-3 py-3 text-xs text-white outline-none transition-colors placeholder:text-[#657b9e] focus:border-[#3b82f6] focus:bg-[#2967ff]/[0.08]";
 
 export function QuoteForm() {
   const [submitted, setSubmitted] = React.useState(false);
@@ -35,7 +35,7 @@ export function QuoteForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4 rounded-xl border border-white/10 bg-[#040b12]/[0.64] p-6 sm:grid-cols-2 sm:p-8">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4 rounded-xl border border-white/10 bg-[#01051e]/[0.72] p-6 sm:grid-cols-2 sm:p-8">
       <Field label="Asal" error={errors.origin?.message}>
         <input {...register("origin")} className={fieldClass} placeholder="Contoh: Surabaya" />
       </Field>
@@ -73,7 +73,7 @@ export function QuoteForm() {
         <Button type="submit" className="w-full">Minta Quote Gratis <ArrowRight className="h-4 w-4" /></Button>
       </div>
       {submitted && (
-        <div className="flex items-start gap-2.5 rounded-md border border-brand-cyan/25 bg-brand-cyan/[0.08] p-4 text-xs leading-6 text-[#bdece5] sm:col-span-2" role="status">
+        <div className="flex items-start gap-2.5 rounded-md border border-[#3b82f6]/35 bg-[#0746d3]/20 p-4 text-xs leading-6 text-[#dbe8ff] sm:col-span-2" role="status">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan" />
           Permintaan quote diterima. Tim kami akan membalas dengan rincian biaya all-in dalam 1×24 jam kerja.
           <span data-demo> Referensi demo: DEMO-Q-0001. Data tidak dikirim ke server pada prototype ini.</span>
