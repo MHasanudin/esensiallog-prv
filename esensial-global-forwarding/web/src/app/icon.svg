@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120" viewBox="0 0 120 120">
-  <title>Untitled-1</title>
-  <g id="Layer_1" data-name="Layer 1">
-    <rect id="m-icon-block" x="0" y="0" width="120" height="120" fill="#0b1f3a"/>
-    <rect id="m-icon-stem" x="32" y="32" width="15.167" height="56" fill="#ffffff"/>
-    <polygon id="m-icon-a" points="32,32 75.167,32 88,44.833 32,44.833" fill="#ffffff"/>
-    <polygon id="m-icon-b" points="32,53.583 68.167,53.583 77.5,66.417 32,66.417" fill="#ffffff"/>
-    <polygon id="m-icon-c" points="32,75.167 75.167,75.167 88,88 32,88" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Esensial Global Forwarding</title>
+  <rect width="120" height="120" rx="22" fill="#00021D"/>
+  <g transform="translate(8, 47.8) scale(0.117914)" fill-rule="evenodd">
+    <path d="M201.5 2.5L406.5 2.5L363.5 45.5L218.5 45.5L176.5 87.5L321.0 87.5L278.0 130.5L133.5 130.5L102.5 161.5L247.5 161.5L204.5 204.5L-0.5 204.5ZM451.5 2.5L633.5 2.5L590.5 45.5L470.5 45.5L354.5 161.5L475.5 161.5L506.5 130.5L431.5 130.5L474.5 87.5L611.5 87.5L611.5 161.5L568.5 204.5L568.5 129.5L493.5 204.5L249.5 204.5Z" fill="#FFFFFF"/>
+    <path d="M696.5 2.5L881.5 2.5L838.5 45.5L714.0 45.5L672.0 87.5L611.5 87.5ZM672.0 87.5L796.5 87.5L753.5 130.5L629.0 130.5Z" fill="#1E5EFF"/>
   </g>
 </svg>
