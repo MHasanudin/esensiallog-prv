@@ -98,7 +98,7 @@ npm run check # typecheck + lint + 9 test lulus (3 file test)
 
 Catatan: `npm ci` memberi peringatan `EBADENGINE` untuk `jsdom@31` pada Node lokal v24.8.0 (butuh `^22.22.2 || ^24.15.0 || >=26.0.0`). Test tetap lulus. Di Vercel, default `26.x` maupun `22.x` / `24.x` memakai patch terbaru sehingga memenuhi syarat tersebut.
 
-Deployment terbaru (Preview, branch `dev-front-v2`, commit `684d1f8`) sudah **READY** dan bisa dibuka lewat <https://esensiallog.vercel.app> tanpa login Vercel. URL deployment unik tetap tersedia dengan format panjang; project memakai Vercel Authentication (`all_except_custom_domains`) hanya untuk URL `*.vercel.app` bawaan, bukan custom domain.
+Deployment terbaru (Preview, branch `dev-front-v2`) sudah **READY** dan bisa dibuka lewat <https://esensiallog.vercel.app> tanpa login Vercel. URL deployment unik tetap tersedia dengan format panjang. Vercel Authentication sudah dimatikan di project supaya domain bisa diakses publik dan crawler bisa mengindeks halaman.
 
 ## Troubleshooting
 
