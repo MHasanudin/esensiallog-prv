@@ -60,16 +60,13 @@ export function SiteHeader({ navigation }: { navigation: NavItem[] }) {
               </button>
             }
           />
-          <LocaleSwitcher />
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <LocaleSwitcher />
           <Button asChild size="sm" className="hidden md:inline-flex">
             <Link href={href("/#quote")}>{ui.header.getQuote}</Link>
           </Button>
-          <div className="lg:hidden">
-            <LocaleSwitcher />
-          </div>
           <Button
             variant="outline"
             size="icon"
