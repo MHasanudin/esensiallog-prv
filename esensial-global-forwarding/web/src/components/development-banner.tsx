@@ -45,7 +45,7 @@ export function DevelopmentBanner() {
   return (
     <aside
       role="status"
-      className="relative z-[150] border-b border-brand-amber/30 bg-[#2c1d0f] px-4 py-2.5 text-[#ffd18a]"
+      className="relative z-[150] border-b border-[#2967ff]/30 bg-[#02072b] px-4 py-2.5 text-[#dbe8ff]"
     >
       <style>{`
         html:not([data-preview="production"]) [data-production] { display: none !important; }
@@ -53,11 +53,11 @@ export function DevelopmentBanner() {
       `}</style>
       <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4">
         <div className="flex items-start gap-2.5 text-[11px] leading-5 sm:items-center">
-          <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0" aria-hidden="true" />
+          <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-[#60a5fa] sm:mt-0" aria-hidden="true" />
           {mode === "development" ? (
             <p data-demo>
               <strong className="font-bold">Website dalam pengembangan.</strong>{" "}
-              <span className="text-[#d6c4a7]">
+              <span className="text-[#a3bce6]">
                 Seluruh konten, angka, kontak, dan data shipment adalah data demo dan placeholder, bukan untuk publikasi.
               </span>
             </p>
@@ -79,16 +79,16 @@ export function DevelopmentBanner() {
                 ? "Aktifkan tampilan produksi"
                 : "Kembali ke tampilan development"
             }
-            className="inline-flex items-center gap-2 rounded border border-brand-amber/30 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-[#ffd18a] transition-colors hover:bg-brand-amber/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+            className="inline-flex items-center gap-2 rounded border border-[#2967ff]/35 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-[#dbe8ff] transition-colors hover:bg-[#2967ff]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
           >
             <span
               className={`grid h-2.5 w-5 place-items-center rounded-full transition-colors ${
-                mode === "production" ? "bg-brand-amber" : "bg-white/20"
+                mode === "production" ? "bg-[#2967ff]" : "bg-white/20"
               }`}
             >
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  mode === "production" ? "bg-brand-night" : "bg-white/70"
+                  mode === "production" ? "bg-white" : "bg-white/70"
                 }`}
               />
             </span>
@@ -98,7 +98,7 @@ export function DevelopmentBanner() {
             <button
               type="button"
               onClick={() => setVisible(false)}
-              className="grid h-7 w-7 shrink-0 place-items-center rounded border border-brand-amber/30 text-[#ffd18a] transition-colors hover:bg-brand-amber/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded border border-[#2967ff]/35 text-[#dbe8ff] transition-colors hover:bg-[#2967ff]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
               aria-label="Tutup banner development"
             >
               <X className="h-3.5 w-3.5" />
