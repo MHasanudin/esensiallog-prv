@@ -13,7 +13,7 @@ const en = {
     closeDialog: "Close dialog",
     trackShort: "Track",
     trackLong: "Track shipment",
-    getQuote: "Get a quote",
+    getQuote: "Request a Quote",
   },
   localeSwitcher: {
     label: "Language",
@@ -38,7 +38,7 @@ const en = {
       "North Jakarta, DKI Jakarta 14310",
     ],
     mapsLink: "Google Maps →",
-    quoteLink: "Get a quote →",
+    quoteLink: "Request a Quote →",
     privacyLink: "Privacy Policy",
     termsLink: "Terms & Conditions",
     contactLink: "Contact",
@@ -48,9 +48,9 @@ const en = {
     heroTitle1: "Wherever It Goes,",
     heroTitle2: "It Stays Essential.",
     heroBullets: [
-      "All-in quotes, no surprise charges",
+      "All-in quotes with no hidden charges",
       "Milestone tracking with proactive updates",
-      "One point of contact from pickup to POD · response under 15 minutes",
+      "One point of contact from pickup to proof of delivery · replies within 15 minutes",
     ],
     routeLabels: { origin: "Origin", transit: "Transit", destination: "Destination" },
     routeValues: { origin: "Surabaya", transit: "Singapore", destination: "Rotterdam" },
@@ -60,7 +60,7 @@ const en = {
     missionLabel: "Mission",
     aboutImageAlt: "Esensial Global Forwarding project and cargo operations",
     aboutImageEyebrow: "Field operations · Multimodal",
-    aboutImageTitle: "From land to sea, from vessel to project",
+    aboutImageTitle: "From land to sea, from vessel to project site",
     aboutImageBadge: "Tanjung Priok · Global hub",
     certainty: [
       { title: "Clear Pricing", description: "Written all-in quote upfront" },
@@ -85,7 +85,7 @@ const en = {
       {
         title: "Clear Pricing · Early warning & transparency",
         description:
-          "Potential schedule or cost changes are flagged early with handling options, so the final invoice holds no surprises.",
+          "Potential schedule or cost changes are flagged early with handling options, so there are no surprises on the final invoice.",
       },
       {
         title: "Dedicated Contact · One point of contact per shipment",
@@ -103,6 +103,7 @@ const en = {
       northAmerica: "NORTH AMERICA",
       europe: "EUROPE",
       middleEast: "MIDDLE EAST",
+      southeastAsia: "SOUTHEAST ASIA",
       eastAsia: "EAST ASIA",
       hub: "TANJUNG PRIOK HUB",
       hubSub: "JAKARTA · INDONESIA",
@@ -112,14 +113,14 @@ const en = {
     mapFooterRight: "38 countries & 8 Asian branches",
     proofEyebrow: "International project experience",
     proofTitle1: "A Track Record of Cross-Border",
-    proofTitle2: "and Cross-Continent Moves",
+    proofTitle2: "and Cross-Continental Moves",
     testimonial:
       "“The cargo arrived in Rotterdam on schedule, the invoice matched the quote, and we always knew where it was without having to ask.”",
     testimonialName: "Rina Kusuma",
-    testimonialRole: "Owner · Coffee & handicraft exporter, East Java",
+    testimonialRole: "Owner · Coffee and handicrafts exporter, East Java",
     projectStats: [
-      { value: "USA · MY", label: "Project corridors" },
-      { value: "LCT & Heavy", label: "Land to sea" },
+      { value: "USA · Malaysia", label: "Project corridors" },
+      { value: "LCT & heavy lift", label: "Land to sea" },
       { value: "1 Contact", label: "End-to-end" },
     ],
     customersAria: "Trusted by customers across industries",
@@ -139,8 +140,8 @@ const en = {
     quoteTitle1: "Ready to Ship?",
     quoteTitle2: "Get a Quote Within 24 Hours.",
     quoteBullets: [
-      "All-in quote reply within 24 hours",
-      "Free Incoterms consultation & document pre-clearance",
+      "All-in quote within 24 hours",
+      "Free Incoterms® consultation & document pre-clearance",
     ],
     officeLabel: "Operational head office",
     mapsLink: "Open in Google Maps",
@@ -159,7 +160,7 @@ const en = {
     lastUpdateLabel: "Last update",
     milestoneLabel: "Milestones",
     notFound:
-      "Reference not found. Please check the code again, or contact your point of contact directly.",
+      "We couldn't find that shipment reference. Please check the number and try again, or contact your dedicated representative.",
     dialogTitle: "Track Shipment",
     dialogDescription:
       "Enter your shipment number to see the latest status and position. Example: ESG-0001.",
@@ -187,11 +188,11 @@ const en = {
       cargo: "e.g. Green coffee beans, 10 pallets / 1×20ft FCL",
       name: "Full name / company contact",
       contact: "name@company.com / +62 812...",
-      notes: "Shipment date, Incoterms (FOB/CIF), or special handling needs...",
+      notes: "Shipment date, Incoterms® (FOB/CIF), or special handling needs...",
     },
     submit: "Request a Quote",
     success:
-      "Quote request received. Our team will reply with a detailed all-in cost within 24 hours.",
+      "Quote request received. Our team will reply with a detailed all-in quote within 24 hours.",
     validation: {
       origin: "Origin is required.",
       destination: "Destination is required.",
@@ -388,6 +389,7 @@ const id: UiDictionary = {
       northAmerica: "AMERIKA UTARA",
       europe: "EROPA",
       middleEast: "TIMUR TENGAH",
+      southeastAsia: "ASIA TENGGARA",
       eastAsia: "ASIA TIMUR",
       hub: "TANJUNG PRIOK HUB",
       hubSub: "JAKARTA · INDONESIA",

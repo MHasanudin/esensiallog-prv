@@ -10,13 +10,13 @@ export const copy = {
   aboutTitle1: "Your Trusted",
   aboutTitle2: "Logistics Partner.",
   aboutP1:
-    "Esensial Global Forwarding prioritizes operational reliability, shipment security, transparent all-in pricing, and on-time delivery. Backed by an experienced team, cold chain infrastructure, integrated land–sea fleet capabilities, and a milestone monitoring system, we design solutions tailored to the character of your cargo and your business goals.",
+    "Esensial Global Forwarding prioritizes operational reliability, shipment security, transparent all-in pricing, and on-time delivery. Backed by an experienced team, cold chain infrastructure, integrated land–sea fleet capabilities, and a milestone monitoring system, we design solutions tailored to your cargo characteristics and business objectives.",
   aboutP2:
     "We believe logistics is more than moving goods from one point to another — it means making sure every step is safe, efficient, and fully accountable from pickup through proof of delivery (POD).",
-  visionTitle: "A logistics solution recognized worldwide",
+  visionTitle: "A Logistics Solution Recognized Worldwide",
   visionDesc:
     "To be a trusted global logistics and freight forwarding partner for every inter-island and intercontinental cargo journey.",
-  missionTitle: "Best-in-class service & technology-adaptive partner",
+  missionTitle: "Best-in-Class Service, Technology-Enabled Partner",
   missionDesc:
     "Delivering cost certainty, real-time visibility at every milestone, and disciplined on-the-ground execution with one accountable point of contact.",
   serviceIntro:
@@ -24,20 +24,20 @@ export const copy = {
   controlIntro:
     "One dashboard to monitor every shipment across modes. See status by milestone, detect potential delays early, and reach your point of contact directly.",
   processIntro:
-    "From the first cost estimate to goods arriving at the destination warehouse. Four measurable stages with one point of contact and no unexpected charges on delivery.",
+    "From the initial cost estimate to delivery at the destination warehouse, we cover every stage. Four measurable stages with one point of contact and no unexpected charges on delivery.",
   networkIntro:
     "Based in Tanjung Priok, North Jakarta, we connect exporters, importers, and industrial players with the main corridors of Southeast Asia, East Asia, the Middle East, Europe, and the United States.",
   additionalIntro:
-    "Multi-temperature cold chain, 3PL logistics, customs brokerage, project mobilization, and vessel charter — handled as one integrated plan from the planning stage.",
+    "Multi-temperature cold chain, 3PL services, customs brokerage, project mobilization, and vessel charter — handled as one integrated plan from the outset.",
   faqIntro:
-    "The questions we hear most often before a shipment. Still weighing FOB against CIF, or unsure about export-import documents? Consult our team free of charge before you ship.",
+    "The questions we hear most often before a shipment. Still weighing FOB against CIF, or unsure about export and import documents? Consult our team free of charge before you ship.",
   quoteIntro:
     "Send us your route and cargo details today. Our team will reply with an all-in quote within 24 hours, complete with a clear breakdown of every cost component.",
   footerAbout:
     "Esensial Global Forwarding is an intercontinental logistics and freight forwarding partner across sea, air, and land — handling regular cargo, cold chain, 3PL, and international project mobilization.",
   headOfficeAddress:
-    "Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, Jakarta Utara, DKI Jakarta 14310",
-  headOfficeHours: "Monday–Friday · 08:00–17:00 WIB (Indonesia Western Time)",
+    "Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, North Jakarta, DKI Jakarta 14310",
+  headOfficeHours: "Monday–Friday, 08:00–17:00 WIB (Western Indonesian Time)",
   headOfficeAccess: "Direct access to Tanjung Priok Port & Soekarno-Hatta Airport",
   headOfficeMapUrl:
     "https://www.google.com/maps/search/?api=1&query=Ruko+Enggano+Megah+Jl.+Enggano+No.11A+Tanjung+Priok+Jakarta+Utara",
@@ -68,10 +68,10 @@ export const services = [
     index: "01 / OCEAN",
     title: "Esensial Ocean",
     description:
-      "Cross-border ocean freight and inter-island transport with guaranteed container space, measurable schedules, and project vessel support.",
+      "Cross-border ocean freight and inter-island transport with guaranteed container space, reliable transit schedules, and project vessel support.",
     items: [
       "FCL, LCL & inter-island ocean freight",
-      "Reefer containers & oversize (OOG) cargo",
+      "Reefer containers & out-of-gauge (OOG) cargo",
       "LCT (Landing Craft Tank) / barge charter & customs pre-clearance",
     ],
     cta: "Request an Ocean Quote",
@@ -96,7 +96,7 @@ export const services = [
     items: [
       "Temperature-controlled (multi-temperature cold chain) & dry box deliveries",
       "Factory-to-port trucking & cross-border logistics",
-      "3PL logistics, B2C courier & door-to-door delivery (POD)",
+      "3PL services, B2C courier & door-to-door delivery (POD)",
     ],
     cta: "Request a Land Quote",
   },
@@ -107,7 +107,7 @@ export const processSteps = [
     number: "01",
     title: "All-In Quote",
     description:
-      "Send your route, mode, and cargo specifications. A fully itemized all-in quote with no hidden components is delivered within 24 hours.",
+      "Send your route, mode, and cargo specifications. A fully itemized all-in quote with no hidden charges is delivered within 24 hours.",
   },
   {
     number: "02",
@@ -125,7 +125,7 @@ export const processSteps = [
     number: "04",
     title: "Clearance & Delivery",
     description:
-      "Customs clearance completed, cargo delivered to the destination warehouse, and POD and closing documents handed over in a single complete package.",
+      "Customs clearance completed, cargo delivered to the destination warehouse, and proof of delivery and final shipping documents provided in one complete package.",
   },
 ];
 
@@ -133,20 +133,20 @@ export const additionalServices = [
   {
     title: "Customs Brokerage & Clearance",
     description:
-      "Licensed customs brokerage (PPJK) with professional handling, HS code verification, and complete documentation for smooth international shipments.",
+      "Licensed customs brokerage with HS code verification and complete documentation for smooth international shipments.",
   },
   {
     title: "Cold Chain",
     description:
-      "Temperature-controlled distribution with multi-temperature compartments (chilled & frozen reefer) to protect the quality of food and pharmaceutical products.",
+      "Temperature-controlled distribution with multi-temperature compartments (chilled to frozen) to protect the quality of food and pharmaceutical products.",
   },
   {
     title: "Warehousing, 3PL & B2C Courier",
     description:
-      "Secure, scalable storage, end-to-end supply chain inventory management (3PL), and direct delivery to customers (B2C).",
+      "Secure, scalable storage, end-to-end supply chain and inventory management, and direct delivery to customers (B2C).",
   },
   {
-    title: "Project Moves & Marine",
+    title: "Project Cargo & Marine",
     description:
       "Specialist logistics for complex projects, heavy equipment mobilization, cargo handling & stevedoring, and LCT/barge charter solutions.",
   },
@@ -157,13 +157,13 @@ export const fleetCapabilities = [
     tag: "COLD CHAIN · MULTI-TEMPERATURE",
     title: "Cold Chain (Reefer) Fleet",
     description:
-      "Refrigerated distribution units with multi-temperature compartment systems (chilled through frozen reefer) and active temperature monitoring throughout the journey.",
+      "Refrigerated distribution units with multi-temperature compartments (chilled to frozen) and active temperature monitoring throughout the journey.",
   },
   {
     tag: "LAND FLEET · DRY & HEAVY",
     title: "Land Fleet & EV Distribution",
     description:
-      "A full range of units from Blindvan, Grandmax, CDE/CDEL, CDD/CDDL, Tronton, and Flat Track to low-emission electric box bikes (EV).",
+      "A full range of units from light commercial vans to heavy-duty trucks, plus low-emission electric cargo bikes.",
   },
   {
     tag: "MARINE · LCT & BARGE CHARTER",
@@ -183,7 +183,7 @@ export const internationalProjects = [
   },
   {
     route: "Jakarta → Malaysia",
-    title: "Flat Track & Steel Plate Mobilization",
+    title: "Flatbed & Steel Plate Mobilization",
     client: "South East Asia Pipe Industries",
     scope: "Cross-Border Project · Steel Plate",
     image: "/images/projects/flat-track-my.jpeg",
@@ -196,7 +196,7 @@ export const internationalProjects = [
     image: "/images/projects/seapi-pipe.jpeg",
   },
   {
-    route: "Surabaya → Kalimantan & Sumatera",
+    route: "Surabaya → Kalimantan & Sumatra",
     title: "Jhonlin Construction & Coal Transshipment",
     client: "Wika Rekayasa Konstruksi · PT Dua Maju Makmur",
     scope: "Stevedoring & Marine LCT",
@@ -244,7 +244,7 @@ export const trustedCustomers = [
   "Ferring Pharmaceuticals",
   "Novapharin",
   "Combiphar",
-  "APL · Zuellig Pharma",
+  "APL Zuellig Pharma",
   "Sunpride",
   "Sushi Hiro",
   "Chateraise",
@@ -260,7 +260,7 @@ export const faqs = [
   {
     question: "What is the difference between FOB and CIF shipping?",
     answer:
-      "Under FOB terms, the seller delivers the goods once they are loaded on board the vessel nominated by the buyer at the port of loading, and risk transfers at that point; the buyer then bears main ocean freight and insurance. Under CIF, the seller also arranges freight and minimum insurance to the destination port. Our team helps you compare both before you decide — Incoterms® consultation included at no charge.",
+      "Under FOB terms, the seller delivers the goods once they are loaded on board the vessel nominated by the buyer at the port of loading, and risk transfers at that point; the buyer then bears the cost of ocean freight and insurance. Under CIF, the seller also arranges freight and minimum cargo insurance cover to the destination port. Our team helps you compare both before you decide — Incoterms® consultation included at no charge.",
   },
   {
     question: "How quickly is an all-in quote issued?",
@@ -270,12 +270,12 @@ export const faqs = [
   {
     question: "Do you handle cold chain shipments and project cargo?",
     answer:
-      "Yes. We operate a multi-temperature cold chain fleet (chilled & frozen reefer) for food and pharmaceutical products, as well as a dedicated project & marine division handling industrial pipe mobilization, steel plate, heavy equipment, and LCT/barge charter across islands and borders.",
+      "Yes. We operate a multi-temperature cold chain fleet (chilled to frozen) for food and pharmaceutical products, as well as a dedicated project and marine division handling industrial pipe mobilization, steel plate, heavy equipment, and LCT/barge charter across islands and borders.",
   },
   {
     question: "What documents do I need to prepare for export or import?",
     answer:
-      "Typically a Commercial Invoice, Packing List, and commodity-specific supporting documents (such as a Certificate of Origin, Phytosanitary Certificate, or Safety Data Sheet (SDS)). From the booking stage, our point of contact sends a complete checklist and performs pre-clearance before the cargo departs.",
+      "Typically, you will need a commercial invoice, packing list, and commodity-specific documents such as a Certificate of Origin, Phytosanitary Certificate, or Safety Data Sheet (SDS). From the booking stage, our point of contact sends a complete checklist and performs pre-clearance before the cargo departs.",
   },
   {
     question: "What happens if a vessel or flight schedule changes?",
@@ -291,11 +291,11 @@ export const privacySections: { title: string; body: string }[] = [
   },
   {
     title: "2. Information We Collect",
-    body: "When you submit a quote or route consultation form, we process only information relevant to logistics costing: your name/point of contact, company, contact details (email or phone/WhatsApp number), origin and destination routes, transport mode, and cargo specifications.",
+    body: "When you submit a quote or route consultation form, we process only information relevant to logistics costing: your name, company, contact details (email or phone/WhatsApp number), origin and destination routes, transport mode, and cargo specifications.",
   },
   {
     title: "3. How We Use Information",
-    body: "The information you submit is used solely to prepare an all-in cost breakdown, carry out pre-clearance of export-import document requirements, assign one point of contact responsible for your shipment, and provide shipment status updates.",
+    body: "The information you submit is used solely to prepare an all-in cost breakdown, carry out pre-clearance of export and import documentation requirements, assign one point of contact responsible for your shipment, and provide shipment status updates.",
   },
   {
     title: "4. Data Protection & Confidentiality",
@@ -303,7 +303,7 @@ export const privacySections: { title: string; body: string }[] = [
   },
   {
     title: "5. Head Office & Privacy Contact",
-    body: "If you have questions or requests regarding updates to or deletion of your quote data, please contact our team at the head office: Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, Jakarta Utara, DKI Jakarta 14310.",
+    body: "If you have questions or requests regarding updates to or deletion of your quote data, please contact our team at the head office: Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, North Jakarta, DKI Jakarta 14310.",
   },
 ];
 
@@ -314,11 +314,11 @@ export const termsSections: { title: string; body: string }[] = [
   },
   {
     title: "2. All-In Quotes & Service Agreements",
-    body: "Route and service information on this site is for reference only. The official cost breakdown is issued in writing as an All-In Quote after cargo specifications, schedules, and Incoterms® rules (such as FOB, CIF, or DDP) have been verified with our point of contact. Rate validity follows the terms stated in each quotation document.",
+    body: "Route and service information on this site is for reference only. The official cost breakdown is issued in writing as an all-in quote after cargo specifications, schedules, and Incoterms® rules (such as FOB, CIF, or DDP) have been verified with our point of contact. Rate validity follows the terms stated in each quotation document.",
   },
   {
     title: "3. Document & Customs Compliance",
-    body: "The shipper is required to provide accurate commodity, weight, dimension, and supporting document information. The Esensial Global Forwarding team assists with pre-clearance checks before departure to minimize the risk of delays and additional charges at the destination port.",
+    body: "The shipper is required to provide accurate commodity, weight, dimensions, and supporting document information. The Esensial Global Forwarding team assists with pre-clearance checks before departure to minimize the risk of delays and additional charges at the destination port.",
   },
   {
     title: "4. Intellectual Property Rights",
@@ -326,6 +326,6 @@ export const termsSections: { title: string; body: string }[] = [
   },
   {
     title: "5. Domicile & Official Contact",
-    body: "All operational and customer service correspondence is centralized at the Esensial Global Forwarding head office: Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, Jakarta Utara, DKI Jakarta 14310.",
+    body: "All operational and customer service correspondence is centralized at the Esensial Global Forwarding head office: Perkantoran Ruko Enggano Megah, Jl. Enggano No. 11A, Tanjung Priok, North Jakarta, DKI Jakarta 14310.",
   },
 ];

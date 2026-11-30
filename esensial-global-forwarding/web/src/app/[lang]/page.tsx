@@ -381,7 +381,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 <text x="412" y="186" fill="#6d86b0" fontSize="6.5">JEA · DXB</text>
 
                 <text x="572" y="142" fill="#a8bee3" fontSize="8" fontWeight="600">{h.mapLabels.eastAsia}</text>
-                <text x="572" y="152" fill="#6d86b0" fontSize="6.8">SIN · PVG · TYO</text>
+                <text x="572" y="152" fill="#6d86b0" fontSize="6.8">PVG · TYO</text>
+
+                <text x="524" y="228" fill="#a8bee3" fontSize="7" fontWeight="600">{h.mapLabels.southeastAsia}</text>
+                <text x="524" y="237" fill="#6d86b0" fontSize="6.5">SIN</text>
 
                 <text x="482" y="286" fill="#60a5fa" fontSize="7.8" fontWeight="700">{h.mapLabels.hub}</text>
                 <text x="482" y="296" fill="#89a5d6" fontSize="6.5">{h.mapLabels.hubSub}</text>

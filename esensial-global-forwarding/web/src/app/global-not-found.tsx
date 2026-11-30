@@ -5,15 +5,22 @@ import { ArrowLeft } from "lucide-react";
 
 import { getSiteContent } from "@/content/site";
 import { defaultLocale, isLocale, localeHref } from "@/i18n/config";
+import { siteName } from "@/i18n/metadata";
 import { getUiDictionary } from "@/i18n/ui";
 
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "404 | Esensial Global Forwarding",
-  description: "The page you are looking for does not exist.",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers();
+  const forwardedLocale = requestHeaders.get("x-locale") ?? "";
+  const locale = isLocale(forwardedLocale) ? forwardedLocale : defaultLocale;
+
+  return {
+    title: `404 | ${siteName}`,
+    description: getSiteContent(locale).copy.notFound,
+    robots: { index: false, follow: false },
+  };
+}
 
 // Locale is read from a request header, so this route cannot prerender a shell.
 export const instant = false;
