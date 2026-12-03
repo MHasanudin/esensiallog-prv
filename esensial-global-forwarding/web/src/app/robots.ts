@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://esensiallog-prv-muhammad-hasans-projects-cab598cd.vercel.app";
+import { siteUrl } from "@/i18n/metadata";
 
 export default function robots(): MetadataRoute.Robots {
   return {
