@@ -61,9 +61,13 @@ export function QuoteForm() {
   const [submitted, setSubmitted] = React.useState(false);
   const schema = React.useMemo(() => createQuoteSchema(ui.quote.validation), [ui]);
   // Honeypot: field tersembunyi yang diisi bot tapi diabaikan human (CSS hidden).
-  const honeypot = React.useRef<HTMLInputElement | null>(null);
-  // Time-gate: catat waktu mount; submit terlalu cepat = indikasi bot.
-  const mountedAt = React.useRef(Date.now());
+  const [honeypotValue, setHoneypotValue] = React.useState("");
+  // Time-gate: catat waktu mount via effect (bebas dari aturan purity render);
+  // submit terlalu cepat = indikasi bot.
+  const [mountedAt, setMountedAt] = React.useState<number | null>(null);
+  React.useEffect(() => {
+    setMountedAt(Date.now());
+  }, []);
   const {
     register,
     handleSubmit,
@@ -84,12 +88,12 @@ export function QuoteForm() {
 
   function onSubmit(values: QuoteFormValues) {
     // Anti-bot 1: honeypot terisi → bot. Berpura-pura sukses tanpa kirim email.
-    if (honeypot.current?.value) {
+    if (honeypotValue) {
       setSubmitted(true);
       return;
     }
-    // Anti-bot 2: form terisi < 3 detik sejak render → hampir pasti bot.
-    if (Date.now() - mountedAt.current < MIN_FILL_TIME_MS) {
+    // Anti-bot 2: form terisi < 3 detik sejak mount → hampir pasti bot.
+    if (mountedAt !== null && Date.now() - mountedAt < MIN_FILL_TIME_MS) {
       setSubmitted(true);
       return;
     }
@@ -142,9 +146,10 @@ export function QuoteForm() {
         <label>
           Website
           <input
-            ref={honeypot}
             type="text"
             name="website"
+            value={honeypotValue}
+            onChange={(event) => setHoneypotValue(event.target.value)}
             tabIndex={-1}
             autoComplete="off"
           />
