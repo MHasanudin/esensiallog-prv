@@ -192,7 +192,7 @@ const en = {
     },
     submit: "Request a Quote",
     success:
-      "Quote request received. Our team will reply with a detailed all-in quote within 24 hours.",
+      "Your email app has opened with your quote request pre-filled. Just press send — our team will reply with a detailed all-in quote within 24 hours.",
     validation: {
       origin: "Origin is required.",
       destination: "Destination is required.",
@@ -478,7 +478,7 @@ const id: UiDictionary = {
     },
     submit: "Minta Quote Gratis",
     success:
-      "Permintaan quote diterima. Tim kami akan membalas dengan rincian biaya all-in dalam 1×24 jam kerja.",
+      "Aplikasi email Anda terbuka dengan rincian permintaan quote. Tinggal tekan kirim — tim kami akan membalas dengan rincian biaya all-in dalam 1×24 jam kerja.",
     validation: {
       origin: "Field origin wajib diisi.",
       destination: "Field destination wajib diisi.",

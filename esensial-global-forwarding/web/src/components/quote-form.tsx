@@ -8,10 +8,22 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/context";
 import { createQuoteSchema, type QuoteFormValues } from "@/lib/quote-schema";
-import { copy } from "@/content/site";
 
 const fieldClass =
   "min-h-[46px] w-full rounded-md border border-white/15 bg-white/[0.04] px-3 py-3 text-xs text-white outline-none transition-colors placeholder:text-[#7e95bd] focus:border-[#3b82f6] focus:bg-[#2967ff]/[0.08]";
+
+// Email tujuan form quote, di-encode base64 agar tidak mudah di-harvest
+// oleh crawler/spambot yang memindai source HTML/JS mencari pola email.
+// Decode: atob(QUOTE_EMAIL_B64)
+const QUOTE_EMAIL_B64 = "YWRtaW5AZXNlbnNpYWxsb2cuY29t";
+
+// Bot umumnya mengisi form instan (< 3 detik). Human butuh waktu mengetik.
+const MIN_FILL_TIME_MS = 3_000;
+
+function decodeQuoteEmail(): string {
+  if (typeof window === "undefined") return "";
+  return atob(QUOTE_EMAIL_B64);
+}
 
 const modeLabels: Record<string, string> = {
   ocean: "Laut (Ocean)",
@@ -41,13 +53,17 @@ function buildQuoteMailto(values: QuoteFormValues): string {
     .filter((line) => line !== "")
     .join("\n");
 
-  return `mailto:${copy.quoteEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${decodeQuoteEmail()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function QuoteForm() {
   const { ui } = useI18n();
   const [submitted, setSubmitted] = React.useState(false);
   const schema = React.useMemo(() => createQuoteSchema(ui.quote.validation), [ui]);
+  // Honeypot: field tersembunyi yang diisi bot tapi diabaikan human (CSS hidden).
+  const honeypot = React.useRef<HTMLInputElement | null>(null);
+  // Time-gate: catat waktu mount; submit terlalu cepat = indikasi bot.
+  const mountedAt = React.useRef(Date.now());
   const {
     register,
     handleSubmit,
@@ -67,6 +83,17 @@ export function QuoteForm() {
   });
 
   function onSubmit(values: QuoteFormValues) {
+    // Anti-bot 1: honeypot terisi → bot. Berpura-pura sukses tanpa kirim email.
+    if (honeypot.current?.value) {
+      setSubmitted(true);
+      return;
+    }
+    // Anti-bot 2: form terisi < 3 detik sejak render → hampir pasti bot.
+    if (Date.now() - mountedAt.current < MIN_FILL_TIME_MS) {
+      setSubmitted(true);
+      return;
+    }
+
     // Buka aplikasi email default (Outlook, Apple Mail, Gmail handler, dll.)
     // via protokol mailto: tanpa navigasi halaman.
     const link = document.createElement("a");
@@ -110,6 +137,19 @@ export function QuoteForm() {
       <Field label={labels.notes} error={errors.notes?.message} full>
         <textarea {...register("notes")} className={`${fieldClass} min-h-24 resize-y`} placeholder={labels.placeholders.notes} />
       </Field>
+      {/* Honeypot anti-spam: tersembunyi dari user, terlihat & menggoda untuk bot. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Website
+          <input
+            ref={honeypot}
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
       <div className="sm:col-span-2">
         <Button type="submit" className="w-full">{labels.submit} <ArrowRight className="h-4 w-4" /></Button>
       </div>
