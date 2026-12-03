@@ -56,18 +56,35 @@ function buildQuoteMailto(values: QuoteFormValues): string {
   return `mailto:${decodeQuoteEmail()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+// Fungsi level modul — bebas dari aturan purity render React Compiler
+// karena hanya dipanggil dari alur event (submit), bukan saat render.
+function openQuoteMailto(values: QuoteFormValues): void {
+  // Buka aplikasi email default (Outlook, Apple Mail, Gmail handler, dll.)
+  // via protokol mailto: tanpa navigasi halaman.
+  const link = document.createElement("a");
+  link.href = buildQuoteMailto(values);
+  link.rel = "noopener";
+  link.click();
+}
+
+function isLikelyBot(honeypotValue: string, firstInputAt: number | null): boolean {
+  // Sinyal 1: honeypot terisi — human tidak pernah melihat field ini.
+  if (honeypotValue) return true;
+  // Sinyal 2: tidak ada event input sama sekali (nilai di-set via script)
+  // atau submit datang < 3 detik sejak ketikan pertama — pola khas bot.
+  if (firstInputAt === null) return true;
+  return Date.now() - firstInputAt < MIN_FILL_TIME_MS;
+}
+
 export function QuoteForm() {
   const { ui } = useI18n();
   const [submitted, setSubmitted] = React.useState(false);
   const schema = React.useMemo(() => createQuoteSchema(ui.quote.validation), [ui]);
   // Honeypot: field tersembunyi yang diisi bot tapi diabaikan human (CSS hidden).
   const [honeypotValue, setHoneypotValue] = React.useState("");
-  // Time-gate: catat waktu mount via effect (bebas dari aturan purity render);
-  // submit terlalu cepat = indikasi bot.
-  const [mountedAt, setMountedAt] = React.useState<number | null>(null);
-  React.useEffect(() => {
-    setMountedAt(Date.now());
-  }, []);
+  // Time-gate: waktu ketikan pertama user. Bot mengisi form instan via script
+  // tanpa event input nyata, atau submit < 3 detik setelah mulai mengetik.
+  const [firstInputAt, setFirstInputAt] = React.useState<number | null>(null);
   const {
     register,
     handleSubmit,
@@ -87,30 +104,29 @@ export function QuoteForm() {
   });
 
   function onSubmit(values: QuoteFormValues) {
-    // Anti-bot 1: honeypot terisi → bot. Berpura-pura sukses tanpa kirim email.
-    if (honeypotValue) {
+    // Anti-bot: honeypot terisi atau submit terlalu cepat → pura-pura sukses
+    // tanpa membuka email client (bot tidak tahu bedanya).
+    if (isLikelyBot(honeypotValue, firstInputAt)) {
       setSubmitted(true);
       return;
     }
-    // Anti-bot 2: form terisi < 3 detik sejak mount → hampir pasti bot.
-    if (mountedAt !== null && Date.now() - mountedAt < MIN_FILL_TIME_MS) {
-      setSubmitted(true);
-      return;
-    }
-
-    // Buka aplikasi email default (Outlook, Apple Mail, Gmail handler, dll.)
-    // via protokol mailto: tanpa navigasi halaman.
-    const link = document.createElement("a");
-    link.href = buildQuoteMailto(values);
-    link.rel = "noopener";
-    link.click();
+    openQuoteMailto(values);
     setSubmitted(true);
   }
 
   const labels = ui.quote;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4 rounded-xl border border-white/10 bg-[#01051e]/[0.72] p-6 sm:grid-cols-2 sm:p-8">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      onInput={() => {
+        // Time-gate: catat waktu interaksi input pertama (event-driven,
+        // aman dari aturan purity karena berjalan di event handler).
+        setFirstInputAt((prev) => prev ?? Date.now());
+      }}
+      noValidate
+      className="grid gap-4 rounded-xl border border-white/10 bg-[#01051e]/[0.72] p-6 sm:grid-cols-2 sm:p-8"
+    >
       <Field label={labels.origin} error={errors.origin?.message}>
         <input {...register("origin")} className={fieldClass} placeholder={labels.placeholders.origin} />
       </Field>
