@@ -33,6 +33,8 @@ export const copy = {
     "Pertanyaan yang paling sering muncul sebelum pengiriman. Masih ragu memilih FOB, CIF, atau kelengkapan dokumen ekspor-impor? Konsultasikan gratis dengan tim kami sebelum kirim.",
   quoteIntro:
     "Kirim detail rute dan kargo Anda sekarang. Tim kami membalas dengan quote all-in dalam 1×24 jam kerja, lengkap dengan rincian setiap komponen biaya.",
+  // Email tujuan form quote (mailto). Ganti dengan email resmi yang sudah diverifikasi sebelum go-live.
+  quoteEmail: "quote@esensiallog.com",
   footerAbout:
     "Esensial Global Forwarding adalah mitra logistik dan freight forwarding lintas benua melalui jalur laut, udara, dan darat — melayani pengiriman kargo reguler, rantai dingin (cold chain), 3PL, hingga mobilisasi proyek internasional.",
   headOfficeAddress:
