@@ -104,6 +104,10 @@ PORT=3000 HOSTNAME=127.0.0.1 node .next/standalone/server.js
 
 Panduan Nginx reverse proxy dan konfigurasi aaPanel tersedia di [`DEPLOY-AAPANEL.md`](./DEPLOY-AAPANEL.md).
 
+## Deploy ke Vercel
+
+Panduan import repository, Root Directory, environment variable, dan gerbang konten tersedia di [`DEPLOY-VERCEL.md`](./DEPLOY-VERCEL.md). Root Directory wajib di-set ke `esensial-global-forwarding/web`.
+
 ## Tahap berikutnya
 
 1. Integrasi Supabase untuk quote requests.

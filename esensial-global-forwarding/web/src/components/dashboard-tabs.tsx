@@ -3,46 +3,82 @@
 import * as React from "react";
 import { ArrowUpRight, Plane, Ship, Truck } from "lucide-react";
 
-const modeData = {
+import { LogoMark } from "@/components/brand/logo";
+import { corridorLandPath } from "@/content/world-map-data";
+import { useI18n } from "@/i18n/context";
+import type { Locale } from "@/i18n/config";
+
+type PinKey = "origin" | "transit" | "destination";
+
+interface MapPin {
+  key: PinKey;
+  x: number;
+  y: number;
+  labelX: number;
+  labelY: number;
+  align?: "start" | "middle" | "end";
+}
+
+interface ModeConfig {
+  label: string;
+  routePath: string;
+  altPath: string;
+  activePoint: { x: number; y: number; badgeLeft: string; badgeTop: string };
+  pins: [MapPin, MapPin, MapPin];
+}
+
+const modeData: Record<"ocean" | "air" | "land", ModeConfig> = {
   ocean: {
-    label: "Lorem ocean freight",
-    name: "Vessel Lorem Ipsum",
-    route: "PORT A → PORT C → PORT B",
-    vessel: "DEMO-0001 · 24.6 kn",
-    events: [
-      ["Lorem departed origin port", "Lorem 18 Nov, 21.40"],
-      ["Lorem transit at Port C", "Lorem 22 Nov, 06.15"],
-      ["Lorem customs pre-check complete", "Lorem 23 Nov, 11.30"],
-      ["Lorem ETA Port B", "Lorem 28 Nov, 14.20"],
+    label: "Esensial Ocean",
+    routePath:
+      "M469 313 L437 281 C395 276 372 270 351 266 C295 256 248 248 215 239 L175 170 C122 158 75 152 37 145 C28 112 45 86 73 72",
+    altPath: "M469 313 C365 292 260 230 73 72",
+    activePoint: { x: 282, y: 253, badgeLeft: "47%", badgeTop: "56%" },
+    pins: [
+      { key: "origin", x: 469, y: 313, labelX: 459, labelY: 326, align: "end" },
+      { key: "transit", x: 437, y: 281, labelX: 437, labelY: 265, align: "middle" },
+      { key: "destination", x: 73, y: 72, labelX: 83, labelY: 66, align: "start" },
     ],
   },
   air: {
-    label: "Lorem air freight",
-    name: "Lorem Flight 0002",
-    route: "PORT A → PORT E → PORT D",
-    vessel: "DEMO-0002 · 910 km/h",
-    events: [
-      ["Lorem cargo received", "Lorem 24 Nov, 08.10"],
-      ["Lorem export clearance complete", "Lorem 24 Nov, 11.25"],
-      ["Lorem departed Port A", "Lorem 24 Nov, 18.40"],
-      ["Lorem ETA Port D", "Lorem 25 Nov, 06.15"],
+    label: "Esensial Air",
+    routePath: "M448 309 Q362 222 259 189 Q168 108 74 70",
+    altPath: "M448 309 Q260 150 74 70",
+    activePoint: { x: 348, y: 235, badgeLeft: "53%", badgeTop: "52%" },
+    pins: [
+      { key: "origin", x: 448, y: 309, labelX: 438, labelY: 322, align: "end" },
+      { key: "transit", x: 259, y: 189, labelX: 259, labelY: 173, align: "middle" },
+      { key: "destination", x: 74, y: 70, labelX: 84, labelY: 64, align: "start" },
     ],
   },
   land: {
-    label: "Lorem land freight",
-    name: "Lorem Truck 0003",
-    route: "WAREHOUSE A → HUB C → WAREHOUSE B",
-    vessel: "DEMO-0003 · 62 km/h",
-    events: [
-      ["Lorem pickup completed", "Lorem 24 Nov, 07.30"],
-      ["Lorem arrived at hub", "Lorem 24 Nov, 13.15"],
-      ["Lorem cross-dock complete", "Lorem 24 Nov, 14.05"],
-      ["Lorem ETA Warehouse B", "Lorem 24 Nov, 21.30"],
+    label: "Esensial Land",
+    routePath: "M469 313 Q450 298 437 281 Q422 245 414 210",
+    altPath: "M469 313 L437 281 L414 210",
+    activePoint: { x: 425, y: 245, badgeLeft: "56%", badgeTop: "54%" },
+    pins: [
+      { key: "origin", x: 469, y: 313, labelX: 459, labelY: 326, align: "end" },
+      { key: "transit", x: 437, y: 281, labelX: 425, labelY: 284, align: "end" },
+      { key: "destination", x: 414, y: 210, labelX: 414, labelY: 195, align: "middle" },
     ],
   },
 };
 
 type Mode = keyof typeof modeData;
+
+/** Timestamp formatting differs by locale; month names stay neutral. */
+const eventTimes: Record<Locale, Record<Mode, string[]>> = {
+  en: {
+    ocean: ["24 Nov, 21:40", "28 Nov, 06:15", "29 Nov, 11:30", "06 Dec, 14:20"],
+    air: ["30 Nov, 08:10", "30 Nov, 11:25", "30 Nov, 16:40", "01 Dec, 06:15"],
+    land: ["30 Nov, 07:30", "30 Nov, 13:15", "30 Nov, 14:05", "30 Nov, 21:30"],
+  },
+  id: {
+    ocean: ["24 Nov, 21.40", "28 Nov, 06.15", "29 Nov, 11.30", "06 Des, 14.20"],
+    air: ["30 Nov, 08.10", "30 Nov, 11.25", "30 Nov, 16.40", "01 Des, 06.15"],
+    land: ["30 Nov, 07.30", "30 Nov, 13.15", "30 Nov, 14.05", "30 Nov, 21.30"],
+  },
+};
 
 const tabs: { id: Mode; label: string; icon: React.ReactNode }[] = [
   { id: "ocean", label: "Ocean", icon: <Ship className="h-3.5 w-3.5" /> },
@@ -51,19 +87,24 @@ const tabs: { id: Mode; label: string; icon: React.ReactNode }[] = [
 ];
 
 export function DashboardTabs() {
+  const { ui, locale } = useI18n();
+  const labels = ui.dashboard;
   const [mode, setMode] = React.useState<Mode>("ocean");
   const data = modeData[mode];
+  const times = eventTimes[locale][mode];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#040b12]/[0.78] shadow-2xl">
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#01051e]/[0.84] shadow-2xl">
       <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-        <div className="flex items-center gap-2.5 text-[11px] font-bold text-[#d8e3ec]">
-          <span className="grid h-5 w-5 place-items-center rounded-sm bg-brand-amber font-extrabold text-brand-night">E</span>
-          Lorem Control Tower
+        <div className="flex items-center gap-2.5 text-[11px] font-bold text-[#dce6f7]">
+          <span className="inline-flex h-6 items-center rounded border border-[#2967ff]/35 bg-[#0746d3]/20 px-1.5">
+            <LogoMark theme="dark" className="h-3 w-auto" />
+          </span>
+          {labels.title}
         </div>
-        <span className="font-mono text-[8px] tracking-wider text-[#61778e]">DATA DEMO · REFRESH 60s</span>
+        <span className="font-mono text-[8px] tracking-wider text-[#6e84ab]">{labels.refresh}</span>
       </div>
-      <div className="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2" role="tablist" aria-label="Lorem mode transport">
+      <div className="flex gap-1 overflow-x-auto border-b border-white/10 px-3 py-2" role="tablist" aria-label={labels.tabLabel}>
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -73,8 +114,8 @@ export function DashboardTabs() {
             onClick={() => setMode(tab.id)}
             className={`inline-flex items-center gap-1.5 rounded border px-3 py-2 text-[10px] font-semibold transition-colors ${
               mode === tab.id
-                ? "border-brand-cyan/20 bg-brand-cyan/[0.08] text-brand-cyan"
-                : "border-transparent text-[#72879d] hover:text-white"
+                ? "border-[#3b82f6]/35 bg-[#0746d3]/25 text-[#60a5fa]"
+                : "border-transparent text-[#7c92b8] hover:text-white"
             }`}
           >
             {tab.icon} {tab.label}
@@ -82,43 +123,146 @@ export function DashboardTabs() {
         ))}
       </div>
       <div className="grid min-h-[380px] md:grid-cols-[1.25fr_.75fr]">
-        <div className="relative min-h-[330px] overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_50%_45%,rgba(25,72,86,.36),transparent_58%),#06111c] md:border-b-0 md:border-r">
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true">
+        <div className="relative min-h-[330px] overflow-hidden border-b border-white/10 bg-[#020724] bg-[radial-gradient(circle_at_52%_48%,rgba(7,70,211,.28),transparent_62%)] md:border-b-0 md:border-r">
+          <svg
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 600 380"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
             <defs>
-              <pattern id="dashboard-grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0v38" fill="none" stroke="#5d91a4" strokeOpacity=".09" /></pattern>
-              <linearGradient id="dashboard-route"><stop stopColor="#43d7c5" stopOpacity=".25" /><stop offset=".5" stopColor="#43d7c5" /><stop offset="1" stopColor="#f5a524" stopOpacity=".55" /></linearGradient>
+              <pattern id="dashboard-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+                <path d="M38 0H0v38" fill="none" stroke="#4b79c4" strokeOpacity=".09" />
+              </pattern>
+              <pattern id="corridor-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="0.85" fill="#4f83d9" fillOpacity=".34" />
+              </pattern>
+              <linearGradient id="dashboard-route" x1="1" y1="1" x2="0" y2="0">
+                <stop stopColor="#2967ff" stopOpacity=".95" />
+                <stop offset=".5" stopColor="#38bdf8" />
+                <stop offset="1" stopColor="#60a5fa" stopOpacity=".55" />
+              </linearGradient>
             </defs>
+
             <rect width="600" height="380" fill="url(#dashboard-grid)" />
-            <g fill="#274254" opacity=".45">
-              <path d="m45 85 55-35 72 16 18 43-36 37-48-6-28 37-35-18Z" />
-              <path d="m205 72 55-28 70 22 8 50-42 31-55-9-44 36-30-27 22-40Z" />
-              <path d="m342 105 57-33 94 22 34 55-39 64-72 17-32-38-55-18Z" />
-              <path d="m330 250 49-15 33 34-15 61-54 26-38-43Z" />
-              <path d="m506 280 40-17 37 28-14 42-51 4Z" />
+
+            {/* Radar rings centered on Indian Ocean corridor */}
+            <g fill="none" stroke="#4b79c4" strokeOpacity=".12">
+              <circle cx="285" cy="210" r="85" />
+              <circle cx="285" cy="210" r="155" />
+              <circle cx="285" cy="210" r="230" />
+              <path d="M0 210h600M285 0v380" />
             </g>
-            <g fill="none" stroke="#5d91a4" strokeOpacity=".13"><circle cx="300" cy="190" r="90" /><circle cx="300" cy="190" r="160" /><circle cx="300" cy="190" r="235" /><path d="M0 190h600M300 0v380" /></g>
-            <path className="route-dash" d="M95 145C190 70 340 95 432 175S512 228 535 260" fill="none" stroke="url(#dashboard-route)" strokeWidth="2" strokeDasharray="4 7" />
-            <path d="M95 145C170 240 280 210 432 175" fill="none" stroke="#f5a524" strokeOpacity=".22" />
-            <circle cx="95" cy="145" r="4" fill="#43d7c5" /><circle cx="432" cy="175" r="4" fill="#f5a524" /><circle cx="535" cy="260" r="4" fill="#43d7c5" />
-            <circle cx="300" cy="150" r="18" fill="#43d7c5" fillOpacity=".07" stroke="#43d7c5" strokeOpacity=".2" />
+
+            {/* Accurate Natural Earth Eurasia & Indo-Pacific land silhouettes */}
+            <path d={corridorLandPath} fill="#0a1842" fillOpacity=".82" />
+            <path
+              d={corridorLandPath}
+              fill="url(#corridor-dots)"
+              stroke="#2d57a3"
+              strokeOpacity=".5"
+              strokeWidth="0.75"
+              strokeLinejoin="round"
+            />
+
+            {/* Region watermarks */}
+            <g fill="#5b75a3" fontFamily="var(--font-mono)" fontSize="7" letterSpacing="1.4" opacity=".78">
+              <text x="108" y="95">{labels.regions.europe}</text>
+              <text x="208" y="195">{labels.regions.middleEast}</text>
+              <text x="262" y="295">{labels.regions.indianOcean}</text>
+              <text x="458" y="346">{labels.regions.indonesia}</text>
+            </g>
+
+            {/* Secondary & primary route curves */}
+            <path d={data.altPath} fill="none" stroke="#3b82f6" strokeOpacity=".22" strokeWidth="1" />
+            <path
+              className="route-dash"
+              d={data.routePath}
+              fill="none"
+              stroke="url(#dashboard-route)"
+              strokeWidth="2.1"
+              strokeDasharray="4 7"
+            />
+
+            {/* Active shipment position pulse */}
+            <circle
+              cx={data.activePoint.x}
+              cy={data.activePoint.y}
+              r="16"
+              fill="#38bdf8"
+              fillOpacity=".11"
+              stroke="#38bdf8"
+              strokeOpacity=".4"
+            />
+            <circle cx={data.activePoint.x} cy={data.activePoint.y} r="3.5" fill="#38bdf8" />
+
+            {/* Route endpoint & transit pins with SVG labels */}
+            {data.pins.map((pin, index) => {
+              const isOrigin = index === 0;
+              const isTransit = index === 1;
+              const dotColor = isOrigin ? "#3b82f6" : isTransit ? "#60a5fa" : "#38bdf8";
+              const name = labels.pins[pin.key];
+              const pillWidth = name.length * 5.2 + 12;
+              const pillX =
+                pin.align === "end"
+                  ? pin.labelX - pillWidth
+                  : pin.align === "middle"
+                    ? pin.labelX - pillWidth / 2
+                    : pin.labelX;
+              return (
+                <g key={pin.key}>
+                  {isOrigin && (
+                    <circle cx={pin.x} cy={pin.y} r="9" fill="none" stroke="#3b82f6" strokeOpacity=".45" />
+                  )}
+                  <circle cx={pin.x} cy={pin.y} r="3.8" fill={dotColor} />
+                  <rect
+                    x={pillX}
+                    y={pin.labelY - 9}
+                    width={pillWidth}
+                    height="13"
+                    rx="2.5"
+                    fill="#01051e"
+                    fillOpacity=".88"
+                    stroke="#ffffff"
+                    strokeOpacity=".15"
+                    strokeWidth="0.7"
+                  />
+                  <text
+                    x={pin.align === "end" ? pin.labelX - 6 : pin.align === "middle" ? pin.labelX : pin.labelX + 6}
+                    y={pin.labelY}
+                    textAnchor={pin.align ?? "start"}
+                    fill="#c5d4ed"
+                    fontFamily="var(--font-mono)"
+                    fontSize="7"
+                    letterSpacing="0.8"
+                  >
+                    {name}
+                  </text>
+                </g>
+              );
+            })}
           </svg>
-          <span className="absolute left-[13%] top-[27%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">PORT A</span>
-          <span className="absolute left-[56%] top-[38%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">PORT C</span>
-          <span className="absolute bottom-[20%] right-[10%] rounded border border-white/10 bg-[#040b12]/[0.82] px-2 py-1 font-mono text-[7px] tracking-wider text-[#9aadc2]">PORT B</span>
-          <span className="absolute left-[42%] top-[47%] inline-flex items-center gap-1.5 rounded border border-brand-cyan/25 bg-[#05141c]/[0.9] px-2 py-1.5 font-mono text-[7px] text-brand-cyan"><ArrowUpRight className="h-3 w-3" />{data.vessel}</span>
+
+          <span
+            style={{ left: data.activePoint.badgeLeft, top: data.activePoint.badgeTop }}
+            className="absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded border border-brand-cyan/30 bg-[#030d30]/[0.92] px-2 py-1.5 font-mono text-[7px] text-brand-cyan shadow-lg"
+          >
+            <ArrowUpRight className="h-3 w-3" />
+            {labels.vessels[mode]}
+          </span>
         </div>
         <div className="flex flex-col">
           <div className="border-b border-white/10 p-4">
-            <small className="font-mono text-[7px] uppercase tracking-[0.12em] text-[#61788f]">{data.label}</small>
-            <strong className="mt-2 block text-[13px] text-white">{data.name}</strong>
-            <p className="mt-1.5 font-mono text-[8px] text-[#7e93aa]">{data.route}</p>
+            <small className="block font-mono text-[7px] uppercase tracking-[0.12em] text-[#7086ad]">{data.label}</small>
+            <strong className="mt-2 block text-[13px] text-white">{labels.names[mode]}</strong>
+            <p className="mt-1.5 font-mono text-[8px] text-[#8ba1c7]">{labels.routes[mode]}</p>
           </div>
           <div className="px-4 py-1">
-            {data.events.map(([title, time]) => (
+            {labels.events[mode].map((title, index) => (
               <div key={title} className="relative border-b border-white/[0.08] py-3.5 pl-[18px] last:border-b-0">
                 <span className="absolute left-0 top-[19px] h-1.5 w-1.5 rounded-full border border-brand-cyan bg-brand-cyan/10" />
-                <strong className="block text-[10px] text-[#c8d5e1]">{title}</strong>
-                <span className="mt-1 block font-mono text-[7px] text-[#61788f]">{time}</span>
+                <strong className="block text-[10px] text-[#d2def2]">{title}</strong>
+                <span className="mt-1 block font-mono text-[7px] text-[#7086ad]">{times[index]}</span>
               </div>
             ))}
           </div>
