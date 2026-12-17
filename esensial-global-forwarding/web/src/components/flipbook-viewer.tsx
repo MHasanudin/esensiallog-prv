@@ -5,7 +5,6 @@ import {
   BookOpen,
   Columns2,
   ExternalLink,
-  Layers,
   Maximize2,
   Minimize2,
   RectangleHorizontal,
@@ -19,7 +18,6 @@ export interface FlipbookViewerLabels {
   editionBadge: string;
   jumpLabel: string;
   coverTab: string;
-  featuredTab: string;
   spreadModeLabel: string;
   doublePageTab: string;
   singlePageTab: string;
@@ -73,8 +71,8 @@ export function FlipbookViewer({
   const [preferredDisplay, setPreferredDisplay] = React.useState<"double" | "single">("double");
 
   const isCompactStage = availableWidth < DESKTOP_STAGE_MIN_WIDTH;
-  // On compact screens (< 686px), always use single-page mode for large legibility.
-  // When jumping explicitly to Cover (page 1), single-page mode avoids half-empty spread background.
+  // On compact screens (< 686px) the single-page layout stays large and legible.
+  // The cover also always renders alone (Heyzine never pairs page 1 with another page).
   const effectiveDisplay: "double" | "single" =
     isCompactStage || activePage === 1 ? "single" : preferredDisplay;
 
@@ -130,8 +128,10 @@ export function FlipbookViewer({
 
   function handleDisplayModeChange(mode: "double" | "single") {
     setPreferredDisplay(mode);
+    // The cover can never share a spread, so 2-page mode from the cover opens
+    // the first real spread (pages 2–3). Any other page stays where it is.
     if (mode === "double" && activePage === 1) {
-      setActivePage(defaultPage);
+      setActivePage(2);
     }
     setReloadNonce((prev) => prev + 1);
   }
@@ -157,10 +157,16 @@ export function FlipbookViewer({
     }
   }
 
-  const chapters = [
-    { page: 1, label: labels.coverTab, icon: BookOpen },
-    { page: defaultPage, label: labels.featuredTab, icon: Layers },
-  ];
+  const chapters = [{ page: 1, label: labels.coverTab, icon: BookOpen }];
+
+  // Footer indicator follows the selected mode: single page or the spread it belongs to.
+  // Heyzine always pairs spreads as [even, even + 1], so an odd current page shows (page-1)–page.
+  const pad = (page: number) => String(page).padStart(2, "0");
+  const spreadStart = activePage - (activePage % 2);
+  const pageLabel =
+    effectiveDisplay === "double" && activePage > 1
+      ? `${pad(spreadStart)}–${pad(spreadStart + 1)}`
+      : pad(activePage);
 
   return (
     <div
@@ -354,7 +360,7 @@ export function FlipbookViewer({
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#01051e] px-4 py-2.5 font-mono text-[9px] tracking-wider text-[#7c93ba] sm:px-5">
         <span>{labels.tipText}</span>
         <span className="uppercase text-[#9db4db]">
-          {labels.spreadPrefix} {String(activePage).padStart(2, "0")}
+          {labels.spreadPrefix} {pageLabel}
         </span>
       </div>
     </div>
