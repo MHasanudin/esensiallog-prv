@@ -1,48 +1,61 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
-import { lorem } from "@/content/site";
+import { getSiteContent } from "@/content/site";
+import { localeHref, type Locale } from "@/i18n/config";
+import { getUiDictionary } from "@/i18n/ui";
 
-export function SiteFooter() {
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const { copy } = getSiteContent(locale);
+  const ui = getUiDictionary(locale).footer;
+  const href = (path: string) => localeHref(locale, path);
+
   return (
-    <footer className="bg-[#03080e] pb-7 pt-16 text-[#9aadc2]">
+    <footer className="bg-[#000112] pb-7 pt-16 text-[#9aadd0]">
       <div className="mx-auto w-[min(1240px,calc(100%-2rem))]">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr]">
           <div>
-            <Logo />
-            <p className="mt-5 max-w-[320px] text-[11px] leading-6 text-[#657a91]">{lorem.medium}</p>
+            <Logo theme="dark" />
+            <p className="mt-5 max-w-[320px] text-[11px] leading-6 text-[#889ec4]">{copy.footerAbout}</p>
           </div>
           <div>
-            <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#d9e3ec]">Lorem Layanan</h2>
-            <ul className="grid gap-2.5 text-[11px] text-[#788da3]">
-              <li><Link href="#layanan">Lorem Ocean</Link></li>
-              <li><Link href="#layanan">Lorem Air</Link></li>
-              <li><Link href="#layanan">Lorem Land</Link></li>
-              <li><Link href="#layanan-tambahan">Lorem Customs</Link></li>
+            <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#dce5f7]">{ui.servicesHeading}</h2>
+            <ul className="grid gap-2.5 text-[11px] text-[#7f93b8]">
+              <li><Link href={href("/#layanan")} className="transition-colors hover:text-white">Esensial Ocean</Link></li>
+              <li><Link href={href("/#layanan")} className="transition-colors hover:text-white">Esensial Air</Link></li>
+              <li><Link href={href("/#layanan")} className="transition-colors hover:text-white">Esensial Land</Link></li>
+              <li><Link href={href("/#layanan-tambahan")} className="transition-colors hover:text-white">{ui.customsLink}</Link></li>
             </ul>
           </div>
           <div>
-            <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#d9e3ec]">Lorem Perusahaan</h2>
-            <ul className="grid gap-2.5 text-[11px] text-[#788da3]">
-              <li><Link href="#control-tower">Lorem Control Tower</Link></li>
-              <li><Link href="#jaringan">Lorem Jaringan</Link></li>
-              <li><Link href="#cara-kerja">Lorem Cara Kerja</Link></li>
-              <li><Link href="#faq">Lorem FAQ</Link></li>
+            <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#dce5f7]">{ui.companyHeading}</h2>
+            <ul className="grid gap-2.5 text-[11px] text-[#7f93b8]">
+              <li><Link href={href("/#tentang")} className="transition-colors hover:text-white">{ui.aboutLink}</Link></li>
+              <li><Link href={href("/#control-tower")} className="transition-colors hover:text-white">{ui.controlTowerLink}</Link></li>
+              <li><Link href={href("/#jaringan")} className="transition-colors hover:text-white">{ui.networkLink}</Link></li>
+              <li><Link href={href("/#bukti")} className="transition-colors hover:text-white">{ui.projectsLink}</Link></li>
+              <li><Link href={href("/#cara-kerja")} className="transition-colors hover:text-white">{ui.processLink}</Link></li>
+              <li><Link href={href("/#faq")} className="transition-colors hover:text-white">{ui.faqLink}</Link></li>
             </ul>
           </div>
           <div>
-            <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#d9e3ec]">Lorem Kontak</h2>
-            <ul className="grid gap-2.5 text-[11px] leading-5 text-[#788da3]">
-              <li><a href="tel:+620000000000">+62 00 0000 0000</a></li>
-              <li><a href="mailto:nama@example.com">nama@example.com</a></li>
-              <li>Lorem WhatsApp: +62 00 0000 0000</li>
-              <li>Lorem jam operasional</li>
-            </ul>
+            <h2 className="mb-4 font-mono text-[9px] uppercase tracking-[0.12em] text-[#dce5f7]">{ui.officeHeading}</h2>
+            <p className="text-[11px] leading-5 text-[#c8d6ef]">{copy.headOfficeAddress}</p>
+            <p className="mt-1 text-[11px] leading-5 text-[#889ec4]">{copy.headOfficeHours}</p>
+            <div className="mt-3 flex flex-wrap gap-3 text-[11px] leading-5 text-[#889ec4]">
+              <Link href={href("/#quote")} className="text-[#60a5fa] transition-colors hover:text-white">
+                {ui.quoteLink}
+              </Link>
+            </div>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 font-mono text-[8px] tracking-wide text-[#4f6479] sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 Lorem Company. Development prototype.</span>
-          <div className="flex gap-5"><span>Lorem Privasi</span><span>Lorem Syarat</span><span>Lorem Legal</span></div>
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 font-mono text-[8px] tracking-wide text-[#8499bf] sm:flex-row sm:items-center sm:justify-between">
+          <span>© 2026 Esensial Global Forwarding</span>
+          <div className="flex flex-wrap gap-5">
+            <Link href={href("/privacy")} className="transition-colors hover:text-white">{ui.privacyLink}</Link>
+            <Link href={href("/terms")} className="transition-colors hover:text-white">{ui.termsLink}</Link>
+            <Link href={href("/#quote")} className="transition-colors hover:text-white">{ui.contactLink}</Link>
+          </div>
         </div>
       </div>
     </footer>

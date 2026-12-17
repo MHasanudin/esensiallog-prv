@@ -5,11 +5,18 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 import { Logo } from "@/components/brand/logo";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { TrackingDialog } from "@/components/tracking-dialog";
 import { Button } from "@/components/ui/button";
-import { navigation } from "@/content/site";
+import { useI18n } from "@/i18n/context";
 
-export function SiteHeader() {
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+export function SiteHeader({ navigation }: { navigation: NavItem[] }) {
+  const { ui, href } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -29,52 +36,43 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-[100] h-[72px] border-b border-white/10 bg-brand-darknavy/90 text-white backdrop-blur-xl transition-shadow ${
-        scrolled ? "shadow-[0_12px_40px_rgba(0,0,0,0.18)]" : ""
+      className={`sticky top-0 z-[100] h-[72px] border-b border-brand-line bg-white/95 text-brand-navy backdrop-blur-xl transition-shadow ${
+        scrolled ? "shadow-[0_10px_32px_rgba(0,2,29,0.08)]" : ""
       }`}
     >
       <div className="mx-auto flex h-full w-[min(1240px,calc(100%-2rem))] items-center justify-between gap-6">
-        <Logo />
+        <Logo theme="light" />
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigasi utama">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label={ui.header.primaryNav}>
           {navigation.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
-              className="text-[13px] font-medium text-[#c5d1df] transition-colors hover:text-white"
+              href={href(item.href)}
+              className="text-[13px] font-semibold text-[#33415c] transition-colors hover:text-brand-blue"
             >
               {item.label}
             </Link>
           ))}
           <TrackingDialog
             trigger={
-              <button className="text-[13px] font-medium text-[#c5d1df] transition-colors hover:text-white">
-                Lacak
+              <button className="text-[13px] font-semibold text-[#33415c] transition-colors hover:text-brand-blue">
+                {ui.header.trackShort}
               </button>
             }
           />
         </nav>
 
-        <div className="flex items-center gap-3">
-          <a
-            href="tel:+620000000000"
-            className="hidden flex-col items-end leading-tight xl:flex"
-            aria-label="Nomor telepon demo"
-          >
-            <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#7f93aa]">
-              Lorem Hotline
-            </span>
-            <span className="mt-1 font-mono text-[11px] font-semibold text-white">+62 00 0000 0000</span>
-          </a>
+        <div className="flex items-center gap-2.5">
+          <LocaleSwitcher />
           <Button asChild size="sm" className="hidden md:inline-flex">
-            <Link href="#quote">Lorem Quote</Link>
+            <Link href={href("/#quote")}>{ui.header.getQuote}</Link>
           </Button>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
             className="lg:hidden"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+            aria-label={menuOpen ? ui.header.closeMenu : ui.header.openMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
           >
@@ -86,16 +84,16 @@ export function SiteHeader() {
       {menuOpen && (
         <nav
           id="mobile-navigation"
-          className="fixed left-0 right-0 top-[72px] border-b border-white/10 bg-[#040b12]/[0.98] px-4 py-4 shadow-2xl lg:hidden"
-          aria-label="Navigasi mobile"
+          className="fixed left-0 right-0 top-[72px] border-b border-brand-line bg-white/[0.98] px-4 py-4 shadow-2xl lg:hidden"
+          aria-label={ui.header.mobileNav}
         >
           <div className="mx-auto grid max-w-[1240px] gap-1">
             {navigation.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={href(item.href)}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-md px-3 py-3 text-sm text-[#c5d1df] transition-colors hover:bg-white/5 hover:text-white"
+                className="rounded-md px-3 py-3 text-sm font-medium text-[#33415c] transition-colors hover:bg-brand-mist hover:text-brand-blue"
               >
                 {item.label}
               </Link>
@@ -103,15 +101,15 @@ export function SiteHeader() {
             <TrackingDialog
               trigger={
                 <button
-                  className="rounded-md px-3 py-3 text-left text-sm text-[#c5d1df] transition-colors hover:bg-white/5 hover:text-white"
+                  className="rounded-md px-3 py-3 text-left text-sm font-medium text-[#33415c] transition-colors hover:bg-brand-mist hover:text-brand-blue"
                   onClick={() => setMenuOpen(false)}
                 >
-                  Lorem Tracking
+                  {ui.header.trackLong}
                 </button>
               }
             />
             <Button asChild className="mt-2" onClick={() => setMenuOpen(false)}>
-              <Link href="#quote">Lorem Quote</Link>
+              <Link href={href("/#quote")}>{ui.header.getQuote}</Link>
             </Button>
           </div>
         </nav>
